@@ -33,7 +33,6 @@ Project facts are checked against official project/developer material, company o
 
 ## Primary external references
 
-- Official project website: https://www.millionmindstechcity.com/
 - Developer project page: https://ganeshhousing.com/millionmindstechcity
 - Developer website: https://ganeshhousing.com/
 
