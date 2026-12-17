@@ -762,43 +762,41 @@
     max-width: 1280px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: auto auto;
-    gap: 12px;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 290px 290px 230px 220px 190px;
+    gap: 10px;
   }
 
   .gallery-item {
     position: relative;
     overflow: hidden;
-    border-radius: 4px;
+    border-radius: 3px;
     cursor: pointer;
     background: var(--accent);
   }
 
-  .gallery-item:nth-child(1) {
-    grid-column: span 2;
-    grid-row: span 2;
-  }
-
-  .gallery-item:nth-child(5) {
-    grid-column: span 2;
-  }
+  /* Explicit editorial placement for all 10 items */
+  .gallery-item:nth-child(1)  { grid-column: 1 / 3; grid-row: 1 / 3; }
+  .gallery-item:nth-child(2)  { grid-column: 3;     grid-row: 1; }
+  .gallery-item:nth-child(3)  { grid-column: 3;     grid-row: 2; }
+  .gallery-item:nth-child(4)  { grid-column: 1;     grid-row: 3; }
+  .gallery-item:nth-child(5)  { grid-column: 2 / 4; grid-row: 3; }
+  .gallery-item:nth-child(6)  { grid-column: 1 / 3; grid-row: 4; }
+  .gallery-item:nth-child(7)  { grid-column: 3;     grid-row: 4; }
+  .gallery-item:nth-child(8)  { grid-column: 1;     grid-row: 5; }
+  .gallery-item:nth-child(9)  { grid-column: 2;     grid-row: 5; }
+  .gallery-item:nth-child(10) { grid-column: 3;     grid-row: 5; }
 
   .gallery-item img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.55s ease;
-    min-height: 200px;
-  }
-
-  .gallery-item:nth-child(1) img {
-    min-height: 420px;
+    transition: transform 0.6s ease;
   }
 
   .gallery-item:hover img {
-    transform: scale(1.06);
+    transform: scale(1.05);
   }
 
   .gallery-overlay {
@@ -806,26 +804,48 @@
     inset: 0;
     background: rgba(13,27,46,0);
     display: flex;
-    align-items: center;
-    justify-content: center;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 1.2rem 1.4rem;
     transition: background var(--transition);
   }
 
   .gallery-item:hover .gallery-overlay {
-    background: rgba(13,27,46,0.4);
+    background: linear-gradient(to top, rgba(11,22,35,0.72) 0%, rgba(11,22,35,0.1) 50%, rgba(11,22,35,0) 100%);
+  }
+
+  .gallery-caption {
+    color: var(--white);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .gallery-item:hover .gallery-caption {
+    opacity: 1;
+    transform: translateY(0);
   }
 
   .gallery-zoom-icon {
-    width: 44px;
-    height: 44px;
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
-    background: var(--secondary);
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
     display: flex;
     align-items: center;
     justify-content: center;
     opacity: 0;
     transform: scale(0.7);
-    transition: opacity var(--transition), transform var(--transition);
+    transition: opacity var(--transition), transform var(--transition), background var(--transition);
   }
 
   .gallery-item:hover .gallery-zoom-icon {
@@ -833,9 +853,14 @@
     transform: scale(1);
   }
 
+  .gallery-zoom-icon:hover {
+    background: var(--secondary);
+    border-color: var(--secondary);
+  }
+
   .gallery-zoom-icon svg {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
     stroke: var(--white);
     fill: none;
     stroke-width: 2;
@@ -1474,16 +1499,19 @@
 
     .gallery-grid {
       grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: 240px 240px 200px 180px 160px 160px;
     }
 
-    .gallery-item:nth-child(1) {
-      grid-column: span 2;
-      grid-row: span 1;
-    }
-
-    .gallery-item:nth-child(5) {
-      grid-column: span 2;
-    }
+    .gallery-item:nth-child(1)  { grid-column: 1 / 3; grid-row: 1; }
+    .gallery-item:nth-child(2)  { grid-column: 1;     grid-row: 2; }
+    .gallery-item:nth-child(3)  { grid-column: 2;     grid-row: 2; }
+    .gallery-item:nth-child(4)  { grid-column: 1;     grid-row: 3; }
+    .gallery-item:nth-child(5)  { grid-column: 2;     grid-row: 3; }
+    .gallery-item:nth-child(6)  { grid-column: 1 / 3; grid-row: 4; }
+    .gallery-item:nth-child(7)  { grid-column: 1;     grid-row: 5; }
+    .gallery-item:nth-child(8)  { grid-column: 2;     grid-row: 5; }
+    .gallery-item:nth-child(9)  { grid-column: 1;     grid-row: 6; }
+    .gallery-item:nth-child(10) { grid-column: 2;     grid-row: 6; }
 
     .about-inner {
       grid-template-columns: 1fr;
@@ -1527,11 +1555,13 @@
 
     .gallery-grid {
       grid-template-columns: 1fr;
+      grid-template-rows: unset;
     }
 
-    .gallery-item:nth-child(1),
-    .gallery-item:nth-child(5) {
-      grid-column: span 1;
+    .gallery-item:nth-child(n) {
+      grid-column: 1;
+      grid-row: unset;
+      height: 220px;
     }
 
     .form-row {
@@ -2016,82 +2046,92 @@ body {
   </div>
   <div class="gallery-grid">
     <div class="gallery-item reveal" data-index="0">
-      <img src="./images/08_rockefeller-center.webp" alt="Million Minds Tech City exterior" width="1200" height="961" loading="lazy">
+      <img src="./images/08_rockefeller-center.webp" alt="Million Minds Tech City exterior façade" width="1200" height="961" loading="lazy">
       <div class="gallery-overlay">
-        <div class="gallery-zoom-icon">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        <span class="gallery-caption">Main Façade</span>
+        <div class="gallery-zoom-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
         </div>
       </div>
     </div>
-    <div class="gallery-item reveal" style="transition-delay:0.05s" data-index="1">
-      <img src="./images/01_gallery10.webp" alt="Million Minds Tech City tower against the Ahmedabad skyline" width="1200" height="800" loading="lazy">
+    <div class="gallery-item reveal" style="transition-delay:0.06s" data-index="1">
+      <img src="./images/01_gallery10.webp" alt="Million Minds Tech City tower against Ahmedabad skyline" width="1200" height="800" loading="lazy">
       <div class="gallery-overlay">
-        <div class="gallery-zoom-icon">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        <span class="gallery-caption">Tower Skyline</span>
+        <div class="gallery-zoom-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
         </div>
       </div>
     </div>
     <div class="gallery-item reveal" style="transition-delay:0.1s" data-index="2">
-      <img src="./images/02_ganesh.webp" alt="Million Minds Tech City masterplan development" width="1200" height="801" loading="lazy">
-      <div class="gallery-overlay">
-        <div class="gallery-zoom-icon">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-        </div>
-      </div>
-    </div>
-    <div class="gallery-item reveal" style="transition-delay:0.15s" data-index="3">
-      <img src="./images/03_master_hotel.webp" alt="Million Minds Tech City hotel tower" width="1200" height="675" loading="lazy">
-      <div class="gallery-overlay">
-        <div class="gallery-zoom-icon">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-        </div>
-      </div>
-    </div>
-    <div class="gallery-item reveal" style="transition-delay:0.2s" data-index="4">
-      <img src="./images/04_master_mall.webp" alt="Million Minds Tech City retail mall atrium" width="1200" height="675" loading="lazy">
-      <div class="gallery-overlay">
-        <div class="gallery-zoom-icon">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-        </div>
-      </div>
-    </div>
-    <div class="gallery-item reveal" style="transition-delay:0.25s" data-index="5">
-      <img src="./images/05_phase-coliving-new.webp" alt="Million Minds Tech City co-living residences" width="1200" height="675" loading="lazy">
-      <div class="gallery-overlay">
-        <div class="gallery-zoom-icon">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-        </div>
-      </div>
-    </div>
-    <div class="gallery-item reveal" style="transition-delay:0.3s" data-index="6">
-      <img src="./images/06_phase-residences.webp" alt="Million Minds Tech City residential tower" width="1200" height="675" loading="lazy">
-      <div class="gallery-overlay">
-        <div class="gallery-zoom-icon">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-        </div>
-      </div>
-    </div>
-    <div class="gallery-item reveal" style="transition-delay:0.35s" data-index="7">
-      <img src="./images/07_phase-tower.webp" alt="Million Minds Tech City commercial office tower" width="1200" height="675" loading="lazy">
-      <div class="gallery-overlay">
-        <div class="gallery-zoom-icon">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-        </div>
-      </div>
-    </div>
-    <div class="gallery-item reveal" style="transition-delay:0.4s" data-index="8">
-      <img src="./images/09_rsp.webp" alt="Million Minds Tech City architectural elevation" width="1200" height="961" loading="lazy">
-      <div class="gallery-overlay">
-        <div class="gallery-zoom-icon">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-        </div>
-      </div>
-    </div>
-    <div class="gallery-item reveal" style="transition-delay:0.45s" data-index="9">
       <img src="./images/10_visitor-centre.webp" alt="Million Minds Tech City visitor centre" width="1200" height="585" loading="lazy">
       <div class="gallery-overlay">
-        <div class="gallery-zoom-icon">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        <span class="gallery-caption">Visitor Centre</span>
+        <div class="gallery-zoom-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-item reveal" style="transition-delay:0.14s" data-index="3">
+      <img src="./images/02_ganesh.webp" alt="Million Minds Tech City masterplan overview" width="1200" height="801" loading="lazy">
+      <div class="gallery-overlay">
+        <span class="gallery-caption">Masterplan</span>
+        <div class="gallery-zoom-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-item reveal" style="transition-delay:0.18s" data-index="4">
+      <img src="./images/09_rsp.webp" alt="Million Minds Tech City architectural elevation" width="1200" height="961" loading="lazy">
+      <div class="gallery-overlay">
+        <span class="gallery-caption">Architectural Elevation</span>
+        <div class="gallery-zoom-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-item reveal" style="transition-delay:0.22s" data-index="5">
+      <img src="./images/07_phase-tower.webp" alt="Million Minds Tech City commercial office tower" width="1200" height="675" loading="lazy">
+      <div class="gallery-overlay">
+        <span class="gallery-caption">Office Tower</span>
+        <div class="gallery-zoom-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-item reveal" style="transition-delay:0.26s" data-index="6">
+      <img src="./images/03_master_hotel.webp" alt="Million Minds Tech City hotel tower" width="1200" height="675" loading="lazy">
+      <div class="gallery-overlay">
+        <span class="gallery-caption">Hospitality Tower</span>
+        <div class="gallery-zoom-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-item reveal" style="transition-delay:0.3s" data-index="7">
+      <img src="./images/04_master_mall.webp" alt="Million Minds Tech City retail mall atrium" width="1200" height="675" loading="lazy">
+      <div class="gallery-overlay">
+        <span class="gallery-caption">Retail Atrium</span>
+        <div class="gallery-zoom-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-item reveal" style="transition-delay:0.34s" data-index="8">
+      <img src="./images/06_phase-residences.webp" alt="Million Minds Tech City residential tower" width="1200" height="675" loading="lazy">
+      <div class="gallery-overlay">
+        <span class="gallery-caption">Residences</span>
+        <div class="gallery-zoom-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-item reveal" style="transition-delay:0.38s" data-index="9">
+      <img src="./images/05_phase-coliving-new.webp" alt="Million Minds Tech City co-living spaces" width="1200" height="675" loading="lazy">
+      <div class="gallery-overlay">
+        <span class="gallery-caption">Co-Living</span>
+        <div class="gallery-zoom-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
         </div>
       </div>
     </div>
