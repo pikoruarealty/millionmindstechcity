@@ -16,13 +16,13 @@ a { color: inherit; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
 .shell { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
-.site-header { position: absolute; inset: 0 0 auto; z-index: 2; color: var(--white); }
-.nav { min-height: 78px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+.site-header { position: absolute; inset: 14px 0 auto; z-index: 2; color: var(--white); }
+.nav { min-height: 62px; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 18px; border: 1px solid var(--glass-stroke); border-radius: 22px; background: var(--glass-navy); box-shadow: var(--glass-highlight), 0 14px 36px rgb(10 21 38 / 20%); backdrop-filter: blur(16px); }
 .brand { color: var(--white); text-decoration: none; font-size: 0.9rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
 .brand span { color: var(--brand-blue-light); }
-.nav-links { display: flex; gap: 20px; align-items: center; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
-.nav-links a { color: rgba(255,255,255,0.84); text-decoration: none; }
-.nav-links a:hover { color: var(--white); }
+.nav-links { display: flex; gap: 3px; flex-wrap: wrap; align-items: center; font-size: 0.78rem; font-weight: 700; }
+.nav-links a { display: inline-flex; align-items: center; min-height: 38px; padding: 5px 9px; border-radius: 11px; color: rgba(255,255,255,0.88); text-decoration: none; }
+.nav-links a:hover { color: var(--white); background: rgb(255 255 255 / 10%); }
 
 .hero { min-height: 600px; padding: 160px 0 82px; display: grid; align-items: end; position: relative; background: var(--ink) center / cover no-repeat; color: var(--white); }
 .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(8,22,39,0.89), rgba(8,22,39,0.56) 52%, rgba(8,22,39,0.3)); }
@@ -36,7 +36,7 @@ h1 { max-width: 860px; margin: 17px 0; font-size: clamp(2.45rem, 5vw, 4.75rem); 
 .article-hero .hero-copy { max-width: 790px; }
 .breadcrumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; color: rgba(255,255,255,.7); font-size: .78rem; }
 .breadcrumbs a { color: var(--brand-blue-light); text-decoration: none; }
-.button { display: inline-block; padding: 13px 21px; background: var(--brand-gradient); color: var(--white); border-radius: 3px; text-decoration: none; text-shadow: 0 1px 2px var(--brand-navy); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.button { display: inline-block; padding: 13px 21px; background: linear-gradient(rgb(255 255 255 / 13%), transparent), var(--brand-gradient); color: var(--white); border-radius: 14px; border: 1px solid var(--glass-stroke); box-shadow: var(--glass-highlight); text-decoration: none; text-shadow: 0 1px 2px var(--brand-navy); font-size: .88rem; font-weight: 750; }
 .button:hover { background: var(--brand-blue-dark); }
 
 .intro, .split, .faq, .related { padding: 86px 0; }
@@ -46,7 +46,7 @@ h1 { max-width: 860px; margin: 17px 0; font-size: clamp(2.45rem, 5vw, 4.75rem); 
 h2 { margin: 0; font-size: clamp(1.85rem, 3.5vw, 3rem); line-height: 1.15; letter-spacing: -0.035em; }
 .lead { margin: 0; color: var(--ink-soft); font-size: 1.06rem; }
 .facts { display: grid; gap: 12px; }
-.fact { padding: 18px 20px; border-left: 3px solid var(--accent); background: var(--white); box-shadow: 0 12px 32px rgba(13,27,46,0.06); }
+.fact { padding: 18px 20px; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 14px; background: linear-gradient(140deg, var(--white), #f3f8fd); box-shadow: 0 12px 32px rgba(13,27,46,0.06); }
 .fact strong { display: block; font-size: 0.92rem; }
 .fact span { color: #617084; font-size: 0.9rem; }
 
@@ -91,13 +91,14 @@ td { color: var(--ink-soft); font-size: .9rem; }
 
 .faq { background: var(--surface); }
 .faq-grid { display: grid; grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.2fr); gap: 72px; }
-.faq-list { border-top: 1px solid var(--line); }
-details { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.faq-list { display: grid; gap: 9px; }
+details { padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--white); }
 summary { cursor: pointer; font-weight: 750; }
-details p { margin: 10px 0 0; color: var(--ink-soft); }
+.faq-list summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 15px; }
+details p { margin: 0; padding: 0 15px 15px; color: var(--ink-soft); }
 
 .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 30px; }
-.related-card { min-height: 185px; padding: 25px; background: var(--ink); color: var(--white); text-decoration: none; display: flex; flex-direction: column; justify-content: end; transition: transform .2s ease, background .2s ease; }
+.related-card { min-height: 165px; padding: 25px; background: linear-gradient(135deg, var(--brand-navy-panel), var(--ink)); color: var(--white); border: 1px solid var(--glass-stroke); border-radius: 18px; box-shadow: var(--glass-highlight); text-decoration: none; display: flex; flex-direction: column; justify-content: end; transition: transform .2s ease, background .2s ease; }
 .related-card:hover { background: var(--brand-navy-panel); transform: translateY(-4px); }
 .related-card small { color: var(--brand-blue-light); font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
 .related-card strong { margin-top: 7px; font-size: 1.22rem; line-height: 1.25; }
@@ -111,9 +112,10 @@ details p { margin: 10px 0 0; color: var(--ink-soft); }
 
 @media (max-width: 760px) {
   .shell { width: min(100% - 32px, 1180px); }
-  .nav-links { gap: 13px; font-size: 0.65rem; }
-  .nav-links a:nth-child(2) { display: none; }
-  .hero { min-height: 570px; padding-top: 130px; }
+  .nav { align-items: start; flex-direction: column; gap: 4px; padding: 9px 12px; }
+  .nav-links { gap: 0; font-size: .72rem; }
+  .nav-links a { min-height: 36px; padding-inline: 6px; }
+  .hero { min-height: 570px; padding-top: 180px; }
   .intro, .split, .faq, .related { padding: 64px 0; }
   .intro-grid, .split, .split.reverse, .faq-grid { grid-template-columns: 1fr; gap: 30px; }
   .split-img { min-height: 260px; }

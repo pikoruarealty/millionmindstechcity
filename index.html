@@ -12,12 +12,10 @@
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="author" content="PIKORUA Realty Research Desk">
 <link rel="canonical" href="https://www.millionmindstechcity.in/">
-<link rel="preconnect" href="https://www.millionmindstechcity.com" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="./images/08_rockefeller-center.webp" fetchpriority="high">
+<link rel="preload" as="image" href="./images/01_gallery10.webp" fetchpriority="high">
 <link rel="stylesheet" href="./styles/palette.css">
+<link rel="stylesheet" href="./styles/home.css">
+<script src="./scripts/home-interactions.js" defer></script>
 
 <!-- OPEN GRAPH (SOCIAL) -->
 <meta property="og:title" content="Million Minds Tech City Ahmedabad | Office Space &amp; M One">
@@ -173,1479 +171,6 @@
 }
 </script>
 
-<style>
-  :root {
-    --primary: var(--brand-navy);
-    --secondary: var(--brand-blue);
-    --secondary-dark: var(--brand-blue-dark);
-    --accent: var(--brand-surface);
-    --white: var(--brand-white);
-    --text-dark: var(--brand-ink);
-    --text-mid: var(--brand-muted);
-    --border: var(--brand-line);
-    --transition: 0.28s ease;
-  }
-
-  *, *::before, *::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
-  html {
-    scroll-behavior: smooth;
-    font-size: 16px;
-  }
-
-  body {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-    background: var(--white);
-    color: var(--text-dark);
-    line-height: 1.6;
-    overflow-x: hidden;
-  }
-
-  :focus-visible {
-    outline: 3px solid var(--brand-blue-light);
-    outline-offset: 3px;
-  }
-
-  /* ── LOADING SCREEN ── */
-  #loading-screen {
-    position: fixed;
-    inset: 0;
-    background: var(--primary);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    z-index: 9999;
-    animation: loadingFadeOut 0.6s ease 1.8s forwards;
-  }
-
-  #loading-screen .loader-logo {
-    color: var(--white);
-    font-size: 1.6rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    margin-bottom: 2rem;
-    opacity: 0;
-    animation: loaderLogoIn 0.6s ease 0.3s forwards;
-  }
-
-  #loading-screen .loader-logo span {
-    color: var(--brand-blue-light);
-  }
-
-  .loader-bar-wrap {
-    width: 200px;
-    height: 3px;
-    background: rgba(255,255,255,0.15);
-    border-radius: 2px;
-    overflow: hidden;
-    opacity: 0;
-    animation: loaderLogoIn 0.4s ease 0.5s forwards;
-  }
-
-  .loader-bar {
-    height: 100%;
-    width: 0%;
-    background: var(--secondary);
-    border-radius: 2px;
-    animation: loaderBarFill 1.2s ease 0.6s forwards;
-  }
-
-  @keyframes loaderLogoIn {
-    to { opacity: 1; }
-  }
-
-  @keyframes loaderBarFill {
-    to { width: 100%; }
-  }
-
-  @keyframes loadingFadeOut {
-    to {
-      opacity: 0;
-      pointer-events: none;
-      visibility: hidden;
-    }
-  }
-
-  /* ── REVEAL ANIMATIONS ── */
-  .reveal {
-    opacity: 0;
-    transform: translateY(32px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .reveal-left {
-    opacity: 0;
-    transform: translateX(-40px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-
-  .reveal-left.visible {
-    opacity: 1;
-    transform: translateX(0);
-  }
-
-  .reveal-right {
-    opacity: 0;
-    transform: translateX(40px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-
-  .reveal-right.visible {
-    opacity: 1;
-    transform: translateX(0);
-  }
-
-  /* ── NAVIGATION ── */
-  #navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 1000;
-    background: transparent;
-    backdrop-filter: blur(0px);
-    transition: background 0.4s ease, backdrop-filter 0.4s ease, box-shadow 0.4s ease;
-    padding: 0 2rem;
-  }
-
-  #navbar.scrolled {
-    background: color-mix(in srgb, var(--primary) 97%, transparent);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 2px 24px rgba(0,0,0,0.18);
-  }
-
-  .nav-inner {
-    max-width: 1280px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 72px;
-  }
-
-  .nav-logo {
-    display: flex;
-    flex-direction: column;
-    text-decoration: none;
-    line-height: 1.2;
-  }
-
-  .nav-logo .logo-main {
-    font-size: 1.1rem;
-    font-weight: 800;
-    color: var(--white);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-
-  .nav-logo .logo-main span {
-    color: var(--brand-blue-light);
-  }
-
-  .nav-logo .logo-sub {
-    font-size: 0.65rem;
-    color: rgba(255,255,255,0.55);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    font-weight: 400;
-  }
-
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 2rem;
-    list-style: none;
-  }
-
-  .nav-links a {
-    color: rgba(255,255,255,0.8);
-    text-decoration: none;
-    font-size: 0.82rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    transition: color var(--transition);
-    position: relative;
-  }
-
-  .nav-links a::after {
-    content: '';
-    position: absolute;
-    bottom: -4px;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: var(--secondary);
-    transition: width var(--transition);
-  }
-
-  .nav-links a:hover {
-    color: var(--white);
-  }
-
-  .nav-links a:hover::after {
-    width: 100%;
-  }
-
-  .nav-cta {
-    background: var(--brand-gradient);
-    color: var(--white) !important;
-    text-shadow: 0 1px 2px var(--primary);
-    padding: 0.55rem 1.4rem;
-    border-radius: 3px;
-    font-weight: 700 !important;
-    letter-spacing: 0.12em !important;
-    transition: background var(--transition), transform var(--transition) !important;
-  }
-
-  .nav-cta::after {
-    display: none !important;
-  }
-
-  .nav-cta:hover {
-    background: var(--secondary-dark) !important;
-    transform: translateY(-1px);
-  }
-
-  .nav-hamburger {
-    display: none;
-    flex-direction: column;
-    gap: 5px;
-    cursor: pointer;
-    padding: 4px;
-    background: none;
-    border: none;
-  }
-
-  .nav-hamburger span {
-    display: block;
-    width: 24px;
-    height: 2px;
-    background: var(--white);
-    border-radius: 2px;
-    transition: transform var(--transition), opacity var(--transition);
-  }
-
-  .nav-hamburger.open span:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
-  }
-
-  .nav-hamburger.open span:nth-child(2) {
-    opacity: 0;
-  }
-
-  .nav-hamburger.open span:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
-  }
-
-  /* ── HERO ── */
-  #hero {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    width: 100%;
-    height: 100vh;
-    min-height: 600px;
-    background-image: url('./images/08_rockefeller-center.webp');
-    background-size: cover;
-    background-position: center center;
-    background-attachment: fixed;
-    display: flex;
-    align-items: flex-end;
-    padding-bottom: 8vh;
-  }
-
-  .hero-video {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center center;
-  }
-
-  .hero-overlay {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: linear-gradient(
-      160deg,
-      color-mix(in srgb, var(--primary) 55%, transparent) 0%,
-      color-mix(in srgb, var(--primary) 10%, transparent) 45%,
-      color-mix(in srgb, var(--primary) 78%, transparent) 85%,
-      color-mix(in srgb, var(--primary) 95%, transparent) 100%
-    );
-  }
-
-  .hero-content {
-    position: relative;
-    z-index: 2;
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 0 2rem;
-    width: 100%;
-  }
-
-  .hero-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--brand-blue-light);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    margin-bottom: 1.4rem;
-    opacity: 0;
-    animation: heroEyebrowIn 0.6s ease 2.2s forwards;
-  }
-  .hero-eyebrow::before {
-    content: '';
-    display: inline-block;
-    width: 28px;
-    height: 2px;
-    background: currentColor;
-    border-radius: 1px;
-  }
-
-  .hero-headline {
-    font-size: clamp(2.2rem, 4.8vw, 4rem);
-    font-weight: 800;
-    color: var(--white);
-    line-height: 1.1;
-    max-width: 760px;
-    margin-bottom: 1.4rem;
-    opacity: 0;
-    animation: heroTextIn 0.8s ease 2.4s forwards;
-    letter-spacing: -0.025em;
-  }
-
-  .hero-subheadline {
-    font-size: clamp(0.9rem, 1.4vw, 1rem);
-    color: rgba(255,255,255,0.72);
-    max-width: 580px;
-    margin-bottom: 2.2rem;
-    font-weight: 400;
-    line-height: 1.8;
-    opacity: 0;
-    animation: heroTextIn 0.8s ease 2.65s forwards;
-  }
-
-  .hero-actions {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-    opacity: 0;
-    animation: heroTextIn 0.8s ease 2.85s forwards;
-  }
-
-  .btn-primary {
-    display: inline-block;
-    background: var(--brand-gradient);
-    color: var(--white);
-    text-shadow: 0 1px 2px var(--primary);
-    padding: 0.85rem 2.2rem;
-    font-size: 0.82rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    text-decoration: none;
-    border-radius: 3px;
-    border: none;
-    cursor: pointer;
-    transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
-  }
-
-  .btn-primary:hover {
-    background: var(--secondary-dark);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px color-mix(in srgb, var(--secondary) 35%, transparent);
-  }
-
-  .btn-outline {
-    display: inline-block;
-    background: transparent;
-    color: var(--white);
-    padding: 0.85rem 2.2rem;
-    font-size: 0.82rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    text-decoration: none;
-    border-radius: 3px;
-    border: 2px solid rgba(255,255,255,0.5);
-    cursor: pointer;
-    transition: border-color var(--transition), background var(--transition), transform var(--transition);
-  }
-
-  .btn-outline:hover {
-    border-color: var(--white);
-    background: rgba(255,255,255,0.1);
-    transform: translateY(-2px);
-  }
-
-  .hero-scroll-hint {
-    position: absolute;
-    bottom: 2rem;
-    right: 2rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.4rem;
-    opacity: 0;
-    animation: heroTextIn 0.8s ease 3.2s forwards;
-    z-index: 2;
-  }
-
-  .hero-scroll-hint span {
-    font-size: 0.65rem;
-    color: rgba(255,255,255,0.5);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    writing-mode: vertical-rl;
-  }
-
-  .scroll-line {
-    width: 1px;
-    height: 50px;
-    background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
-    animation: scrollLinePulse 2s ease-in-out infinite 3.5s;
-  }
-
-  @keyframes heroEyebrowIn {
-    from { opacity: 0; transform: translateY(16px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes heroTextIn {
-    from { opacity: 0; transform: translateY(24px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero-video { display: none; }
-  }
-
-  @keyframes scrollLinePulse {
-    0%, 100% { opacity: 0.5; transform: scaleY(1); }
-    50%       { opacity: 1;   transform: scaleY(1.15); }
-  }
-
-  /* ── FEATURES ROW ── */
-  #features {
-    background: var(--primary);
-    padding: 0;
-  }
-
-  .features-inner {
-    max-width: 1280px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-  }
-
-  .feature-card {
-    padding: 2.8rem 2rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    border-right: 1px solid rgba(255,255,255,0.08);
-    transition: background var(--transition);
-    cursor: default;
-  }
-
-  .feature-card:last-child {
-    border-right: none;
-  }
-
-  .feature-card:hover {
-    background: color-mix(in srgb, var(--secondary) 7%, transparent);
-  }
-
-  .feature-icon {
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--secondary) 12%, transparent);
-    border: 1px solid color-mix(in srgb, var(--secondary) 28%, transparent);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 1rem;
-    transition: background var(--transition), border-color var(--transition);
-  }
-
-  .feature-card:hover .feature-icon {
-    background: color-mix(in srgb, var(--secondary) 22%, transparent);
-    border-color: var(--secondary);
-  }
-
-  .feature-icon svg {
-    width: 22px;
-    height: 22px;
-    stroke: var(--brand-blue-light);
-    fill: none;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .feature-label {
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: rgba(255,255,255,0.85);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    line-height: 1.4;
-  }
-
-  /* ── GALLERY ── */
-  #gallery {
-    padding: 6rem 2rem;
-    background: var(--white);
-  }
-
-  .section-header {
-    max-width: 1280px;
-    margin: 0 auto 3.5rem;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1rem;
-  }
-
-  .section-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--secondary);
-    margin-bottom: 0.7rem;
-  }
-  .section-tag::before {
-    content: '';
-    display: inline-block;
-    width: 20px;
-    height: 2px;
-    background: var(--secondary);
-    border-radius: 1px;
-    flex-shrink: 0;
-  }
-
-  .section-title {
-    font-size: clamp(1.6rem, 3vw, 2.5rem);
-    font-weight: 800;
-    color: var(--primary);
-    line-height: 1.18;
-    letter-spacing: -0.02em;
-  }
-
-  .section-title-wrap {
-    flex: 1;
-  }
-
-  .gallery-grid {
-    max-width: 1280px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: 290px 290px 230px 220px 190px;
-    gap: 10px;
-  }
-
-  .gallery-item {
-    position: relative;
-    overflow: hidden;
-    border-radius: 3px;
-    cursor: pointer;
-    background: var(--accent);
-  }
-
-  /* Explicit editorial placement for all 10 items */
-  .gallery-item:nth-child(1)  { grid-column: 1 / 3; grid-row: 1 / 3; }
-  .gallery-item:nth-child(2)  { grid-column: 3;     grid-row: 1; }
-  .gallery-item:nth-child(3)  { grid-column: 3;     grid-row: 2; }
-  .gallery-item:nth-child(4)  { grid-column: 1;     grid-row: 3; }
-  .gallery-item:nth-child(5)  { grid-column: 2 / 4; grid-row: 3; }
-  .gallery-item:nth-child(6)  { grid-column: 1 / 3; grid-row: 4; }
-  .gallery-item:nth-child(7)  { grid-column: 3;     grid-row: 4; }
-  .gallery-item:nth-child(8)  { grid-column: 1;     grid-row: 5; }
-  .gallery-item:nth-child(9)  { grid-column: 2;     grid-row: 5; }
-  .gallery-item:nth-child(10) { grid-column: 3;     grid-row: 5; }
-
-  .gallery-item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.6s ease;
-  }
-
-  .gallery-item:hover img {
-    transform: scale(1.05);
-  }
-
-  .gallery-overlay {
-    position: absolute;
-    inset: 0;
-    background: transparent;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-end;
-    padding: 1.2rem 1.4rem;
-    transition: background var(--transition);
-  }
-
-  .gallery-item:hover .gallery-overlay {
-    background: linear-gradient(to top, color-mix(in srgb, var(--primary) 72%, transparent), color-mix(in srgb, var(--primary) 10%, transparent) 50%, transparent);
-  }
-
-  .gallery-caption {
-    color: var(--white);
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    opacity: 0;
-    transform: translateY(8px);
-    transition: opacity 0.3s ease, transform 0.3s ease;
-  }
-
-  .gallery-item:hover .gallery-caption {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .gallery-zoom-icon {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.15);
-    border: 1px solid rgba(255,255,255,0.3);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    transform: scale(0.7);
-    transition: opacity var(--transition), transform var(--transition), background var(--transition);
-  }
-
-  .gallery-item:hover .gallery-zoom-icon {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  .gallery-zoom-icon:hover {
-    background: var(--secondary);
-    border-color: var(--secondary);
-  }
-
-  .gallery-zoom-icon svg {
-    width: 16px;
-    height: 16px;
-    stroke: var(--white);
-    fill: none;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  /* ── LIGHTBOX ── */
-  #lightbox {
-    position: fixed;
-    inset: 0;
-    background: color-mix(in srgb, var(--brand-navy-deep) 96%, transparent);
-    z-index: 9000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-  }
-
-  #lightbox.active {
-    opacity: 1;
-    pointer-events: all;
-  }
-
-  .lightbox-inner {
-    position: relative;
-    max-width: 90vw;
-    max-height: 88vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  #lightbox-img {
-    max-width: 90vw;
-    max-height: 82vh;
-    object-fit: contain;
-    border-radius: 4px;
-    box-shadow: 0 24px 80px rgba(0,0,0,0.6);
-    display: block;
-  }
-
-  .lightbox-close {
-    position: fixed;
-    top: 1.5rem;
-    right: 1.5rem;
-    width: 44px;
-    height: 44px;
-    background: rgba(255,255,255,0.1);
-    border: 1px solid rgba(255,255,255,0.2);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: background var(--transition);
-    z-index: 9001;
-  }
-
-  .lightbox-close:hover {
-    background: var(--secondary);
-  }
-
-  .lightbox-close svg {
-    width: 18px;
-    height: 18px;
-    stroke: var(--white);
-    fill: none;
-    stroke-width: 2;
-    stroke-linecap: round;
-  }
-
-  .lightbox-prev,
-  .lightbox-next {
-    position: fixed;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 48px;
-    height: 48px;
-    background: rgba(255,255,255,0.1);
-    border: 1px solid rgba(255,255,255,0.2);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: background var(--transition);
-    z-index: 9001;
-  }
-
-  .lightbox-prev { left: 1.5rem; }
-  .lightbox-next { right: 1.5rem; }
-
-  .lightbox-prev:hover,
-  .lightbox-next:hover {
-    background: var(--secondary);
-  }
-
-  .lightbox-prev svg,
-  .lightbox-next svg {
-    width: 20px;
-    height: 20px;
-    stroke: var(--white);
-    fill: none;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  /* ── ABOUT / DESCRIPTION ── */
-  #about {
-    padding: 6rem 2rem;
-    background: var(--accent);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .about-inner {
-    max-width: 1280px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 5rem;
-    align-items: center;
-  }
-
-  .about-image-stack {
-    position: relative;
-    height: 520px;
-  }
-
-  .about-img-main {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 78%;
-    height: 85%;
-    object-fit: cover;
-    border-radius: 4px;
-    box-shadow: 0 16px 48px rgba(13,27,46,0.18);
-  }
-
-  .about-img-accent {
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    width: 55%;
-    height: 52%;
-    object-fit: cover;
-    border-radius: 4px;
-    box-shadow: 0 16px 48px rgba(13,27,46,0.22);
-    border: 4px solid var(--white);
-  }
-
-  .about-badge {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background: var(--secondary);
-    color: var(--white);
-    padding: 1.2rem 1.4rem;
-    border-radius: 4px;
-    text-align: center;
-    box-shadow: 0 8px 24px color-mix(in srgb, var(--secondary) 40%, transparent);
-    z-index: 2;
-    min-width: 110px;
-  }
-
-  .about-badge .badge-num {
-    font-size: 2rem;
-    font-weight: 800;
-    line-height: 1;
-    display: block;
-  }
-
-  .about-badge .badge-text {
-    font-size: 0.65rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    opacity: 0.9;
-    margin-top: 0.3rem;
-    display: block;
-  }
-
-  .about-content .section-tag {
-    display: block;
-    margin-bottom: 0.5rem;
-  }
-
-  .about-content .section-title {
-    margin-bottom: 1.5rem;
-  }
-
-  .about-description {
-    font-size: 1rem;
-    color: var(--text-mid);
-    line-height: 1.85;
-    margin-bottom: 2rem;
-  }
-
-  .about-divider {
-    width: 48px;
-    height: 3px;
-    background: var(--secondary);
-    border-radius: 2px;
-    margin-bottom: 2rem;
-  }
-
-  .about-stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
-    margin-bottom: 2.5rem;
-  }
-
-  .stat-item {
-    padding: 1.2rem;
-    background: var(--white);
-    border-radius: 4px;
-    border-left: 3px solid var(--secondary);
-  }
-
-  .stat-value {
-    font-size: 1.5rem;
-    font-weight: 800;
-    color: var(--primary);
-    line-height: 1;
-    margin-bottom: 0.3rem;
-  }
-
-  .stat-label {
-    font-size: 0.72rem;
-    color: var(--text-mid);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    font-weight: 500;
-  }
-
-  /* ── CONTACT ── */
-  #contact {
-    padding: 6rem 2rem;
-    background: var(--white);
-  }
-
-  .contact-inner {
-    max-width: 1280px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 5rem;
-    align-items: start;
-  }
-
-  .contact-info .section-tag {
-    display: block;
-    margin-bottom: 0.5rem;
-  }
-
-  .contact-info .section-title {
-    margin-bottom: 1.2rem;
-  }
-
-  .contact-info p {
-    font-size: 0.95rem;
-    color: var(--text-mid);
-    line-height: 1.75;
-    margin-bottom: 2rem;
-  }
-
-  .contact-details {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .contact-detail-item {
-    display: flex;
-    align-items: center;
-    gap: 0.9rem;
-    padding: 1rem 1.2rem;
-    background: var(--accent);
-    border-radius: 4px;
-    border-left: 3px solid var(--secondary);
-  }
-
-  .contact-detail-item svg {
-    width: 18px;
-    height: 18px;
-    stroke: var(--secondary);
-    fill: none;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    flex-shrink: 0;
-  }
-
-  .contact-detail-item span,
-  .contact-detail-item a {
-    font-size: 0.88rem;
-    color: var(--primary);
-    font-weight: 500;
-    text-decoration: none;
-  }
-
-  .contact-form-wrap {
-    background: var(--accent);
-    padding: 2.5rem;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    box-shadow: 0 4px 32px rgba(11,22,35,0.06);
-  }
-
-  .contact-form-wrap h3 {
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--primary);
-    margin-bottom: 1.8rem;
-    padding-bottom: 1rem;
-    border-bottom: 2px solid var(--secondary);
-  }
-
-  .form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-    margin-bottom: 1rem;
-  }
-
-  .form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-    margin-bottom: 1rem;
-  }
-
-  .form-group label {
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--primary);
-  }
-
-  .form-group input,
-  .form-group textarea,
-  .form-group select {
-    padding: 0.75rem 1rem;
-    background: var(--white);
-    border: 1.5px solid rgba(13,27,46,0.12);
-    border-radius: 3px;
-    font-size: 0.9rem;
-    color: var(--text-dark);
-    font-family: inherit;
-    transition: border-color var(--transition), box-shadow var(--transition);
-    outline: none;
-  }
-
-  .form-group input:focus,
-  .form-group textarea:focus,
-  .form-group select:focus {
-    border-color: var(--secondary);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--secondary) 14%, transparent);
-  }
-
-  .form-group textarea {
-    resize: vertical;
-    min-height: 110px;
-  }
-
-  .form-submit {
-    width: 100%;
-    padding: 1rem;
-    background: var(--brand-gradient);
-    color: var(--white);
-    text-shadow: 0 1px 2px var(--primary);
-    border: none;
-    border-radius: 3px;
-    font-size: 0.82rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
-    font-family: inherit;
-  }
-
-  .form-submit:hover {
-    background: var(--secondary-dark);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px color-mix(in srgb, var(--secondary) 30%, transparent);
-  }
-
-  .form-success {
-    display: none;
-    text-align: center;
-    padding: 1.5rem;
-    background: color-mix(in srgb, var(--brand-green) 10%, transparent);
-    border: 1px solid color-mix(in srgb, var(--brand-green) 30%, transparent);
-    border-radius: 4px;
-    color: var(--brand-green-dark);
-    font-weight: 600;
-    font-size: 0.9rem;
-    margin-top: 1rem;
-  }
-
-  .btn-primary:focus-visible,
-  .btn-outline:focus-visible {
-    outline-color: var(--white);
-  }
-
-  .form-success.is-error {
-    background: rgba(231,76,60,0.1);
-    border-color: rgba(231,76,60,0.35);
-    color: #c0392b;
-  }
-
-  /* ── LEASING & LOCATION ── */
-  #leasing { padding: 6rem 2rem; background: var(--accent); }
-  .leasing-inner, .location-inner, .faq-inner { max-width: 1280px; margin: 0 auto; }
-  .leasing-intro { max-width: 730px; margin-bottom: 2.8rem; }
-  .leasing-intro p, .location-copy { color: var(--text-mid); margin-top: 1rem; font-size: 1rem; }
-  .leasing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-  .leasing-card { padding: 2rem 2.2rem; border: 1px solid var(--border); border-radius: 6px; background: var(--white); transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition); }
-  .leasing-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--secondary) 40%, transparent); box-shadow: 0 16px 36px rgba(11,22,35,0.1); }
-  .leasing-card-number { color: var(--secondary); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; }
-  .leasing-card h3 { margin: 0.8rem 0; color: var(--primary); font-size: 1.15rem; line-height: 1.35; }
-  .leasing-card p { color: var(--text-mid); font-size: 0.92rem; }
-
-  #location { padding: 6rem 2rem; background: var(--primary); color: var(--white); }
-  .location-inner { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr); gap: 4rem; align-items: end; }
-  #location .section-tag { color: var(--brand-blue-light); }
-  #location .section-title { color: var(--white); }
-  #location .location-copy { color: rgba(255,255,255,0.72); max-width: 650px; }
-  .location-points { display: grid; gap: 0.8rem; }
-  .location-point { padding: 1rem 1.1rem; border-left: 2px solid var(--secondary); background: rgba(255,255,255,0.06); }
-  .location-point strong { display: block; color: var(--white); font-size: 0.9rem; }
-  .location-point span { color: rgba(255,255,255,0.63); font-size: 0.84rem; }
-
-  #faq { padding: 6rem 2rem; background: var(--white); }
-  .faq-layout { display: grid; grid-template-columns: minmax(250px, 0.75fr) minmax(0, 1.25fr); gap: 4rem; align-items: start; }
-  .faq-list { border-top: 1px solid #dfe5e9; }
-  .faq-list details { border-bottom: 1px solid #dfe5e9; padding: 1.1rem 0; }
-  .faq-list summary { cursor: pointer; color: var(--primary); font-weight: 700; padding-right: 1rem; }
-  .faq-list p { padding-top: 0.7rem; color: var(--text-mid); font-size: 0.94rem; }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-  }
-
-  .form-submit:disabled {
-    opacity: 0.7;
-    cursor: wait;
-    transform: none;
-  }
-
-  .form-honeypot,
-  .mg-honeypot {
-    position: absolute !important;
-    left: -10000px !important;
-    width: 1px !important;
-    height: 1px !important;
-    overflow: hidden !important;
-  }
-
-  /* ── FOOTER ── */
-  #footer {
-    background: var(--primary);
-    padding: 4rem 2rem 2rem;
-  }
-
-  .footer-inner {
-    max-width: 1280px;
-    margin: 0 auto;
-  }
-
-  .footer-top {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr;
-    gap: 3rem;
-    padding-bottom: 3rem;
-    border-bottom: 1px solid rgba(255,255,255,0.08);
-    margin-bottom: 2rem;
-  }
-
-  .footer-brand .footer-logo {
-    font-size: 1.1rem;
-    font-weight: 800;
-    color: var(--white);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    margin-bottom: 0.3rem;
-  }
-
-  .footer-brand .footer-logo span {
-    color: var(--brand-blue-light);
-  }
-
-  .footer-brand .footer-tagline {
-    font-size: 0.78rem;
-    color: rgba(255,255,255,0.45);
-    letter-spacing: 0.06em;
-    margin-bottom: 1.2rem;
-    font-style: italic;
-    line-height: 1.5;
-  }
-
-  .footer-brand p {
-    font-size: 0.85rem;
-    color: rgba(255,255,255,0.5);
-    line-height: 1.7;
-    max-width: 300px;
-  }
-
-  .footer-col h4 {
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--brand-blue-light);
-    margin-bottom: 1.2rem;
-  }
-
-  .footer-col ul {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-  }
-
-  .footer-col ul li a {
-    font-size: 0.85rem;
-    color: rgba(255,255,255,0.55);
-    text-decoration: none;
-    transition: color var(--transition);
-  }
-
-  .footer-col ul li a:hover {
-    color: var(--brand-blue-light);
-  }
-
-  .footer-col address {
-    font-style: normal;
-    font-size: 0.85rem;
-    color: rgba(255,255,255,0.55);
-    line-height: 1.8;
-  }
-
-  .footer-bottom {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-
-  .footer-bottom p {
-    font-size: 0.78rem;
-    color: rgba(255,255,255,0.35);
-    letter-spacing: 0.04em;
-  }
-
-  .footer-bottom p span {
-    color: var(--brand-blue-light);
-  }
-
-  .footer-accent-line {
-    width: 100%;
-    height: 3px;
-    background: var(--brand-gradient);
-    margin-bottom: 0;
-    border-radius: 0;
-  }
-
-  /* ── MOBILE NAV MENU ── */
-  @media (max-width: 900px) {
-    .nav-links {
-      position: fixed;
-      top: 72px;
-      left: 0;
-      right: 0;
-      background: color-mix(in srgb, var(--primary) 98%, transparent);
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 1.5rem 2rem;
-      gap: 0;
-      transform: translateY(-110%);
-      transition: transform 0.35s ease;
-      z-index: 999;
-      border-top: 1px solid rgba(255,255,255,0.08);
-    }
-
-    .nav-links.open {
-      transform: translateY(0);
-    }
-
-    .nav-links li {
-      width: 100%;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
-
-    .nav-links a {
-      display: block;
-      padding: 0.9rem 0;
-      font-size: 0.9rem;
-    }
-
-    .nav-links .nav-cta {
-      margin-top: 0.5rem;
-      display: inline-block;
-      padding: 0.6rem 1.2rem;
-    }
-
-    .nav-hamburger {
-      display: flex;
-    }
-
-    .features-inner {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .feature-card {
-      border-right: none;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-    }
-
-    .feature-card:nth-child(odd) {
-      border-right: 1px solid rgba(255,255,255,0.08);
-    }
-
-    .feature-card:nth-child(3),
-    .feature-card:nth-child(4) {
-      border-bottom: none;
-    }
-
-    .gallery-grid {
-      grid-template-columns: repeat(2, 1fr);
-      grid-template-rows: 240px 240px 200px 180px 160px 160px;
-    }
-
-    .gallery-item:nth-child(1)  { grid-column: 1 / 3; grid-row: 1; }
-    .gallery-item:nth-child(2)  { grid-column: 1;     grid-row: 2; }
-    .gallery-item:nth-child(3)  { grid-column: 2;     grid-row: 2; }
-    .gallery-item:nth-child(4)  { grid-column: 1;     grid-row: 3; }
-    .gallery-item:nth-child(5)  { grid-column: 2;     grid-row: 3; }
-    .gallery-item:nth-child(6)  { grid-column: 1 / 3; grid-row: 4; }
-    .gallery-item:nth-child(7)  { grid-column: 1;     grid-row: 5; }
-    .gallery-item:nth-child(8)  { grid-column: 2;     grid-row: 5; }
-    .gallery-item:nth-child(9)  { grid-column: 1;     grid-row: 6; }
-    .gallery-item:nth-child(10) { grid-column: 2;     grid-row: 6; }
-
-    .about-inner {
-      grid-template-columns: 1fr;
-      gap: 3rem;
-    }
-
-    .about-image-stack {
-      height: 380px;
-    }
-
-    .contact-inner {
-      grid-template-columns: 1fr;
-      gap: 3rem;
-    }
-
-    .leasing-grid { grid-template-columns: 1fr; }
-    .location-inner, .faq-layout { grid-template-columns: 1fr; gap: 2rem; }
-
-    .footer-top {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .footer-brand {
-      grid-column: span 2;
-    }
-  }
-
-  @media (max-width: 600px) {
-    .features-inner {
-      grid-template-columns: 1fr;
-    }
-
-    .feature-card {
-      border-right: none !important;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-    }
-
-    .feature-card:last-child {
-      border-bottom: none;
-    }
-
-    .gallery-grid {
-      grid-template-columns: 1fr;
-      grid-template-rows: unset;
-    }
-
-    .gallery-item:nth-child(n) {
-      grid-column: 1;
-      grid-row: unset;
-      height: 220px;
-    }
-
-    .form-row {
-      grid-template-columns: 1fr;
-    }
-
-    .footer-top {
-      grid-template-columns: 1fr;
-    }
-
-    .footer-brand {
-      grid-column: span 1;
-    }
-
-    .section-header {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
-    .about-image-stack {
-      height: 300px;
-    }
-
-    .about-img-main {
-      width: 82%;
-      height: 80%;
-    }
-
-    .about-img-accent {
-      width: 52%;
-      height: 48%;
-    }
-
-    .contact-form-wrap {
-      padding: 1.5rem;
-    }
-
-    #hero {
-      background-attachment: scroll;
-    }
-  }
-
-  .seo-hub { padding: 6rem 2rem; background: var(--accent); border-top: 1px solid var(--border); }
-  .seo-hub-inner { max-width: 1280px; margin: 0 auto; }
-  .seo-hub-intro { max-width: 780px; margin-bottom: 2.4rem; }
-  .seo-hub-intro p { margin-top: 1rem; color: var(--text-mid); }
-  .seo-facts-wrap { margin: 0 0 2.5rem; overflow-x: auto; border: 1px solid #dbe4e7; background: var(--white); }
-  .seo-facts { width: 100%; border-collapse: collapse; min-width: 680px; }
-  .seo-facts th, .seo-facts td { padding: .9rem 1rem; border-bottom: 1px solid #dbe4e7; text-align: left; vertical-align: top; }
-  .seo-facts th { color: var(--white); background: var(--primary); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; }
-  .seo-facts td { color: var(--text-mid); font-size: .88rem; }
-  .seo-facts a { color: var(--secondary-dark); font-weight: 700; }
-  .seo-milestone-title { margin: 0 0 1rem; color: var(--primary); font-size: 1.35rem; }
-  .seo-milestone-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
-  .seo-milestone { padding: 1.35rem; border-left: 4px solid var(--secondary); background: var(--white); box-shadow: 0 8px 24px rgba(11,22,35,.06); }
-  .seo-milestone time { display: block; margin-bottom: .5rem; color: var(--secondary-dark); font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-  .seo-milestone h3 { margin-bottom: .55rem; color: var(--primary); font-size: 1.05rem; }
-  .seo-milestone p { color: var(--text-mid); font-size: .9rem; }
-  .seo-milestone a { color: var(--secondary-dark); font-weight: 700; }
-  .seo-hub-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
-  .seo-hub-card { min-height: 190px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: flex-end; background: var(--primary); color: var(--white); text-decoration: none; transition: transform .25s ease, background .25s ease; }
-  .seo-hub-card:hover { transform: translateY(-4px); background: var(--brand-navy-panel); }
-  .seo-hub-card small { color: var(--brand-blue-light); font-size: .7rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
-  .seo-hub-card strong { margin-top: .55rem; font-size: 1.12rem; line-height: 1.3; }
-  .seo-disclaimer { max-width: 1280px; margin: 2rem auto 0; color: var(--text-mid); font-size: .82rem; }
-
-  @media (max-width: 920px) { .seo-hub-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 600px) { .seo-hub { padding: 4rem 1.25rem; } .seo-hub-grid, .seo-milestone-grid { grid-template-columns: 1fr; } }
-
-  /* ── UTILITY ── */
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0,0,0,0);
-    white-space: nowrap;
-  }
-</style>
 <style id="mg-light-mode-guard">
 /* Generated microsites are intentionally light-mode only. This prevents browser
    auto-darkening/form-control dark mode from changing the generated design. */
@@ -1677,7 +202,8 @@ body {
     width: min(540px, 100%);
     min-width: 0;
     margin: auto;
-    border-radius: 16px;
+    border: 1px solid var(--glass-stroke);
+    border-radius: 20px;
     overflow: hidden;
     background: var(--brand-white);
     box-shadow: 0 24px 72px rgb(0 0 0 / 30%);
@@ -1685,7 +211,8 @@ body {
   }
   @keyframes mgSlideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
   .mg-gate-header {
-    background: var(--brand-navy);
+    background: linear-gradient(135deg, var(--brand-navy-panel), var(--brand-navy));
+    box-shadow: var(--glass-highlight);
     padding: 10px 22px 10px 28px;
     display: flex;
     align-items: center;
@@ -1817,7 +344,7 @@ body {
     border: 0;
     border-radius: 10px;
     padding: 10px 16px;
-    background: var(--brand-gradient);
+    background: linear-gradient(rgb(255 255 255 / 13%), transparent), var(--brand-gradient);
     color: #fff;
     text-shadow: 0 1px 2px var(--brand-navy);
     box-shadow: 0 8px 22px rgba(13,27,46,0.22);
@@ -1919,313 +446,163 @@ body {
 <div id="mg-site-content">
 
 
-<!-- LOADING SCREEN -->
-<div id="loading-screen" aria-hidden="true">
-  <div class="loader-logo">Million <span>Minds</span> Tech City</div>
-  <div class="loader-bar-wrap">
-    <div class="loader-bar"></div>
-  </div>
-</div>
-
-<!-- 1. NAVIGATION -->
-<nav id="navbar" role="navigation" aria-label="Main navigation">
-  <div class="nav-inner">
-    <a href="#hero" class="nav-logo" aria-label="Million Minds Tech City home">
-      <span class="logo-main">Million <span>Minds</span></span>
-      <span class="logo-sub">Tech City · Ahmedabad</span>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header id="navbar" class="site-header">
+  <nav class="nav-inner" aria-label="Main navigation">
+    <a href="/" class="nav-logo" aria-label="Million Minds Tech City home">
+      <span class="nav-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="nav-wordmark">Million <strong>Minds</strong><small>Tech City</small></span>
     </a>
-    <button class="nav-hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
-      <span></span><span></span><span></span>
+    <button type="button" class="nav-hamburger" id="hamburger" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span>
     </button>
     <ul class="nav-links" id="navLinks">
-      <li><a href="/office-space-ahmedabad">Ahmedabad Offices</a></li>
-      <li><a href="/million-minds-tech-city-address-location">Location</a></li>
-      <li><a href="/million-minds-tech-city-companies">Companies</a></li>
-      <li><a href="/m-one-million-minds-tech-city">M One</a></li>
-      <li><a href="/blog">Guides</a></li>
-      <li><a href="#contact" class="nav-cta">Enquire Now</a></li>
+      <li><a href="#leasing">Office space</a></li>
+      <li><a href="#location">Location</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li>
+        <details class="nav-disclosure glass-disclosure">
+          <summary>Explore<span class="chevron" aria-hidden="true"></span></summary>
+          <ul class="nav-dropdown">
+            <li><a href="/m-one-million-minds-tech-city">M One tower</a></li>
+            <li><a href="/million-minds-tech-city-companies">Companies</a></li>
+            <li><a href="/office-space-ahmedabad">Ahmedabad offices</a></li>
+            <li><a href="/blog">Research &amp; guides</a></li>
+          </ul>
+        </details>
+      </li>
+      <li><a href="#contact" class="nav-cta">Enquire <span aria-hidden="true">↗</span></a></li>
     </ul>
-  </div>
-</nav>
+  </nav>
+</header>
 
-<main id="main-content">
-<!-- 2. HERO -->
-<section id="hero" aria-label="Hero">
-  <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="./images/08_rockefeller-center.webp" aria-hidden="true" tabindex="-1">
-    <source src="https://www.millionmindstechcity.com/assets/video/hero_banner.mp4" type="video/mp4">
-  </video>
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
-    <span class="hero-eyebrow">Million Minds Tech City · Ahmedabad</span>
-    <h1 class="hero-headline">Million Minds Tech City Ahmedabad</h1>
-    <p class="hero-subheadline">Million Minds Tech City is an integrated Grade-A technology and business development in Ahmedabad, Gujarat, developed by Ganesh Housing Limited. Located off SG Highway in the Ahmedabad–Gandhinagar–GIFT City growth corridor, it includes IT/ITeS office infrastructure and M One. This independent information and leasing-assistance website helps businesses evaluate its location, specifications, companies and office options.</p>
-    <div class="hero-actions">
-      <a href="#contact" class="btn-primary">Enquire About Office Space</a>
-      <a href="/million-minds-tech-city-address-location" class="btn-outline">View Location Guide</a>
+<main id="main-content" tabindex="-1">
+<section id="hero" class="hero-section" aria-labelledby="hero-title">
+  <div class="home-shell hero-layout">
+    <div class="hero-content">
+      <p class="hero-kicker">SG Highway <span aria-hidden="true">·</span> Ahmedabad</p>
+      <h1 id="hero-title">Million Minds <span>Tech City</span> <span class="visually-hidden">Ahmedabad</span></h1>
+      <p class="hero-copy">Explore Grade A offices at M One, the first tower in Ganesh Housing’s 65-acre development behind Nirma University.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Enquire about leasing <span aria-hidden="true">↗</span></a>
+        <a href="/m-one-million-minds-tech-city" class="btn-outline">Explore M One <span aria-hidden="true">→</span></a>
+      </div>
     </div>
-  </div>
-  <div class="hero-scroll-hint" aria-hidden="true">
-    <div class="scroll-line"></div>
-    <span>Scroll</span>
+    <figure class="hero-visual" data-glass-tilt>
+      <div class="hero-frame">
+        <img src="./images/01_gallery10.webp" alt="Architectural view of Million Minds Tech City and its landscaped entrance" width="1200" height="800" fetchpriority="high">
+        <figcaption><span>Campus entrance</span><span>Project rendering</span></figcaption>
+      </div>
+    </figure>
+    <dl class="hero-facts">
+      <div><dt>Integrated development</dt><dd>65 acres</dd></div>
+      <div><dt>Typical M One floor plate</dt><dd>~42,000 sq. ft.</dd></div>
+      <div><dt>Office formats</dt><dd>SEZ &amp; non-SEZ</dd></div>
+    </dl>
   </div>
 </section>
 
-<!-- 3. FEATURE HIGHLIGHTS ROW -->
-<section id="features" aria-label="Feature highlights">
-  <div class="features-inner">
-    <div class="feature-card reveal">
-      <div class="feature-icon">
-        <!-- area icon -->
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="3" y="3" width="18" height="18" rx="1"/>
-          <path d="M3 9h18M9 3v18"/>
-        </svg>
-      </div>
-      <span class="feature-label">Premium Commercial Floors</span>
-    </div>
-    <div class="feature-card reveal" style="transition-delay:0.1s">
-      <div class="feature-icon">
-        <!-- view icon -->
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-          <circle cx="12" cy="12" r="3"/>
-        </svg>
-      </div>
-      <span class="feature-label">Panoramic City Skyline Views</span>
-    </div>
-    <div class="feature-card reveal" style="transition-delay:0.2s">
-      <div class="feature-icon">
-        <!-- location icon -->
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-          <circle cx="12" cy="10" r="3"/>
-        </svg>
-      </div>
-      <span class="feature-label">SG Highway, Ahmedabad</span>
-    </div>
-    <div class="feature-card reveal" style="transition-delay:0.3s">
-      <div class="feature-icon">
-        <!-- rooftop/terrace icon -->
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-          <polyline points="9 22 9 12 15 12 15 22"/>
-        </svg>
-      </div>
-      <span class="feature-label">Rooftop Sky Terraces</span>
-    </div>
-  </div>
-</section>
-
-<!-- 4. LEASING AUDIENCE -->
-<section id="leasing" aria-label="Office leasing options">
-  <div class="leasing-inner">
-    <div class="leasing-intro reveal">
-      <span class="section-tag">Office Leasing in Ahmedabad</span>
-      <h2 class="section-title">A workplace address built for the teams shaping what comes next.</h2>
-      <p>From corporate headquarters to growing technology teams, Million Minds Tech City brings premium commercial office space to the S.G. Highway business corridor. Share your requirement and the leasing team can guide you on suitable options and site visits.</p>
+<section id="leasing" class="home-section" aria-labelledby="leasing-heading">
+  <div class="home-shell">
+    <div class="section-heading reveal">
+      <div><p class="section-tag">Leasing</p><h2 id="leasing-heading">Find the right space</h2></div>
+      <p>Explore office and commercial space at the campus, then share your brief for current availability.</p>
     </div>
     <div class="leasing-grid">
-      <article class="leasing-card reveal">
-        <span class="leasing-card-number">01 / ENTERPRISE</span>
-        <h3>GCC &amp; corporate teams</h3>
-        <p>A considered office address for teams that value presence, a professional setting and space to grow their Ahmedabad operations.</p>
-      </article>
-      <article class="leasing-card reveal" style="transition-delay:0.1s">
-        <span class="leasing-card-number">02 / TECHNOLOGY</span>
-        <h3>IT &amp; ITeS workplaces</h3>
-        <p>Explore office space for technology and knowledge teams looking to establish a future-facing base in Ahmedabad.</p>
-      </article>
-      <article class="leasing-card reveal" style="transition-delay:0.2s">
-        <span class="leasing-card-number">03 / MIXED USE</span>
-        <h3>Retail &amp; hospitality concepts</h3>
-        <p>Discuss opportunities for complementary business concepts within a landmark mixed-use commercial environment.</p>
-      </article>
+      <a class="leasing-card reveal" href="/corporate-office-space-ahmedabad">
+        <span class="card-arrow" aria-hidden="true">↗</span>
+        <h3>Corporate &amp; GCC</h3>
+        <p>Large floor plates for headquarters and global capability centres.</p>
+      </a>
+      <a class="leasing-card reveal" href="/million-minds-tech-city-sez">
+        <span class="card-arrow" aria-hidden="true">↗</span>
+        <h3>IT &amp; ITeS offices</h3>
+        <p>Compare SEZ and non-SEZ options for technology teams.</p>
+      </a>
+      <a class="leasing-card reveal" href="/retail-space-sg-highway-ahmedabad">
+        <span class="card-arrow" aria-hidden="true">↗</span>
+        <h3>Retail &amp; hospitality</h3>
+        <p>Discuss space for customer-facing businesses and hospitality concepts.</p>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- 5. LOCATION -->
-<section id="location" aria-label="S.G. Highway location advantage">
-  <div class="location-inner">
-    <div class="reveal-left">
-      <span class="section-tag">Location Advantage</span>
-      <h2 class="section-title">At the intersection of Ahmedabad's business energy and tomorrow's opportunity.</h2>
-      <p class="location-copy">Situated on S.G. Highway, Million Minds Tech City places businesses within Ahmedabad's established commercial landscape and along the wider Ahmedabad–Gandhinagar–GIFT City corridor.</p>
+<section id="location" class="home-section home-dark" aria-labelledby="location-heading">
+  <div class="home-shell location-inner">
+    <div class="reveal">
+      <p class="section-tag">Location</p>
+      <h2 id="location-heading">Off SG Highway, behind Nirma University.</h2>
+      <p class="location-copy">The campus sits in north Ahmedabad along the Ahmedabad–Gandhinagar corridor. Confirm the visitor entrance and map pin with the leasing team before travelling.</p>
+      <a href="/million-minds-tech-city-address-location" class="btn-outline">View location guide <span aria-hidden="true">↗</span></a>
     </div>
-    <div class="location-points reveal-right">
-      <div class="location-point"><strong>S.G. Highway, Ahmedabad</strong><span>An established commercial address for office and business activity.</span></div>
-      <div class="location-point"><strong>Ahmedabad–Gandhinagar corridor</strong><span>Connected to two of Gujarat's key business centres.</span></div>
-      <div class="location-point"><strong>GIFT City corridor</strong><span>Relevant for teams tracking Gujarat's growing finance and technology ecosystem.</span></div>
+    <dl class="location-points reveal">
+      <div><dt>Landmark</dt><dd>Nirma University</dd></div>
+      <div><dt>Local orientation</dt><dd>Near Vaishnodevi Circle</dd></div>
+      <div><dt>Postal address</dt><dd>Ahmedabad, Gujarat 382470</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="gallery" class="home-section" aria-labelledby="gallery-heading">
+  <div class="home-shell">
+    <div class="section-heading reveal">
+      <div><p class="section-tag">Gallery</p><h2 id="gallery-heading">A look around the campus</h2></div>
+      <p>Open a project image to see a larger view.</p>
+    </div>
+    <div class="gallery-grid">
+      <a class="gallery-item reveal" href="./images/01_gallery10.webp" data-gallery-item>
+        <img src="./images/01_gallery10.webp" alt="The Million Minds Tech City entrance and blue glass towers" width="1200" height="800" loading="lazy">
+        <span class="gallery-caption">Campus entrance<span aria-hidden="true">↗</span></span>
+      </a>
+      <a class="gallery-item reveal" href="./images/10_visitor-centre.webp" data-gallery-item>
+        <img src="./images/10_visitor-centre.webp" alt="Million Minds Tech City visitor centre" width="1200" height="585" loading="lazy">
+        <span class="gallery-caption">Visitor centre<span aria-hidden="true">↗</span></span>
+      </a>
+      <a class="gallery-item reveal" href="./images/02_ganesh.webp" data-gallery-item>
+        <img src="./images/02_ganesh.webp" alt="Architectural overview of the Million Minds Tech City master plan" width="1200" height="801" loading="lazy">
+        <span class="gallery-caption">Master plan<span aria-hidden="true">↗</span></span>
+      </a>
+      <a class="gallery-item reveal" href="./images/07_phase-tower.webp" data-gallery-item>
+        <img src="./images/07_phase-tower.webp" alt="Commercial office tower at Million Minds Tech City" width="1200" height="675" loading="lazy">
+        <span class="gallery-caption">Office tower<span aria-hidden="true">↗</span></span>
+      </a>
+      <a class="gallery-item reveal" href="./images/04_master_mall.webp" data-gallery-item>
+        <img src="./images/04_master_mall.webp" alt="Architectural view of the retail atrium" width="1200" height="675" loading="lazy">
+        <span class="gallery-caption">Retail atrium<span aria-hidden="true">↗</span></span>
+      </a>
+      <a class="gallery-item reveal" href="./images/03_master_hotel.webp" data-gallery-item>
+        <img src="./images/03_master_hotel.webp" alt="Architectural view of the hotel tower" width="1200" height="675" loading="lazy">
+        <span class="gallery-caption">Hotel tower<span aria-hidden="true">↗</span></span>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- 6. IMAGE GALLERY GRID -->
-<section id="gallery" aria-label="Property gallery">
-  <div class="section-header reveal">
-    <div class="section-title-wrap">
-      <span class="section-tag">Visual Tour</span>
-      <h2 class="section-title">Architecture in Its Finest Light</h2>
-    </div>
+<dialog id="lightbox" class="gallery-dialog" aria-label="Project gallery">
+  <div class="gallery-toolbar">
+    <p id="gallery-caption" aria-live="polite"></p>
+    <button type="button" id="lightboxClose" class="glass-icon" aria-label="Close gallery">×</button>
   </div>
-  <div class="gallery-grid">
-    <div class="gallery-item reveal" data-index="0">
-      <img src="./images/08_rockefeller-center.webp" alt="Million Minds Tech City exterior façade" width="1200" height="961" loading="lazy">
-      <div class="gallery-overlay">
-        <span class="gallery-caption">Main Façade</span>
-        <div class="gallery-zoom-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-        </div>
-      </div>
-    </div>
-    <div class="gallery-item reveal" style="transition-delay:0.06s" data-index="1">
-      <img src="./images/01_gallery10.webp" alt="Million Minds Tech City tower against Ahmedabad skyline" width="1200" height="800" loading="lazy">
-      <div class="gallery-overlay">
-        <span class="gallery-caption">Tower Skyline</span>
-        <div class="gallery-zoom-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-        </div>
-      </div>
-    </div>
-    <div class="gallery-item reveal" style="transition-delay:0.1s" data-index="2">
-      <img src="./images/10_visitor-centre.webp" alt="Million Minds Tech City visitor centre" width="1200" height="585" loading="lazy">
-      <div class="gallery-overlay">
-        <span class="gallery-caption">Visitor Centre</span>
-        <div class="gallery-zoom-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-        </div>
-      </div>
-    </div>
-    <div class="gallery-item reveal" style="transition-delay:0.14s" data-index="3">
-      <img src="./images/02_ganesh.webp" alt="Million Minds Tech City masterplan overview" width="1200" height="801" loading="lazy">
-      <div class="gallery-overlay">
-        <span class="gallery-caption">Masterplan</span>
-        <div class="gallery-zoom-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-        </div>
-      </div>
-    </div>
-    <div class="gallery-item reveal" style="transition-delay:0.18s" data-index="4">
-      <img src="./images/09_rsp.webp" alt="Million Minds Tech City architectural elevation" width="1200" height="961" loading="lazy">
-      <div class="gallery-overlay">
-        <span class="gallery-caption">Architectural Elevation</span>
-        <div class="gallery-zoom-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-        </div>
-      </div>
-    </div>
-    <div class="gallery-item reveal" style="transition-delay:0.22s" data-index="5">
-      <img src="./images/07_phase-tower.webp" alt="Million Minds Tech City commercial office tower" width="1200" height="675" loading="lazy">
-      <div class="gallery-overlay">
-        <span class="gallery-caption">Office Tower</span>
-        <div class="gallery-zoom-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-        </div>
-      </div>
-    </div>
-    <div class="gallery-item reveal" style="transition-delay:0.26s" data-index="6">
-      <img src="./images/03_master_hotel.webp" alt="Million Minds Tech City hotel tower" width="1200" height="675" loading="lazy">
-      <div class="gallery-overlay">
-        <span class="gallery-caption">Hospitality Tower</span>
-        <div class="gallery-zoom-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-        </div>
-      </div>
-    </div>
-    <div class="gallery-item reveal" style="transition-delay:0.3s" data-index="7">
-      <img src="./images/04_master_mall.webp" alt="Million Minds Tech City retail mall atrium" width="1200" height="675" loading="lazy">
-      <div class="gallery-overlay">
-        <span class="gallery-caption">Retail Atrium</span>
-        <div class="gallery-zoom-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-        </div>
-      </div>
-    </div>
-    <div class="gallery-item reveal" style="transition-delay:0.34s" data-index="8">
-      <img src="./images/06_phase-residences.webp" alt="Million Minds Tech City residential tower" width="1200" height="675" loading="lazy">
-      <div class="gallery-overlay">
-        <span class="gallery-caption">Residences</span>
-        <div class="gallery-zoom-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-        </div>
-      </div>
-    </div>
-    <div class="gallery-item reveal" style="transition-delay:0.38s" data-index="9">
-      <img src="./images/05_phase-coliving-new.webp" alt="Million Minds Tech City co-living spaces" width="1200" height="675" loading="lazy">
-      <div class="gallery-overlay">
-        <span class="gallery-caption">Co-Living</span>
-        <div class="gallery-zoom-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-        </div>
-      </div>
-    </div>
+  <img id="lightbox-img" alt="">
+  <div class="gallery-controls">
+    <button type="button" id="lightboxPrev" class="glass-icon" aria-label="Previous image">←</button>
+    <span id="gallery-count"></span>
+    <button type="button" id="lightboxNext" class="glass-icon" aria-label="Next image">→</button>
   </div>
-</section>
-
-<!-- LIGHTBOX -->
-<div id="lightbox" role="dialog" aria-modal="true" aria-label="Image lightbox">
-  <button class="lightbox-close" id="lightboxClose" aria-label="Close lightbox">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-  </button>
-  <button class="lightbox-prev" id="lightboxPrev" aria-label="Previous image">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
-  </button>
-  <div class="lightbox-inner">
-    <img id="lightbox-img" src="" alt="Enlarged gallery image">
-  </div>
-  <button class="lightbox-next" id="lightboxNext" aria-label="Next image">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-  </button>
-</div>
-
-<!-- 7. ABOUT / DESCRIPTION -->
-<section id="about" aria-label="About the property">
-  <div class="about-inner">
-    <div class="about-image-stack reveal-left">
-    <img class="about-img-main" src="./images/07_phase-tower.webp" alt="Million Minds Tech tower" width="1200" height="675" loading="lazy">
-    <img class="about-img-accent" src="./images/04_master_mall.webp" alt="Retail atrium interior" width="1200" height="675" loading="lazy">
-      <div class="about-badge">
-        <span class="badge-num">IT</span>
-        <span class="badge-text">Business District</span>
-      </div>
-    </div>
-    <div class="about-content reveal-right">
-      <span class="section-tag">About the Property</span>
-      <h2 class="section-title">A Statement of Ambition in Glass &amp; Light</h2>
-      <div class="about-divider"></div>
-      <p class="about-description">Million Minds Tech City is conceived as a distinctive mixed-use commercial destination on S.G. Highway, Ahmedabad. Its contemporary glass architecture, office floors, retail spaces and shared environments create a setting designed for businesses that want their workplace to make a clear statement. Enquire with the leasing team for current availability, space requirements and a site visit.</p>
-      <div class="about-stats">
-        <div class="stat-item">
-          <div class="stat-value">Mixed</div>
-          <div class="stat-label">Use Complex</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value">S.G.</div>
-          <div class="stat-label">Highway Address</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value">IT</div>
-          <div class="stat-label">Business Focus</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value">Lease</div>
-          <div class="stat-label">Current availability on request</div>
-        </div>
-      </div>
-      <a href="#contact" class="btn-primary">Enquire About Leasing</a>
-    </div>
-  </div>
-</section>
+</dialog>
 
 <!-- PROJECT INFORMATION HUB -->
-<section class="seo-hub" aria-labelledby="project-guide-heading">
+<section id="about" class="home-section seo-hub" aria-labelledby="project-guide-heading">
   <div class="seo-hub-inner">
     <div class="seo-hub-intro reveal">
-      <span class="section-tag">Independent Project Guide</span>
-      <h2 class="section-title" id="project-guide-heading">What is Million Minds Tech City?</h2>
-      <p>Million Minds Tech City is a 65-acre integrated tech city in Ahmedabad by Ganesh Housing Limited, located behind Nirma University, off SG Highway near Vaishnodevi Circle. The master plan covers more than 18 million sq. ft.: about 10 million sq. ft. of Grade A offices, 6 million sq. ft. of homes and 2 million sq. ft. of retail, hotel and leisure space. Its first tower, M One, offers IT/ITeS SEZ and non-SEZ offices with some of the largest floors in the city, designed for IT companies, GCCs and enterprise teams. Tishman Speyer is the development manager and RSP the design architect.</p>
+      <p class="section-tag">Independent project guide</p>
+      <h2 class="section-title" id="project-guide-heading">Project facts and research</h2>
+      <p>The 18+ million sq. ft. master plan includes offices, homes, retail and hospitality. The guide covers M One, published specifications and the project team.</p>
     </div>
-    <div class="seo-facts-wrap reveal" aria-label="Million Minds Tech City key facts">
+    <details class="project-facts glass-disclosure reveal">
+      <summary>View published project facts and sources<span class="chevron" aria-hidden="true"></span></summary>
+    <div class="seo-facts-wrap" role="region" tabindex="0" aria-label="Million Minds Tech City key facts">
       <table class="seo-facts">
         <thead><tr><th>Key fact</th><th>Published information</th><th>Source</th><th>Last verified</th></tr></thead>
         <tbody>
@@ -2241,6 +618,7 @@ body {
         </tbody>
       </table>
     </div>
+    </details>
     <h3 class="seo-milestone-title">Verified 2026 project milestones</h3>
     <div class="seo-milestone-grid">
       <article class="seo-milestone reveal">
@@ -2255,63 +633,50 @@ body {
       </article>
     </div>
     <div class="seo-hub-grid">
-      <a class="seo-hub-card" href="/office-space-ahmedabad"><small>Ahmedabad-wide search</small><strong>Office space for rent in Ahmedabad</strong></a>
-      <a class="seo-hub-card" href="/million-minds-tech-city-address-location"><small>Location</small><strong>Million Minds Tech City address &amp; location</strong></a>
       <a class="seo-hub-card" href="/million-minds-tech-city-companies"><small>Occupier tracker</small><strong>Publicly reported companies</strong></a>
-      <a class="seo-hub-card" href="/m-one-million-minds-tech-city"><small>Phase 1</small><strong>M One office tower</strong></a>
       <a class="seo-hub-card" href="/million-minds-tech-city-master-plan"><small>Project plan</small><strong>Master plan &amp; development phases</strong></a>
       <a class="seo-hub-card" href="/million-minds-tech-city-brochure"><small>Official PDF</small><strong>Brochure &amp; document guide</strong></a>
-      <a class="seo-hub-card" href="/million-minds-tech-city-office-space"><small>Leasing</small><strong>Office space at Million Minds Tech City</strong></a>
-      <a class="seo-hub-card" href="/million-minds-tech-city-rent"><small>Commercial terms</small><strong>Rent &amp; availability guide</strong></a>
       <a class="seo-hub-card" href="/million-minds-tech-city-specifications"><small>Due diligence</small><strong>Specifications &amp; floor plates</strong></a>
-      <a class="seo-hub-card" href="/million-minds-tech-city-amenities"><small>Workplace</small><strong>Amenities &amp; mixed-use context</strong></a>
       <a class="seo-hub-card" href="/million-minds-tech-city-developer"><small>Trust</small><strong>Developer &amp; project partners</strong></a>
-      <a class="seo-hub-card" href="/million-minds-tech-city-sez"><small>Policy</small><strong>IT/ITeS SEZ context</strong></a>
-      <a class="seo-hub-card" href="/gcc-office-space-ahmedabad"><small>GCC</small><strong>GCC office space in Ahmedabad</strong></a>
-      <a class="seo-hub-card" href="/areas-near-million-minds-tech-city"><small>Nearby areas</small><strong>Nirma University, Vaishnodevi Circle &amp; north Ahmedabad</strong></a>
-      <a class="seo-hub-card" href="/luxury-office-space-ahmedabad"><small>Premium offices</small><strong>Luxury office space in Ahmedabad</strong></a>
-      <a class="seo-hub-card" href="/showroom-space-sg-highway-ahmedabad"><small>Showrooms</small><strong>Showroom space on SG Highway</strong></a>
-      <a class="seo-hub-card" href="/retail-space-sg-highway-ahmedabad"><small>Retail</small><strong>Retail space on SG Highway</strong></a>
-      <a class="seo-hub-card" href="/million-minds-tech-city-news"><small>Updates</small><strong>Million Minds Tech City news</strong></a>
-      <a class="seo-hub-card" href="/blog"><small>Research hub</small><strong>Ahmedabad office guides</strong></a>
+      <a class="seo-hub-card" href="/site-index"><small>All resources</small><strong>Browse project and office guides</strong></a>
     </div>
     <p class="seo-disclaimer">This is an independent real-estate information and leasing-assistance website operated by PIKORUA Realty, not the official developer website. Verify project and commercial information before making a decision.</p>
   </div>
 </section>
 
 <!-- 8. FAQ -->
-<section id="faq" aria-label="Frequently asked questions">
+<section id="faq" class="home-section" aria-label="Frequently asked questions">
   <div class="faq-inner faq-layout">
     <div class="reveal-left">
-      <span class="section-tag">Leasing FAQ</span>
-      <h2 class="section-title">Useful answers before your site visit.</h2>
+      <p class="section-tag">Leasing FAQ</p>
+      <h2 class="section-title">Before your site visit</h2>
     </div>
     <div class="faq-list reveal-right">
-      <details open>
+      <details name="leasing-faq" open>
         <summary>What is Million Minds Tech City?</summary>
         <p>Million Minds Tech City is a 65-acre integrated tech city by Ganesh Housing Limited in Ahmedabad, with more than 18 million sq. ft. planned across Grade A offices, homes, retail and hospitality. M One is its first office tower.</p>
       </details>
-      <details>
+      <details name="leasing-faq">
         <summary>Where is Million Minds Tech City located?</summary>
         <p>It is behind Nirma University, off SG Highway near Vaishnodevi Circle, Ahmedabad 382470, within the broader Ahmedabad–Gandhinagar–GIFT City corridor.</p>
       </details>
-      <details>
+      <details name="leasing-faq">
         <summary>How large are the office floors in M One?</summary>
         <p>A typical M One floor offers about 42,000 sq. ft. of carpet area with a 4.2-metre floor-to-floor height, across 16 storeys.</p>
       </details>
-      <details>
+      <details name="leasing-faq">
         <summary>Does Million Minds Tech City offer SEZ and non-SEZ offices?</summary>
         <p>Yes. The campus offers IT/ITeS SEZ premises for export-oriented companies and non-SEZ premises for domestic businesses, subject to the approvals for each unit.</p>
       </details>
-      <details>
+      <details name="leasing-faq">
         <summary>Who can enquire about office space?</summary>
         <p>Technology companies, GCCs, enterprise teams and businesses exploring commercial office space in Ahmedabad can contact the leasing team.</p>
       </details>
-      <details>
+      <details name="leasing-faq">
         <summary>What changed at Million Minds Tech City in 2026?</summary>
         <p>Public sources reported a May 2026 inauguration milestone and Incuspaze's announcement of a 60,000 sq. ft. workspace lease with capacity for more than 1,200 seats. Current occupancy and availability should be reconfirmed before a decision.</p>
       </details>
-      <details>
+      <details name="leasing-faq">
         <summary>How do I arrange a leasing consultation?</summary>
         <p>Submit the enquiry form with your contact details and requirement. The leasing team will follow up regarding availability and site visits.</p>
       </details>
@@ -2320,12 +685,12 @@ body {
 </section>
 
 <!-- 9. CONTACT -->
-<section id="contact" aria-label="Contact and enquiry">
+<section id="contact" class="home-section home-dark" aria-label="Contact and enquiry">
   <div class="contact-inner">
     <div class="contact-info reveal-left">
-      <span class="section-tag">Get in Touch</span>
-      <h2 class="section-title">Secure Your Space at Ahmedabad's Most Iconic Address</h2>
-      <p>Reach out to the leasing-assistance team to discuss current floor availability, commercial terms and fit-out requirements at Million Minds Tech City. All details are subject to written confirmation.</p>
+      <p class="section-tag">Enquiries</p>
+      <h2 class="section-title">Talk to the leasing team</h2>
+      <p>Discuss floor availability, commercial terms or a site visit. Availability and terms are subject to written confirmation.</p>
       <div class="contact-details">
         <div class="contact-detail-item">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -2399,8 +764,7 @@ body {
     <div class="footer-top">
       <div class="footer-brand">
         <div class="footer-logo">Million <span>Minds</span> Tech</div>
-        <div class="footer-tagline">Million Minds Tech City Ahmedabad</div>
-        <p>An independent, source-led project guide covering office space, M One, location, specifications, amenities and publicly reported companies.</p>
+        <p>Independent project information and leasing assistance by PIKORUA Realty.</p>
       </div>
       <div class="footer-col">
         <h4>Quick Links</h4>
@@ -2410,13 +774,9 @@ body {
           <li><a href="/million-minds-tech-city-address-location">Address &amp; Location</a></li>
           <li><a href="/million-minds-tech-city-companies">Companies</a></li>
           <li><a href="/m-one-million-minds-tech-city">M One</a></li>
-          <li><a href="/office-space-ahmedabad">Ahmedabad Office Space</a></li>
-          <li><a href="/million-minds-tech-city-office-space">Office Space</a></li>
-          <li><a href="/office-space-sg-highway-ahmedabad">SG Highway Offices</a></li>
           <li><a href="/blog">Research &amp; Guides</a></li>
           <li><a href="/site-index">Site Index</a></li>
           <li><a href="/about">About This Website</a></li>
-          <li><a href="/contact">Contact</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -2431,9 +791,8 @@ body {
       </div>
     </div>
     <div class="footer-bottom">
-      <p>Independent information &amp; leasing assistance by PIKORUA Realty · <a href="/disclaimer">Disclaimer</a> · <a href="/privacy-policy">Privacy</a> · <a href="/terms">Terms</a></p>
+      <p><a href="/disclaimer">Disclaimer</a> · <a href="/privacy-policy">Privacy</a> · <a href="/terms">Terms</a></p>
     </div>
-    <p class="seo-disclaimer">This website is an independent real-estate information and enquiry-assistance platform and is not the official website of Ganesh Housing Limited or Million Minds Tech City, unless expressly stated otherwise. Project information is compiled from publicly available sources and should be independently verified before a leasing or investment decision.</p>
   </div>
 </footer>
 
@@ -2465,173 +824,6 @@ body {
       link_url: tracked.getAttribute('href') || ''
     });
   });
-
-  // ── SCROLL REVEAL (set up FIRST so sections never stay hidden) ──
-  try {
-    var revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
-    if ('IntersectionObserver' in window) {
-      var revealObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12 });
-
-      revealEls.forEach(function (el) {
-        revealObserver.observe(el);
-      });
-    } else {
-      // Fallback: make everything visible immediately
-      revealEls.forEach(function (el) {
-        el.classList.add('visible');
-      });
-    }
-  } catch (e) {
-    // If observer fails, force all visible
-    try {
-      document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(function (el) {
-        el.classList.add('visible');
-      });
-    } catch (e2) {}
-  }
-
-  // ── NAVBAR SCROLL BEHAVIOUR ──
-  try {
-    var navbar = document.getElementById('navbar');
-    if (navbar) {
-      var onScroll = function () {
-        if (window.scrollY > 60) {
-          navbar.classList.add('scrolled');
-        } else {
-          navbar.classList.remove('scrolled');
-        }
-      };
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-    }
-  } catch (e) {}
-
-  // ── MOBILE HAMBURGER ──
-  try {
-    var hamburger = document.getElementById('hamburger');
-    var navLinks = document.getElementById('navLinks');
-    if (hamburger && navLinks) {
-      hamburger.addEventListener('click', function () {
-        var isOpen = navLinks.classList.toggle('open');
-        hamburger.classList.toggle('open', isOpen);
-        hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      });
-
-      // Close nav when a link is clicked
-      var links = navLinks.querySelectorAll('a');
-      links.forEach(function (link) {
-        link.addEventListener('click', function () {
-          navLinks.classList.remove('open');
-          hamburger.classList.remove('open');
-          hamburger.setAttribute('aria-expanded', 'false');
-        });
-      });
-    }
-  } catch (e) {}
-
-  // ── LIGHTBOX ──
-  try {
-    var galleryImages = [
-      './images/08_rockefeller-center.webp',
-      './images/01_gallery10.webp',
-      './images/02_ganesh.webp',
-      './images/03_master_hotel.webp',
-      './images/04_master_mall.webp',
-      './images/05_phase-coliving-new.webp',
-      './images/06_phase-residences.webp',
-      './images/07_phase-tower.webp',
-      './images/09_rsp.webp',
-      './images/10_visitor-centre.webp'
-    ];
-
-    var lightbox = document.getElementById('lightbox');
-    var lightboxImg = document.getElementById('lightbox-img');
-    var lightboxClose = document.getElementById('lightboxClose');
-    var lightboxPrev = document.getElementById('lightboxPrev');
-    var lightboxNext = document.getElementById('lightboxNext');
-    var currentIndex = 0;
-
-    function openLightbox(index) {
-      if (!lightbox || !lightboxImg) return;
-      currentIndex = index;
-      lightboxImg.src = galleryImages[currentIndex];
-      lightboxImg.alt = 'Gallery image ' + (currentIndex + 1);
-      lightbox.classList.add('active');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeLightbox() {
-      if (!lightbox) return;
-      lightbox.classList.remove('active');
-      document.body.style.overflow = '';
-      if (lightboxImg) lightboxImg.src = '';
-    }
-
-    function showPrev() {
-      currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
-      if (lightboxImg) {
-        lightboxImg.src = galleryImages[currentIndex];
-        lightboxImg.alt = 'Gallery image ' + (currentIndex + 1);
-      }
-    }
-
-    function showNext() {
-      currentIndex = (currentIndex + 1) % galleryImages.length;
-      if (lightboxImg) {
-        lightboxImg.src = galleryImages[currentIndex];
-        lightboxImg.alt = 'Gallery image ' + (currentIndex + 1);
-      }
-    }
-
-    // Attach click handlers to gallery items
-    var galleryItems = document.querySelectorAll('.gallery-item');
-    galleryItems.forEach(function (item) {
-      item.addEventListener('click', function () {
-        var idx = parseInt(item.getAttribute('data-index'), 10);
-        if (!isNaN(idx)) openLightbox(idx);
-      });
-    });
-
-    if (lightboxClose) {
-      lightboxClose.addEventListener('click', closeLightbox);
-    }
-
-    if (lightboxPrev) {
-      lightboxPrev.addEventListener('click', function (e) {
-        e.stopPropagation();
-        showPrev();
-      });
-    }
-
-    if (lightboxNext) {
-      lightboxNext.addEventListener('click', function (e) {
-        e.stopPropagation();
-        showNext();
-      });
-    }
-
-    if (lightbox) {
-      lightbox.addEventListener('click', function (e) {
-        if (e.target === lightbox) closeLightbox();
-      });
-    }
-
-    // Keyboard navigation
-    document.addEventListener('keydown', function (e) {
-      if (!lightbox || !lightbox.classList.contains('active')) return;
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') showPrev();
-      if (e.key === 'ArrowRight') showNext();
-    });
-
-  } catch (e) {}
 
   // ── CONTACT FORM ──
   try {
@@ -2730,47 +922,7 @@ body {
     }
   } catch (e) {}
 
-  // ── LOADING SCREEN CLEANUP ──
-  try {
-    var loadingScreen = document.getElementById('loading-screen');
-    if (loadingScreen) {
-      // After CSS animation completes, remove from DOM
-      loadingScreen.addEventListener('animationend', function (e) {
-        if (e.animationName === 'loadingFadeOut') {
-          loadingScreen.style.display = 'none';
-        }
-      });
-    }
-  } catch (e) {}
-
-})();
-</script>
-<script id="mg-reveal-failsafe">
-/* Guarantees scroll-reveal content is always shown, even if the site's main
-   script errors before setting up its IntersectionObserver. Isolated + idempotent. */
-(function () {
-  "use strict";
-  function revealAll() {
-    var els = document.querySelectorAll(".reveal:not(.visible)");
-    for (var i = 0; i < els.length; i++) { els[i].classList.add("visible"); }
-  }
-  function arm() {
-    if (!("IntersectionObserver" in window)) { revealAll(); return; }
-    try {
-      var obs = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); }
-        });
-      }, { threshold: 0.05, rootMargin: "0px 0px -30px 0px" });
-      var els = document.querySelectorAll(".reveal");
-      for (var i = 0; i < els.length; i++) { obs.observe(els[i]); }
-    } catch (err) { revealAll(); }
-    setTimeout(revealAll, 2500);
-  }
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", arm);
-  } else { arm(); }
-  window.addEventListener("load", function () { setTimeout(revealAll, 1500); });
+  // ── END CONTACT FORM ──
 })();
 </script>
 
@@ -2865,6 +1017,7 @@ body {
   var leadStorageKey = "mg_v1_lead_submitted";
   var body = document.body;
   var gate = document.getElementById("mg-otp-gate");
+  var galleryDialog = document.getElementById("lightbox");
   var site = document.getElementById("mg-site-content");
   var contactForm = document.getElementById("contactForm");
   var contactSubmitButton = contactForm && contactForm.querySelector(".form-submit");
@@ -2969,7 +1122,11 @@ body {
 
   function showGate() {
     if (!gate || !document.body.contains(gate)) return;
-    if (alreadyHandled()) return;
+    if (!gate.hidden || alreadyHandled()) return;
+    if (galleryDialog && galleryDialog.open) {
+      galleryDialog.addEventListener("close", showGate, { once: true });
+      return;
+    }
     if (contactSubmitButton && contactSubmitButton.disabled) {
       popupDeferred = true;
       return;

@@ -4,7 +4,7 @@ import vm from 'node:vm';
 
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const script = html.match(/<script id="mg-otp-gate-script">([\s\S]*?)<\/script>/)?.[1];
-const contactScript = html.match(/\/\/ [^\n]*CONTACT FORM[^\n]*\n([\s\S]*?)\/\/ [^\n]*LOADING SCREEN CLEANUP/)?.[1];
+const contactScript = html.match(/\/\/ [^\n]*CONTACT FORM[^\n]*\n([\s\S]*?)\/\/ [^\n]*END CONTACT FORM/)?.[1];
 assert.ok(script, 'homepage lead popup script must exist');
 assert.ok(contactScript, 'homepage contact form script must exist');
 for (const [field, label] of [['requirement', 'Requirement'], ['budget', 'Budget']]) {
@@ -123,6 +123,14 @@ fresh.timers[0].callback();
 assert.equal(fresh.element('mg-otp-gate').hidden, false, 'popup should become visible after the timer');
 assert.ok(fresh.classes.has('mg-locked'), 'page should lock while the popup is open');
 assert.equal(fresh.element('mg-site-content').inert, true, 'background should become inert');
+
+const browsingGallery = runPopup();
+browsingGallery.element('lightbox').open = true;
+browsingGallery.timers[0].callback();
+assert.equal(browsingGallery.element('mg-otp-gate').hidden, true, 'popup must wait while the gallery dialog is open');
+browsingGallery.element('lightbox').open = false;
+browsingGallery.element('lightbox').dispatchEvent({ type: 'close' });
+assert.equal(browsingGallery.element('mg-otp-gate').hidden, false, 'popup can open after the gallery closes');
 
 const returningLead = runPopup({ leadSubmitted: true });
 assert.equal(returningLead.timers.length, 0, 'a visitor who already submitted details must not get the popup');

@@ -15,4 +15,43 @@
   --brand-line: #d1d1d1;
   --brand-white: #ffffff;
   --brand-gradient: linear-gradient(to right, var(--brand-blue), var(--brand-green));
+  --glass-navy: rgb(10 21 38 / 84%);
+  --glass-stroke: rgb(255 255 255 / 19%);
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 16%);
+  --glass-ease: cubic-bezier(.22, .72, .25, 1);
+}
+
+.glass-disclosure summary,
+.faq-list summary { list-style: none; }
+.glass-disclosure summary::-webkit-details-marker,
+.faq-list summary::-webkit-details-marker { display: none; }
+.chevron,
+.faq-list summary::after {
+  content: "";
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: transform 220ms var(--glass-ease);
+}
+.glass-disclosure[open] > summary .chevron,
+.faq-list details[open] > summary::after { transform: translateY(3px) rotate(225deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .glass-disclosure:not(.nav-disclosure),
+    .faq-list details { interpolate-size: allow-keywords; }
+    .glass-disclosure:not(.nav-disclosure)::details-content,
+    .faq-list details::details-content {
+      height: 0;
+      opacity: 0;
+      overflow: clip;
+      transition: height 320ms var(--glass-ease), opacity 230ms ease, content-visibility 320ms allow-discrete;
+    }
+    .glass-disclosure:not(.nav-disclosure)[open]::details-content,
+    .faq-list details[open]::details-content { height: auto; opacity: 1; }
+  }
 }
