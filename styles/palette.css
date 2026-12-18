@@ -1,0 +1,18 @@
+/* Brand colors from the reference site's style.css and main.css. */
+:root {
+  --brand-navy: #0a1526;
+  --brand-navy-deep: #0b1a2b;
+  --brand-navy-panel: #0e1f3a;
+  --brand-blue: #1c75b7;
+  --brand-blue-dark: #185b95;
+  --brand-blue-light: #88afef;
+  --brand-green: #1d9c59;
+  --brand-green-dark: #253021;
+  --brand-ink: #111827;
+  --brand-muted: #494542;
+  --brand-surface: #fbfafa;
+  --brand-surface-muted: #eeeef0;
+  --brand-line: #d1d1d1;
+  --brand-white: #ffffff;
+  --brand-gradient: linear-gradient(to right, var(--brand-blue), var(--brand-green));
+}
