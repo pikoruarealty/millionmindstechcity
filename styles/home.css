@@ -519,3 +519,12 @@ html:has(.gallery-dialog[open]) { overflow: hidden; }
 @media (forced-colors: active) {
   .hero-content h1 span:not(.visually-hidden) { background: none; -webkit-text-fill-color: currentColor; }
 }
+
+/* ---- Spacing refinements ---- */
+img { max-width: 100%; height: auto; }
+h1, h2 { text-wrap: balance; }
+p { text-wrap: pretty; }
+@media (max-width: 560px) {
+  .seo-hub-grid { gap: 10px; }
+  .footer-col ul { gap: 8px 14px; }
+}
