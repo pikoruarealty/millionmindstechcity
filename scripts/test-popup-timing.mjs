@@ -7,6 +7,14 @@ const script = html.match(/<script id="mg-otp-gate-script">([\s\S]*?)<\/script>/
 const contactScript = html.match(/\/\/ [^\n]*CONTACT FORM[^\n]*\n([\s\S]*?)\/\/ [^\n]*LOADING SCREEN CLEANUP/)?.[1];
 assert.ok(script, 'homepage lead popup script must exist');
 assert.ok(contactScript, 'homepage contact form script must exist');
+for (const [field, label] of [['requirement', 'Requirement'], ['budget', 'Budget']]) {
+  const select = html.match(new RegExp(`<select name="${field}"[^>]* required>\\s*([^\\n]+)`));
+  assert.equal(
+    select?.[1].trim(),
+    `<option value="" selected disabled hidden>Select ${label}</option>`,
+    `${label} must start empty and its placeholder must be unavailable in the dropdown`,
+  );
+}
 
 function storage(initial = {}) {
   const values = new Map(Object.entries(initial));
