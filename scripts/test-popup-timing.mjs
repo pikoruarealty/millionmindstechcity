@@ -24,7 +24,7 @@ function storage(initial = {}) {
   };
 }
 
-function runPopup({ leadSubmitted = false, legacyUnlocked = false, sessionDismissed = false, contactResponse } = {}) {
+function runPopup({ leadSubmitted = false, legacyUnlocked = false, sessionDismissed = false, contactResponse, verifyResponse } = {}) {
   const classes = new Set();
   const timers = [];
   const requests = [];
@@ -47,24 +47,29 @@ function runPopup({ leadSubmitted = false, legacyUnlocked = false, sessionDismis
   const element = id => {
     if (!elements.has(id)) {
       const handlers = new Map();
+      const attributes = new Map();
       const node = {
-        hidden: id === 'mg-otp-gate',
+        hidden: ['mg-otp-gate', 'mg-otp-step', 'mg-success-step'].includes(id),
         inert: false,
         disabled: false,
         textContent: '',
+        value: '',
         removed: false,
         style: {},
         classList: makeClassList(),
         __values: {},
         addEventListener: (type, handler) => handlers.set(type, handler),
         dispatchEvent: event => handlers.get(event.type)?.(event),
+        setAttribute: (name, value) => attributes.set(name, value),
+        getAttribute: name => attributes.get(name),
+        removeAttribute: name => attributes.delete(name),
         querySelector: selector => id === 'contactForm' ? element(selector) : { focus() {} },
         querySelectorAll: () => [],
         reset() {},
         remove() { node.removed = true; },
         __handlers: handlers,
       };
-      if (id === 'mg-otp-form') node.elements = { otp: { focus() {} } };
+      if (id === 'mg-otp-form') node.elements = { otp: { value: '', addEventListener() {}, focus() {}, select() {} } };
       elements.set(id, node);
     }
     return elements.get(id);
@@ -97,6 +102,7 @@ function runPopup({ leadSubmitted = false, legacyUnlocked = false, sessionDismis
     fetch: async (url, options) => {
       requests.push({ url, options });
       if (url === '/api/submit-lead') return contactResponse;
+      if (url === '/api/verify-otp' && verifyResponse) return verifyResponse;
       return { ok: true, json: async () => ({ ok: true, challenge: 'challenge-token' }) };
     },
     setInterval: () => 1,
@@ -170,11 +176,9 @@ dismissed.element('mg-continue-browsing').__handlers.get('click')();
 assert.equal(dismissed.sessionStorage.getItem('mg_v1_dismissed'), '1');
 assert.equal(dismissed.localStorage.getItem('mg_v1_lead_submitted'), null, 'continue browsing must not pretend a lead was submitted');
 
-const submitted = runPopup();
-submitted.timers[0].callback();
-submitted.element('mg-details-form').__values = {
-  requirement: 'Office space',
-  budget: '10-25 Lakh',
+const leadDetails = {
+  requirement: 'Showroom Space',
+  budget: 'Rs 2 Cr - Rs 3 Cr',
   first_name: 'Test',
   last_name: 'Lead',
   email: 'test@example.com',
@@ -182,9 +186,44 @@ submitted.element('mg-details-form').__values = {
   phone: '9876543210',
   website: '',
 };
-submitted.element('mg-details-form').__handlers.get('submit')({ preventDefault() {} });
+function submitPopupDetails(page, fields = leadDetails) {
+  page.timers[0].callback();
+  page.element('mg-details-form').__values = fields;
+  page.element('mg-details-form').__handlers.get('submit')({ preventDefault() {} });
+}
+
+let confirmVerification;
+const verifyResponse = new Promise(resolve => { confirmVerification = resolve; });
+const submitted = runPopup({ verifyResponse });
+submitted.element('#email').value = 'already-entered@example.com';
+submitPopupDetails(submitted);
 await nextTurn();
 assert.equal(submitted.requests[0]?.url, '/api/request-otp');
 assert.equal(submitted.localStorage.getItem('mg_v1_lead_submitted'), '1', 'accepted popup details must suppress future popups');
+assert.equal(submitted.element('mg-details-step').hidden, true);
+assert.equal(submitted.element('mg-otp-step').hidden, false);
 
-console.log('[test-popup-timing] 15-second delay and submitted-lead suppression passed');
+submitted.element('mg-otp-form').__values = { otp: '123456' };
+submitted.element('mg-otp-form').__handlers.get('submit')({ preventDefault() {} });
+assert.equal(submitted.element('mg-verify-otp').getAttribute('aria-busy'), 'true');
+confirmVerification({ ok: true, json: async () => ({ ok: true }) });
+await nextTurn();
+assert.equal(submitted.element('mg-success-step').hidden, false, 'verified enquiries show confirmation');
+assert.equal(submitted.element('mg-otp-step').hidden, true);
+assert.equal(submitted.element('#fname').value, 'Test Lead');
+assert.equal(submitted.element('#phone').value, '+91 9876543210');
+assert.equal(submitted.element('#email').value, 'already-entered@example.com', 'pre-existing details must be preserved');
+assert.equal(submitted.element('#interest').value, 'showroom');
+assert.equal(submitted.element('#message').value, 'Requirement: Showroom Space\nBudget: Rs 2 Cr - Rs 3 Cr');
+assert.deepEqual(submitted.requests.map(request => request.url), ['/api/request-otp', '/api/verify-otp'], 'prefill must not send another enquiry');
+submitted.element('mg-finish').__handlers.get('click')();
+assert.equal(submitted.element('mg-site-content').inert, false);
+
+const unverified = runPopup();
+submitPopupDetails(unverified);
+await nextTurn();
+unverified.element('mg-continue-browsing').__handlers.get('click')();
+assert.equal(unverified.element('#phone').value, '+91 9876543210', 'closing the OTP step keeps accepted details available in the enquiry form');
+assert.equal(unverified.requests.length, 1);
+
+console.log('[test-popup-timing] timing, suppression, OTP steps and enquiry prefill passed');

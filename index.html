@@ -1658,45 +1658,35 @@ body {
 
 <style id="mg-otp-gate-style">
   body.mg-locked { overflow: hidden !important; }
-  body.mg-locked #mg-site-content {
-    height: 100vh;
-    overflow: hidden;
-    pointer-events: none;
-    user-select: none;
-    filter: blur(5px);
-    transform: scale(1.018);
-    transform-origin: center top;
-    transition: filter 0.4s ease, transform 0.4s ease;
-  }
-  .mg-hidden { display: none !important; }
-  #mg-otp-gate[hidden] { display: none !important; }
+  #mg-otp-gate[hidden], #mg-otp-gate [hidden] { display: none !important; }
   #mg-otp-gate {
     position: fixed;
     inset: 0;
     z-index: 2147483647;
-    display: grid;
-    place-items: center;
-    padding: 20px;
+    display: flex;
+    padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
     overflow-y: auto;
-    background: rgba(0,0,0,0.8);
-    backdrop-filter: blur(8px) saturate(0.65);
-    -webkit-backdrop-filter: blur(8px) saturate(0.65);
-    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    animation: mgFadeIn 0.35s ease forwards;
+    overscroll-behavior: contain;
+    background: rgb(10 21 38 / 76%);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    animation: mgFadeIn 220ms ease-out both;
   }
   @keyframes mgFadeIn { from { opacity: 0; } to { opacity: 1; } }
   .mg-gate-card {
-    width: min(580px, 100%);
-    border-radius: 20px;
+    width: min(540px, 100%);
+    min-width: 0;
+    margin: auto;
+    border-radius: 16px;
     overflow: hidden;
     background: var(--brand-white);
-    box-shadow: 0 40px 100px rgba(0,0,0,0.45);
-    animation: mgSlideUp 0.4s cubic-bezier(0.22,1,0.36,1) forwards;
+    box-shadow: 0 24px 72px rgb(0 0 0 / 30%);
+    animation: mgSlideUp 320ms cubic-bezier(.22,1,.36,1) both;
   }
-  @keyframes mgSlideUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes mgSlideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
   .mg-gate-header {
     background: var(--brand-navy);
-    padding: 20px 28px 18px;
+    padding: 10px 22px 10px 28px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1708,56 +1698,68 @@ body {
     color: #fff;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    line-height: 1;
+    line-height: 1.3;
   }
   .mg-gate-logo span { color: var(--brand-blue-light); }
-  .mg-gate-badge {
-    font-size: 0.62rem;
-    font-weight: 700;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--brand-blue-light);
-    border: 1px solid color-mix(in srgb, var(--brand-blue-light) 45%, transparent);
-    border-radius: 20px;
-    padding: 4px 10px;
-    white-space: nowrap;
+  .mg-close {
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    min-height: 44px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--brand-white);
+    font-family: inherit;
+    font-size: 1.65rem;
+    line-height: 1;
+    cursor: pointer;
   }
-  .mg-gate-body { padding: 26px 28px 28px; }
+  .mg-close:hover { background: rgb(255 255 255 / 12%); }
+  .mg-gate-body { padding: 24px 28px; }
+  .mg-step { animation: mgSlideUp 260ms cubic-bezier(.22,1,.36,1) both; }
+  .mg-step-label {
+    margin: 0 0 6px;
+    color: var(--brand-blue-dark);
+    font-size: .75rem;
+    font-weight: 700;
+  }
   .mg-gate-title {
     margin: 0 0 5px;
     color: var(--brand-ink);
-    font-size: 1.2rem;
+    font-size: clamp(1.18rem, 4.5vw, 1.44rem);
     font-weight: 800;
     line-height: 1.25;
     letter-spacing: -0.01em;
   }
+  .mg-gate-title:focus { outline: none; }
   .mg-gate-subtitle {
-    margin: 0 0 20px;
+    margin: 0 0 16px;
     color: var(--brand-muted);
-    font-size: 0.83rem;
-    line-height: 1.6;
+    font-size: .89rem;
+    line-height: 1.5;
   }
   .mg-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 11px 13px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
   .mg-field {
     display: block;
     color: var(--brand-muted);
-    font-size: 0.68rem;
+    min-width: 0;
+    font-size: .8rem;
     font-weight: 700;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
   }
   .mg-field input,
   .mg-field select {
     width: 100%;
     box-sizing: border-box;
-    margin-top: 6px;
-    border: 1.5px solid var(--brand-line);
+    min-height: 44px;
+    margin-top: 5px;
+    border: 1px solid var(--brand-line);
     border-radius: 8px;
-    padding: 11px 12px;
+    padding: 9px 11px;
     background: var(--brand-surface);
     color: var(--brand-ink);
     font: inherit;
@@ -1785,23 +1787,19 @@ body {
   .mg-phone-wrap {
     display: flex;
     align-items: stretch;
-    margin-top: 6px;
-    border: 1.5px solid var(--brand-line);
+    margin-top: 5px;
+    border: 1px solid var(--brand-line);
     border-radius: 8px;
     background: var(--brand-surface);
     overflow: hidden;
     transition: border-color 0.18s, box-shadow 0.18s;
   }
-  .mg-phone-wrap select {
-    width: 88px;
-    margin: 0;
-    border: 0;
-    border-right: 1.5px solid var(--brand-line);
-    border-radius: 0;
+  .mg-phone-prefix {
+    display: grid;
+    place-items: center;
+    flex: 0 0 48px;
+    border-right: 1px solid var(--brand-line);
     background-color: var(--brand-surface-muted);
-    font-size: 0.76rem;
-    font-weight: 700;
-    padding: 11px 8px;
   }
   .mg-phone-wrap input {
     margin: 0;
@@ -1811,80 +1809,102 @@ body {
     flex: 1;
     min-width: 0;
   }
-  .mg-benefits {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 7px 10px;
-    margin: 16px 0 2px;
-  }
-  .mg-benefit-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    background: color-mix(in srgb, var(--brand-green) 8%, var(--brand-white));
-    border: 1px solid color-mix(in srgb, var(--brand-green) 28%, var(--brand-white));
-    border-radius: 20px;
-    padding: 4px 10px;
-    font-size: 0.67rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--brand-green-dark);
-  }
-  .mg-benefit-pill::before {
-    content: "";
-    display: inline-block;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--brand-green);
-    flex-shrink: 0;
-  }
+  .mg-phone-wrap input:focus { box-shadow: none; }
   .mg-primary-btn {
     width: 100%;
-    margin-top: 14px;
+    min-height: 46px;
+    margin-top: 16px;
     border: 0;
     border-radius: 10px;
-    padding: 14px 18px;
+    padding: 10px 16px;
     background: var(--brand-gradient);
     color: #fff;
     text-shadow: 0 1px 2px var(--brand-navy);
     box-shadow: 0 8px 22px rgba(13,27,46,0.22);
-    font-weight: 800;
-    font-size: 0.82rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font-weight: 700;
+    font-size: .95rem;
     cursor: pointer;
     transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
     font-family: inherit;
   }
   .mg-primary-btn:hover:not(:disabled) { background: var(--brand-blue-dark); transform: translateY(-1px); box-shadow: 0 12px 30px rgba(13,27,46,0.3); }
-  .mg-primary-btn:disabled { opacity: 0.65; cursor: not-allowed; transform: none; box-shadow: none; }
-  .mg-secondary-btn {
-    width: 100%;
-    margin-top: 9px;
-    border: 1.5px solid var(--brand-line);
-    border-radius: 10px;
-    padding: 11px 18px;
+  .mg-primary-btn:disabled { opacity: .85; cursor: wait; box-shadow: none; }
+  #mg-otp-gate button[aria-busy="true"]::before {
+    content: "";
+    display: inline-block;
+    width: .85em;
+    height: .85em;
+    margin-right: .6em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    vertical-align: -.1em;
+    animation: mgSpin 720ms linear infinite;
+  }
+  @keyframes mgSpin { to { transform: rotate(1turn); } }
+  .mg-otp-step, .mg-success-step { text-align: center; }
+  .mg-code-field { display: block; max-width: 260px; margin: 0 auto; text-align: left; }
+  .mg-code-field .mg-code-input {
+    min-height: 56px;
+    text-align: center;
+    font: 700 1.4rem/1.2 ui-monospace, monospace;
+    letter-spacing: .18em;
+    padding-inline-start: calc(11px + .18em);
+  }
+  .mg-otp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 10px;
+    margin-top: 4px;
+  }
+  .mg-text-btn {
+    min-height: 44px;
+    border: 0;
+    padding: 6px 4px;
     background: transparent;
-    color: var(--brand-muted);
+    color: var(--brand-blue-dark);
     cursor: pointer;
     font: inherit;
-    font-size: 0.82rem;
-    transition: border-color 0.18s, color 0.18s;
+    font-size: .84rem;
+    font-weight: 700;
   }
-  .mg-secondary-btn:hover { border-color: var(--brand-blue); color: var(--brand-ink); }
-  #mg-continue-browsing[hidden] { display: none !important; }
-  .mg-resend-btn:disabled { opacity: 0.55; cursor: wait; }
-  .mg-consent { margin: 12px 0 0; text-align: center; color: var(--brand-muted); font-size: 0.72rem; line-height: 1.55; }
-  .mg-gate-error { min-height: 18px; margin: 10px 0 0; color: #c0392b; font-size: 0.8rem; font-weight: 600; text-align: center; }
-  .mg-otp-copy { margin: 0 0 20px; text-align: center; color: var(--brand-muted); font-size: 0.88rem; line-height: 1.6; }
+  .mg-text-btn:hover:not(:disabled) { text-decoration: underline; }
+  .mg-text-btn:disabled { color: var(--brand-muted); cursor: default; }
+  .mg-success-icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--brand-green) 15%, var(--brand-white));
+    color: var(--brand-green-dark);
+    animation: mgVerified 350ms cubic-bezier(.18,.8,.35,1.25) both;
+  }
+  .mg-success-icon::after {
+    content: "";
+    width: 20px;
+    height: 11px;
+    border: solid currentColor;
+    border-width: 0 0 3px 3px;
+    transform: translateY(-2px) rotate(-45deg);
+  }
+  @keyframes mgVerified { from { opacity: 0; transform: scale(.65); } to { opacity: 1; transform: scale(1); } }
+  .mg-consent { margin: 9px 0 0; text-align: center; color: var(--brand-muted); font-size: .74rem; line-height: 1.45; }
+  .mg-gate-error { margin: 10px 0 0; color: #a32b24; font-size: .86rem; font-weight: 600; }
+  .mg-gate-error:empty { margin: 0; }
   @media (max-width: 620px) {
-    .mg-gate-header { padding: 16px 20px 14px; }
-    .mg-gate-body { padding: 20px 20px 22px; }
-    .mg-grid { grid-template-columns: 1fr; }
-    .mg-gate-title { font-size: 1.08rem; }
+    .mg-gate-header { padding: 4px 10px 4px 16px; }
+    .mg-gate-body { padding: 17px 16px 18px; }
+    .mg-grid { gap: 8px 10px; }
+    .mg-grid > :not(.mg-field-name) { grid-column: 1 / -1; }
+    .mg-field input, .mg-field select { font-size: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #mg-otp-gate, .mg-gate-card, .mg-step, .mg-success-icon,
+    #mg-otp-gate button[aria-busy="true"]::before { animation: none; }
+    #mg-otp-gate * { transition: none; }
   }
 </style>
 <!-- BRAND ICONS -->
@@ -2334,16 +2354,16 @@ body {
         <div class="form-row">
           <div class="form-group">
             <label for="fname">Full Name</label>
-            <input type="text" id="fname" name="fname" placeholder="Your full name" required>
+            <input type="text" id="fname" name="fname" autocomplete="name" placeholder="Your full name" required>
           </div>
           <div class="form-group">
             <label for="phone">Phone Number</label>
-            <input type="tel" id="phone" name="phone" placeholder="+91 00000 00000" required>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+91 00000 00000" required>
           </div>
         </div>
         <div class="form-group">
           <label for="email">Email Address</label>
-          <input type="email" id="email" name="email" placeholder="your@email.com" required>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="your@email.com" required>
         </div>
         <div class="form-group">
           <label for="interest">Area of Interest</label>
@@ -2351,6 +2371,8 @@ body {
             <option value="">Select an option</option>
             <option value="office">Office Space</option>
             <option value="retail">Retail / F&amp;B</option>
+            <option value="showroom">Showroom Space</option>
+            <option value="hospitality">Hospitality Enquiry</option>
             <option value="suite">Luxury Suite</option>
             <option value="rooftop">Rooftop Terrace</option>
             <option value="other">Other</option>
@@ -2753,16 +2775,17 @@ body {
 </script>
 
 </div>
-<section id="mg-otp-gate" role="dialog" aria-modal="true" aria-label="Share requirements and verify your phone number" hidden>
+<section id="mg-otp-gate" role="dialog" aria-modal="true" aria-label="Leasing enquiry" hidden>
   <div class="mg-gate-card">
     <div class="mg-gate-header">
       <div class="mg-gate-logo">Million <span>Minds</span> Tech City</div>
-      <div class="mg-gate-badge">SG Highway · Ahmedabad</div>
+      <button class="mg-close" id="mg-continue-browsing" type="button" aria-label="Close enquiry and continue browsing">×</button>
     </div>
     <div class="mg-gate-body">
-      <div id="mg-details-step">
-        <p class="mg-gate-title">Get Exclusive Access to Leasing Details</p>
-        <p class="mg-gate-subtitle">Share your requirement and we'll connect you directly with the leasing team.</p>
+      <div id="mg-details-step" class="mg-step">
+        <p class="mg-step-label">Step 1 of 2</p>
+        <h2 class="mg-gate-title" id="mg-details-title" tabindex="-1">Tell us what space you need</h2>
+        <p class="mg-gate-subtitle">Share your requirements and contact details with our leasing team.</p>
         <form id="mg-details-form">
           <label class="mg-honeypot" aria-hidden="true">Website
             <input type="text" name="website" tabindex="-1" autocomplete="off">
@@ -2787,47 +2810,50 @@ body {
                 <option value="Rs 10 Cr+">&#8377;10 Cr+</option>
               </select>
             </label>
-            <label class="mg-field">First Name
-              <input type="text" name="first_name" placeholder="First Name" autocomplete="given-name" required>
+            <label class="mg-field mg-field-name">First Name
+              <input type="text" name="first_name" autocomplete="given-name" required>
             </label>
-            <label class="mg-field">Last Name
-              <input type="text" name="last_name" placeholder="Last Name" autocomplete="family-name" required>
+            <label class="mg-field mg-field-name">Last Name
+              <input type="text" name="last_name" autocomplete="family-name" required>
             </label>
             <label class="mg-field">Email Address
               <input type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
             </label>
-            <label class="mg-field">Phone Number
+            <div class="mg-field">
+              <label for="mg-phone">Phone Number</label>
               <div class="mg-phone-wrap">
-                <select name="country_code" aria-label="Country code">
-                  <option value="+91">IN +91</option>
-                </select>
-                <input type="tel" name="phone" inputmode="numeric" autocomplete="tel-national" placeholder="9876543210" maxlength="10" required>
+                <span class="mg-phone-prefix" id="mg-phone-prefix">+91</span>
+                <input type="hidden" name="country_code" value="+91">
+                <input id="mg-phone" type="tel" name="phone" inputmode="numeric" autocomplete="tel-national" aria-describedby="mg-phone-prefix" placeholder="10-digit number" required>
               </div>
-            </label>
+            </div>
           </div>
-          <div class="mg-benefits">
-            <span class="mg-benefit-pill">Instant Call Back</span>
-            <span class="mg-benefit-pill">Floor Plans</span>
-            <span class="mg-benefit-pill">Priority Site Visit</span>
-          </div>
-          <button class="mg-primary-btn" id="mg-send-otp" type="submit">Get Exclusive Access</button>
           <p class="mg-gate-error" id="mg-details-error" aria-live="polite"></p>
-          <button class="mg-secondary-btn" id="mg-continue-browsing" type="button" hidden>Continue browsing without registering</button>
-          <p class="mg-consent">By submitting, you agree to receive property updates via call, SMS &amp; email.</p>
+          <button class="mg-primary-btn" id="mg-send-otp" type="submit">Send verification code</button>
+          <p class="mg-consent">By continuing, you agree to receive property updates by call, SMS and email.</p>
         </form>
       </div>
-      <div id="mg-otp-step" class="mg-hidden">
-        <p class="mg-gate-title">Verify Your Phone Number</p>
-        <p class="mg-otp-copy">We sent a 6-digit OTP to <strong id="mg-phone-label"></strong>.<br>Enter it below to unlock exclusive leasing details.</p>
+      <div id="mg-otp-step" class="mg-step mg-otp-step" hidden>
+        <p class="mg-step-label">Step 2 of 2</p>
+        <h2 class="mg-gate-title" id="mg-otp-title" tabindex="-1">Verify your phone number</h2>
+        <p class="mg-gate-subtitle" id="mg-otp-instructions">Enter the 6-digit code sent to <strong id="mg-phone-label"></strong>.</p>
         <form id="mg-otp-form">
-          <label class="mg-field">Enter OTP Code
-            <input type="text" name="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="0 0 0 0 0 0" required style="letter-spacing:0.3em;font-size:1.3rem;text-align:center;padding:14px 12px;">
+          <label class="mg-field mg-code-field">Verification code
+            <input class="mg-code-input" type="text" name="otp" inputmode="numeric" autocomplete="one-time-code" aria-describedby="mg-otp-instructions mg-otp-error" placeholder="000000" required>
           </label>
-          <button class="mg-primary-btn" id="mg-verify-otp" type="submit">Verify &amp; View Leasing Details</button>
-          <button class="mg-secondary-btn mg-resend-btn" id="mg-resend-otp" type="button">Resend OTP</button>
-          <button class="mg-secondary-btn" id="mg-change-phone" type="button">Change details</button>
           <p class="mg-gate-error" id="mg-otp-error" aria-live="polite"></p>
+          <button class="mg-primary-btn" id="mg-verify-otp" type="submit">Verify phone number</button>
+          <div class="mg-otp-actions">
+            <button class="mg-text-btn" id="mg-change-phone" type="button">Change details</button>
+            <button class="mg-text-btn" id="mg-resend-otp" type="button">Resend code</button>
+          </div>
         </form>
+      </div>
+      <div id="mg-success-step" class="mg-step mg-success-step" hidden>
+        <span class="mg-success-icon" aria-hidden="true"></span>
+        <h2 class="mg-gate-title" id="mg-success-title" tabindex="-1">Phone verified</h2>
+        <p class="mg-gate-subtitle">Your details have been sent to our leasing team.</p>
+        <button class="mg-primary-btn" id="mg-finish" type="button">Continue browsing</button>
       </div>
     </div>
   </div>
@@ -2844,9 +2870,10 @@ body {
   var contactSubmitButton = contactForm && contactForm.querySelector(".form-submit");
   var detailsStep = document.getElementById("mg-details-step");
   var otpStep = document.getElementById("mg-otp-step");
+  var successStep = document.getElementById("mg-success-step");
   var detailsForm = document.getElementById("mg-details-form");
   var otpForm = document.getElementById("mg-otp-form");
-  var reqSelect = document.getElementById("mg-requirement");
+  var otpInput = otpForm.elements.otp;
   var sendBtn = document.getElementById("mg-send-otp");
   var verifyBtn = document.getElementById("mg-verify-otp");
   var detailsError = document.getElementById("mg-details-error");
@@ -2855,9 +2882,13 @@ body {
   var phoneLabel = document.getElementById("mg-phone-label");
   var changeBtn = document.getElementById("mg-change-phone");
   var resendBtn = document.getElementById("mg-resend-otp");
-  var lead = null;
+  var finishBtn = document.getElementById("mg-finish");
+  var acceptedLead = null;
   var challenge = "";
+  var requestPending = false;
+  var resendSeconds = 0;
   var resendTimer = null;
+  var returnFocus = null;
   var popupDeferred = false;
 
   function requestJson(url, payload) {
@@ -2871,7 +2902,7 @@ body {
     if (controller) options.signal = controller.signal;
     return fetch(url, options).then(function (res) {
       return res.json().catch(function () { return {}; }).then(function (data) {
-        if (!res.ok) throw new Error(data.error || "Something went wrong. Please try again.");
+        if (!res.ok || data.ok !== true) throw new Error(data.error || "Something went wrong. Please try again.");
         return data;
       });
     }).catch(function (err) {
@@ -2886,10 +2917,54 @@ body {
     try { localStorage.setItem(leadStorageKey, "1"); } catch (e) {}
   }
 
+  function isGateOpen() {
+    return !gate.hidden && body.contains(gate);
+  }
+
+  function prefillEnquiry(details) {
+    if (!contactForm || !details) return;
+    var interestValues = {
+      "Office Space": "office",
+      "Retail / F&B": "retail",
+      "Showroom Space": "showroom",
+      "Hospitality Enquiry": "hospitality"
+    };
+    var fields = {
+      "#fname": details.first_name + " " + details.last_name,
+      "#phone": details.country_code + " " + details.phone,
+      "#email": details.email,
+      "#interest": interestValues[details.requirement],
+      "#message": "Requirement: " + details.requirement + "\nBudget: " + details.budget
+    };
+    Object.keys(fields).forEach(function (selector) {
+      var field = contactForm.querySelector(selector);
+      if (field && !field.value.trim() && fields[selector]) field.value = fields[selector];
+    });
+  }
+
   function closeGate() {
+    clearInterval(resendTimer);
+    acceptedLead = null;
+    challenge = "";
     body.classList.remove("mg-locked");
     if (site) site.inert = false;
-    if (gate) gate.remove();
+    gate.remove();
+    if (returnFocus && returnFocus.isConnected) returnFocus.focus({ preventScroll: true });
+  }
+
+  function dismissGate() {
+    try { sessionStorage.setItem("mg_v1_dismissed", "1"); } catch (e) {}
+    prefillEnquiry(acceptedLead);
+    closeGate();
+  }
+
+  function showStep(step) {
+    detailsStep.hidden = step !== detailsStep;
+    otpStep.hidden = step !== otpStep;
+    successStep.hidden = step !== successStep;
+    gate.scrollTop = 0;
+    var heading = step.querySelector(".mg-gate-title");
+    if (heading) heading.focus({ preventScroll: true });
   }
 
   function showGate() {
@@ -2899,14 +2974,35 @@ body {
       popupDeferred = true;
       return;
     }
+    returnFocus = document.activeElement;
     gate.hidden = false;
     body.classList.add("mg-locked");
     if (site) site.inert = true;
     window.requestAnimationFrame(function () {
-      var firstField = detailsForm.querySelector("select, input, button");
-      if (firstField) firstField.focus();
+      if (isGateOpen()) showStep(detailsStep);
     });
   }
+
+  gate.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      dismissGate();
+      return;
+    }
+    if (event.key !== "Tab") return;
+    var controls = Array.from(gate.querySelectorAll(
+      'button:not(:disabled), select:not(:disabled), input:not(:disabled):not([type="hidden"]):not([tabindex="-1"])'
+    )).filter(function (control) { return control.getClientRects().length > 0; });
+    var first = controls[0];
+    var last = controls[controls.length - 1];
+    if (event.shiftKey && first && (document.activeElement === first || !controls.includes(document.activeElement))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && last && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
 
   // Never show again after either lead form succeeds. "Continue browsing" only skips this browser session.
   function alreadyHandled() {
@@ -2934,7 +3030,8 @@ body {
     var data = new FormData(detailsForm);
     var requirement = String(data.get("requirement") || "").trim();
     var phone = String(data.get("phone") || "").replace(/\D/g, "");
-    lead = {
+    if (phone.length === 12 && phone.startsWith("91")) phone = phone.slice(2);
+    var details = {
       requirement: requirement,
       budget: String(data.get("budget") || "").trim(),
       first_name: String(data.get("first_name") || "").trim(),
@@ -2944,109 +3041,146 @@ body {
       phone: phone,
       website: String(data.get("website") || "")
     };
-    if (!lead.requirement || !lead.budget || !lead.first_name || !lead.last_name || !lead.email || !lead.phone) {
+    if (!details.requirement || !details.budget || !details.first_name || !details.last_name || !details.email || !details.phone) {
       detailsError.textContent = "Please complete all required fields.";
       return false;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(details.email)) {
       detailsError.textContent = "Please enter a valid email address.";
       return false;
     }
-    if (!/^\d{10}$/.test(lead.phone)) {
+    if (!/^\d{10}$/.test(details.phone)) {
       detailsError.textContent = "Please enter a valid 10-digit phone number.";
       return false;
     }
-    return true;
+    return details;
   }
 
-  function startResendCooldown(seconds) {
-    var remaining = seconds || 30;
+  function updateControls() {
+    sendBtn.disabled = requestPending;
+    verifyBtn.disabled = requestPending;
+    changeBtn.disabled = requestPending;
+    resendBtn.disabled = requestPending || resendSeconds > 0;
+    if (resendBtn.getAttribute("aria-busy") !== "true") {
+      resendBtn.textContent = resendSeconds > 0 ? "Resend in " + resendSeconds + "s" : "Resend code";
+    }
+  }
+
+  function startResendCooldown() {
+    var deadline = Date.now() + 30000;
     clearInterval(resendTimer);
-    resendBtn.disabled = true;
-    resendBtn.textContent = "Resend OTP in " + remaining + "s";
+    resendSeconds = 30;
+    updateControls();
     resendTimer = setInterval(function () {
-      remaining -= 1;
-      if (remaining <= 0) {
-        clearInterval(resendTimer);
-        resendBtn.disabled = false;
-        resendBtn.textContent = "Resend OTP";
-      } else {
-        resendBtn.textContent = "Resend OTP in " + remaining + "s";
-      }
-    }, 1000);
+      resendSeconds = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+      if (resendSeconds === 0) clearInterval(resendTimer);
+      updateControls();
+    }, 500);
   }
 
-  function sendOtp(button, errorTarget) {
-    button.disabled = true;
-    var originalText = button.textContent;
-    button.textContent = "Sending OTP...";
+  function startRequest(button, label) {
+    requestPending = true;
+    button.setAttribute("aria-busy", "true");
+    button.textContent = label;
+    updateControls();
+  }
+
+  function finishRequest(button, label) {
+    requestPending = false;
+    button.removeAttribute("aria-busy");
+    button.textContent = label;
+    updateControls();
+  }
+
+  function sendOtp(details, button, errorTarget) {
+    var isResend = button === resendBtn;
+    startRequest(button, "Sending code…");
     errorTarget.textContent = "";
-    return requestJson("/api/request-otp", lead)
+    return requestJson("/api/request-otp", details)
       .then(function (result) {
         if (!result.challenge) throw new Error("OTP could not be started. Please try again.");
         rememberLead();
+        if (!isGateOpen()) {
+          prefillEnquiry(details);
+          return;
+        }
+        acceptedLead = details;
         challenge = result.challenge;
-        phoneLabel.textContent = "IN +91 " + lead.phone;
-        detailsStep.classList.add("mg-hidden");
-        otpStep.classList.remove("mg-hidden");
+        phoneLabel.textContent = details.country_code + " " + details.phone;
+        otpError.textContent = "";
         otpForm.reset();
-        otpForm.elements.otp.focus();
-        startResendCooldown(30);
+        if (isResend) otpInput.focus();
+        else showStep(otpStep);
+        startResendCooldown();
       })
       .catch(function (err) {
-        errorTarget.textContent = err.message || "Could not send OTP.";
-        if (continueBtn) continueBtn.hidden = false;
+        if (isGateOpen()) errorTarget.textContent = err.message || "Could not send the code.";
       })
       .finally(function () {
-        if (button !== resendBtn || !resendBtn.disabled) button.disabled = false;
-        if (button === sendBtn) button.textContent = "Get Exclusive Access";
-        else if (!resendBtn.disabled) button.textContent = originalText;
+        finishRequest(button, isResend ? "Resend code" : "Send verification code");
       });
   }
 
   detailsForm.addEventListener("submit", function (event) {
     event.preventDefault();
-    if (collectLead()) sendOtp(sendBtn, detailsError);
+    if (requestPending) return;
+    var details = collectLead();
+    if (details) sendOtp(details, sendBtn, detailsError);
   });
 
-  if (continueBtn) continueBtn.addEventListener("click", function () {
-    try { sessionStorage.setItem("mg_v1_dismissed", "1"); } catch (e) {}
-    closeGate();
+  continueBtn.addEventListener("click", dismissGate);
+  finishBtn.addEventListener("click", closeGate);
+
+  otpInput.addEventListener("input", function () {
+    otpInput.value = otpInput.value.replace(/\D/g, "").slice(0, 6);
+    otpError.textContent = "";
   });
 
   otpForm.addEventListener("submit", function (event) {
     event.preventDefault();
-    if (verifyBtn.disabled) return;
+    if (requestPending || !challenge) return;
     otpError.textContent = "";
     var code = String(new FormData(otpForm).get("otp") || "").trim();
     if (!/^\d{6}$/.test(code)) {
       otpError.textContent = "Please enter the 6-digit OTP.";
+      otpInput.focus();
       return;
     }
-    verifyBtn.disabled = true;
-    verifyBtn.textContent = "Verifying...";
+    startRequest(verifyBtn, "Verifying…");
     requestJson("/api/verify-otp", { challenge: challenge, otp: code })
       .then(function () {
         rememberLead();
-        closeGate();
+        if (!isGateOpen()) return;
+        prefillEnquiry(acceptedLead);
+        acceptedLead = null;
+        challenge = "";
+        clearInterval(resendTimer);
+        showStep(successStep);
       })
-      .catch(function (err) { otpError.textContent = err.message || "Verification failed."; })
+      .catch(function (err) {
+        if (!isGateOpen()) return;
+        otpError.textContent = err.message || "Verification failed.";
+        otpInput.focus();
+        otpInput.select();
+      })
       .finally(function () {
-        verifyBtn.disabled = false;
-        verifyBtn.textContent = "Verify & View Site";
+        finishRequest(verifyBtn, "Verify phone number");
       });
   });
 
   resendBtn.addEventListener("click", function () {
-    if (lead) sendOtp(resendBtn, otpError);
+    if (acceptedLead && !requestPending && resendSeconds === 0) sendOtp(acceptedLead, resendBtn, otpError);
   });
 
   changeBtn.addEventListener("click", function () {
+    if (requestPending) return;
     clearInterval(resendTimer);
+    resendSeconds = 0;
+    acceptedLead = null;
     challenge = "";
     otpError.textContent = "";
-    otpStep.classList.add("mg-hidden");
-    detailsStep.classList.remove("mg-hidden");
+    updateControls();
+    showStep(detailsStep);
   });
 })();
 </script>
