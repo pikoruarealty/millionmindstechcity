@@ -2666,6 +2666,7 @@ body {
             })
             .then(function () {
               trackSeoEvent('enquiry_form_submit', { form_name: 'homepage_contact' });
+              try { localStorage.setItem('mg_v1_lead_submitted', '1'); } catch (storageError) {}
               if (formSuccess) {
                 formSuccess.classList.remove('is-error');
                 formSuccess.textContent = '✓ Thank you! Your enquiry has been sent to our leasing team.';
@@ -2828,6 +2829,7 @@ body {
 (function () {
   "use strict";
   var popupDelay = 15000;
+  var leadStorageKey = "mg_v1_lead_submitted";
   var body = document.body;
   var gate = document.getElementById("mg-otp-gate");
   var site = document.getElementById("mg-site-content");
@@ -2870,8 +2872,11 @@ body {
     });
   }
 
-  function unlock() {
-    try { localStorage.setItem("mg_v1_unlocked", "1"); } catch (e) {}
+  function rememberLead() {
+    try { localStorage.setItem(leadStorageKey, "1"); } catch (e) {}
+  }
+
+  function closeGate() {
     body.classList.remove("mg-locked");
     if (site) site.inert = false;
     if (gate) gate.remove();
@@ -2879,6 +2884,7 @@ body {
 
   function showGate() {
     if (!gate || !document.body.contains(gate)) return;
+    if (alreadyHandled()) return;
     gate.hidden = false;
     body.classList.add("mg-locked");
     if (site) site.inert = true;
@@ -2888,9 +2894,13 @@ body {
     });
   }
 
-  // Show only once: never again after OTP verified; skip this browser session after "continue browsing"
+  // Never show again after either lead form succeeds. "Continue browsing" only skips this browser session.
   function alreadyHandled() {
-    try { return localStorage.getItem("mg_v1_unlocked") === "1" || sessionStorage.getItem("mg_v1_dismissed") === "1"; } catch (e) { return false; }
+    try {
+      return localStorage.getItem(leadStorageKey) === "1" ||
+        localStorage.getItem("mg_v1_unlocked") === "1" ||
+        sessionStorage.getItem("mg_v1_dismissed") === "1";
+    } catch (e) { return false; }
   }
   if (!alreadyHandled()) window.setTimeout(showGate, popupDelay);
 
@@ -2949,6 +2959,7 @@ body {
     return requestJson("/api/request-otp", lead)
       .then(function (result) {
         if (!result.challenge) throw new Error("OTP could not be started. Please try again.");
+        rememberLead();
         challenge = result.challenge;
         phoneLabel.textContent = "IN +91 " + lead.phone;
         detailsStep.classList.add("mg-hidden");
@@ -2975,7 +2986,7 @@ body {
 
   if (continueBtn) continueBtn.addEventListener("click", function () {
     try { sessionStorage.setItem("mg_v1_dismissed", "1"); } catch (e) {}
-    unlock();
+    closeGate();
   });
 
   otpForm.addEventListener("submit", function (event) {
@@ -2991,7 +3002,8 @@ body {
     verifyBtn.textContent = "Verifying...";
     requestJson("/api/verify-otp", { challenge: challenge, otp: code })
       .then(function () {
-        unlock();
+        rememberLead();
+        closeGate();
       })
       .catch(function (err) { otpError.textContent = err.message || "Verification failed."; })
       .finally(function () {
