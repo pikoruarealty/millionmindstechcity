@@ -4,12 +4,9 @@ import vm from 'node:vm';
 
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const script = html.match(/<script id="mg-otp-gate-script">([\s\S]*?)<\/script>/)?.[1];
+const contactScript = html.match(/\/\/ [^\n]*CONTACT FORM[^\n]*\n([\s\S]*?)\/\/ [^\n]*LOADING SCREEN CLEANUP/)?.[1];
 assert.ok(script, 'homepage lead popup script must exist');
-assert.match(
-  html,
-  /trackSeoEvent\('enquiry_form_submit',[\s\S]*?localStorage\.setItem\('mg_v1_lead_submitted', '1'\)/,
-  'successful homepage enquiries must suppress the popup on later visits',
-);
+assert.ok(contactScript, 'homepage contact form script must exist');
 
 function storage(initial = {}) {
   const values = new Map(Object.entries(initial));
@@ -19,7 +16,7 @@ function storage(initial = {}) {
   };
 }
 
-function runPopup({ leadSubmitted = false, legacyUnlocked = false, sessionDismissed = false } = {}) {
+function runPopup({ leadSubmitted = false, legacyUnlocked = false, sessionDismissed = false, contactResponse } = {}) {
   const classes = new Set();
   const timers = [];
   const requests = [];
@@ -48,10 +45,13 @@ function runPopup({ leadSubmitted = false, legacyUnlocked = false, sessionDismis
         disabled: false,
         textContent: '',
         removed: false,
+        style: {},
         classList: makeClassList(),
         __values: {},
         addEventListener: (type, handler) => handlers.set(type, handler),
-        querySelector: () => ({ focus() {} }),
+        dispatchEvent: event => handlers.get(event.type)?.(event),
+        querySelector: selector => id === 'contactForm' ? element(selector) : { focus() {} },
+        querySelectorAll: () => [],
         reset() {},
         remove() { node.removed = true; },
         __handlers: handlers,
@@ -75,6 +75,7 @@ function runPopup({ leadSubmitted = false, legacyUnlocked = false, sessionDismis
   class FormDataMock {
     constructor(form) { this.values = form.__values; }
     get(key) { return this.values[key] ?? null; }
+    entries() { return Object.entries(this.values); }
   }
 
   const context = {
@@ -82,15 +83,20 @@ function runPopup({ leadSubmitted = false, legacyUnlocked = false, sessionDismis
     window,
     localStorage,
     sessionStorage,
+    CustomEvent,
     FormData: FormDataMock,
+    trackSeoEvent() {},
     fetch: async (url, options) => {
       requests.push({ url, options });
+      if (url === '/api/submit-lead') return contactResponse;
       return { ok: true, json: async () => ({ ok: true, challenge: 'challenge-token' }) };
     },
     setInterval: () => 1,
     clearInterval() {},
   };
-  vm.runInNewContext(script, context, { filename: 'mg-otp-gate-script' });
+  vm.createContext(context);
+  vm.runInContext(contactScript, context, { filename: 'homepage-contact-form' });
+  vm.runInContext(script, context, { filename: 'mg-otp-gate-script' });
 
   return { classes, timers, requests, element, localStorage, sessionStorage };
 }
@@ -118,6 +124,38 @@ submittedBeforeTimer.localStorage.setItem('mg_v1_lead_submitted', '1');
 submittedBeforeTimer.timers[0].callback();
 assert.equal(submittedBeforeTimer.element('mg-otp-gate').hidden, true, 'a successful lead submitted during the delay must cancel display');
 
+const nextTurn = () => new Promise(resolve => setImmediate(resolve));
+for (const accepted of [true, false]) {
+  let finishRequest;
+  const contactResponse = new Promise(resolve => { finishRequest = resolve; });
+  const page = runPopup({ contactResponse });
+  for (const [selector, value] of Object.entries({
+    '#fname': 'Test Lead',
+    '#phone': '9876543210',
+    '#email': 'test@example.com',
+    '#message': 'Please arrange a consultation.',
+  })) {
+    page.element(selector).value = value;
+  }
+  page.element('contactForm').__handlers.get('submit')({ preventDefault() {} });
+  assert.equal(page.requests[0]?.url, '/api/submit-lead');
+  page.timers[0].callback();
+  assert.equal(page.element('mg-otp-gate').hidden, true, 'popup must wait while the enquiry is sending');
+
+  finishRequest({ ok: accepted, json: async () => ({ ok: accepted }) });
+  await nextTurn();
+  assert.equal(page.element('.form-submit').disabled, false);
+  if (accepted) {
+    assert.equal(page.localStorage.getItem('mg_v1_lead_submitted'), '1', 'a saved enquiry must suppress future popups');
+    assert.equal(page.element('mg-otp-gate').removed, true);
+  } else {
+    assert.equal(page.localStorage.getItem('mg_v1_lead_submitted'), null, 'a failed enquiry must not suppress future popups');
+    assert.equal(page.timers[1]?.delay, 15000, 'after an error, allow time for retry before showing the popup');
+    page.timers[1].callback();
+    assert.equal(page.element('mg-otp-gate').hidden, false);
+  }
+}
+
 const dismissed = runPopup();
 dismissed.timers[0].callback();
 dismissed.element('mg-continue-browsing').__handlers.get('click')();
@@ -137,7 +175,7 @@ submitted.element('mg-details-form').__values = {
   website: '',
 };
 submitted.element('mg-details-form').__handlers.get('submit')({ preventDefault() {} });
-await new Promise(resolve => globalThis.setTimeout(resolve, 0));
+await nextTurn();
 assert.equal(submitted.requests[0]?.url, '/api/request-otp');
 assert.equal(submitted.localStorage.getItem('mg_v1_lead_submitted'), '1', 'accepted popup details must suppress future popups');
 

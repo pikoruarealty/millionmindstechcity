@@ -2642,11 +2642,13 @@ body {
 
         if (valid) {
           var submitBtn = contactForm.querySelector('.form-submit');
+          if (submitBtn && submitBtn.disabled) return;
           if (submitBtn) {
             submitBtn.disabled = true;
             submitBtn.textContent = 'Sending…';
           }
           if (formSuccess) formSuccess.style.display = 'none';
+          var accepted = false;
 
           var payload = Object.fromEntries(new FormData(contactForm).entries());
           var contactController = typeof AbortController === 'function' ? new AbortController() : null;
@@ -2660,13 +2662,13 @@ body {
           fetch('/api/submit-lead', contactRequest)
             .then(function (res) {
               return res.json().catch(function () { return {}; }).then(function (data) {
-                if (!res.ok) throw new Error(data.error || 'Your enquiry could not be sent.');
+                if (!res.ok || data.ok !== true) throw new Error(data.error || 'Your enquiry could not be sent.');
                 return data;
               });
             })
             .then(function () {
+              accepted = true;
               trackSeoEvent('enquiry_form_submit', { form_name: 'homepage_contact' });
-              try { localStorage.setItem('mg_v1_lead_submitted', '1'); } catch (storageError) {}
               if (formSuccess) {
                 formSuccess.classList.remove('is-error');
                 formSuccess.textContent = '✓ Thank you! Your enquiry has been sent to our leasing team.';
@@ -2687,6 +2689,7 @@ body {
                 submitBtn.disabled = false;
                 submitBtn.textContent = 'Send Enquiry';
               }
+              contactForm.dispatchEvent(new CustomEvent('mg-contact-submission-finished', { detail: accepted }));
             });
         }
       });
@@ -2833,6 +2836,8 @@ body {
   var body = document.body;
   var gate = document.getElementById("mg-otp-gate");
   var site = document.getElementById("mg-site-content");
+  var contactForm = document.getElementById("contactForm");
+  var contactSubmitButton = contactForm && contactForm.querySelector(".form-submit");
   var detailsStep = document.getElementById("mg-details-step");
   var otpStep = document.getElementById("mg-otp-step");
   var detailsForm = document.getElementById("mg-details-form");
@@ -2849,6 +2854,7 @@ body {
   var lead = null;
   var challenge = "";
   var resendTimer = null;
+  var popupDeferred = false;
 
   function requestJson(url, payload) {
     var controller = typeof AbortController === "function" ? new AbortController() : null;
@@ -2885,6 +2891,10 @@ body {
   function showGate() {
     if (!gate || !document.body.contains(gate)) return;
     if (alreadyHandled()) return;
+    if (contactSubmitButton && contactSubmitButton.disabled) {
+      popupDeferred = true;
+      return;
+    }
     gate.hidden = false;
     body.classList.add("mg-locked");
     if (site) site.inert = true;
@@ -2903,6 +2913,17 @@ body {
     } catch (e) { return false; }
   }
   if (!alreadyHandled()) window.setTimeout(showGate, popupDelay);
+
+  if (contactForm) contactForm.addEventListener("mg-contact-submission-finished", function (event) {
+    if (event.detail) {
+      rememberLead();
+      closeGate();
+    } else if (popupDeferred) {
+      // Give the visitor time to read the error and retry the enquiry.
+      popupDeferred = false;
+      window.setTimeout(showGate, popupDelay);
+    }
+  });
 
   function collectLead() {
     detailsError.textContent = "";
