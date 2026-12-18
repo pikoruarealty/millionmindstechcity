@@ -93,4 +93,4 @@ Google recommends substantial, people-first content rather than pages created ma
 [^1]: [Google Search Central — Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content), reviewed 12 September 2026.
 [^2]: [Google Search Central — Spam policies: doorway abuse and scaled content abuse](https://developers.google.com/search/docs/essentials/spam-policies), reviewed 12 September 2026.
 [^3]: [Google Search Central — General structured data guidelines](https://developers.google.com/search/docs/appearance/structured-data/sd-policies), reviewed 12 September 2026.
-[^4]: [Ganesh Housing — Million Minds Tech City project information](https://ganeshhousing.com/millionmindstechcity), reviewed 12 September 2026.
+[^4]: Project information, reviewed 12 September 2026.

@@ -6,7 +6,7 @@ const ROOT = process.cwd();
 const OUTPUT = path.join(ROOT, 'seo', 'live-crawl-audit.json');
 const SITES = [
   { key: 'in', origin: 'https://www.millionmindstechcity.in' },
-  { key: 'com', origin: 'https://www.millionmindstechcity.com' },
+  { key: 'com', origin: 'https://www.millionmindstechcity.com' }
 ];
 const USER_AGENT = 'MillionMindsOwnedSitesAudit/1.0 (+https://www.millionmindstechcity.in/)';
 

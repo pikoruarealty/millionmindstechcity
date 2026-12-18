@@ -7,15 +7,13 @@
 SEO-focused commercial real-estate website for Million Minds Tech City, M One, SG Highway office requirements and Ahmedabad business-location research.
 
 [![Live Website](https://img.shields.io/badge/LIVE_WEBSITE-millionmindstechcity.in-18a779?style=for-the-badge)](https://www.millionmindstechcity.in/)
-[![Project Website](https://img.shields.io/badge/PROJECT_WEBSITE-.com-2668b4?style=for-the-badge)](https://www.millionmindstechcity.com/)
 [![Sitemap](https://img.shields.io/badge/SEO_SITEMAP-61_URLs-0d1b2e?style=for-the-badge)](https://www.millionmindstechcity.in/sitemap.xml)
-[![Repository](https://img.shields.io/badge/GITHUB-REPOSITORY-24292f?style=for-the-badge&logo=github)](https://github.com/pikoruarealty/millionmindstechcity)
 
 [Open live site](https://www.millionmindstechcity.in/) · [View sitemap](https://www.millionmindstechcity.in/sitemap.xml) · [SEO audit](SEO_AUDIT_REPORT.md) · [Keyword map](SEO_KEYWORD_MAP_2026.md) · [Deployment checklist](SEO_DEPLOYMENT_CHECKLIST.md)
 
 </div>
 
-> **Website status:** this repository currently presents `.in` as an independent real-estate information and leasing-assistance website operated by PIKORUA Realty. Do not remove that disclosure or claim official developer status unless the required authorization has been confirmed.
+> **Website status:** this repository currently presents `.in` as an independent real-estate information and leasing-assistance website operated independently. Do not remove that disclosure or claim official developer status unless the required authorization has been confirmed.
 
 ## Project overview
 
@@ -24,7 +22,6 @@ The site is a static, performance-oriented marketing and research platform with 
 | Area | Current implementation |
 |---|---|
 | Primary SEO domain | [`www.millionmindstechcity.in`](https://www.millionmindstechcity.in/) |
-| Project reference domain | [`www.millionmindstechcity.com`](https://www.millionmindstechcity.com/) |
 | Canonical URLs | 61 indexable pages on `.in` |
 | Utility pages | 404 and legacy redirect are intentionally `noindex` |
 | Frontend | Static HTML, CSS and vanilla JavaScript |
@@ -75,7 +72,7 @@ The site is a static, performance-oriented marketing and research platform with 
 The homepage includes:
 
 - Responsive navigation and conversion CTAs
-- Full-screen background hero video from [`hero_banner.mp4`](https://www.millionmindstechcity.com/assets/video/hero_banner.mp4)
+- Full-screen background hero video
 - Muted autoplay, looping and `playsinline` mobile support
 - Dark readability overlay and image poster fallback
 - Reduced-motion fallback for accessibility
@@ -224,9 +221,8 @@ Review Search Console and conversion performance every 28 days. Strengthen or co
 
 ## Maintainer
 
-**PIKORUA Realty Research Desk**  
+**Leasing Research Desk**  
 Website: [millionmindstechcity.in](https://www.millionmindstechcity.in/)  
-Repository: [pikoruarealty/millionmindstechcity](https://github.com/pikoruarealty/millionmindstechcity)
 
 ---
 

@@ -59,7 +59,7 @@ Recommended decision: retire `.com` as a separate indexed website and migrate it
 
 ### P0 — official versus independent identity must be resolved
 
-The `.in` site currently states that it is an independent leasing-assistance website and not the official developer site. Domain ownership alone does not establish permission to claim that PIKORUA Realty is Ganesh Housing or the official project publisher.
+The `.in` site currently states that it is an independent leasing-assistance website and not the official developer site. Domain ownership alone does not establish permission to claim that the operator is Ganesh Housing or the official project publisher.
 
 Before changing those disclosures or Organization schema, document one of these positions:
 

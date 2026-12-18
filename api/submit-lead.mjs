@@ -23,7 +23,7 @@ export default {
       const lead = validateContactLead(input);
       const [storageResult, emailResult] = await Promise.allSettled([
         saveLead(lead, request, false, config),
-        sendLeadEmail(lead, config),
+        sendLeadEmail(lead, config)
       ]);
       if (storageResult.status === "rejected") console.error("Lead database save failed; email fallback was attempted.", storageResult.reason);
       if (emailResult.status === "rejected") console.error("Lead admin email failed; database storage was attempted.", emailResult.reason);

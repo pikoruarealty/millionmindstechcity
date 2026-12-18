@@ -2,7 +2,7 @@
 
 ## Identity rule
 
-All profiles and citations must use the real operator identity, PIKORUA Realty. Do not create a listing that impersonates Million Minds Tech City or Ganesh Housing. Use a project address only when the operator is genuinely eligible and authorised to represent a business at that address.
+All profiles and citations must use the real operator identity. Do not create a listing that impersonates Million Minds Tech City or Ganesh Housing. Use a project address only when the operator is genuinely eligible and authorised to represent a business at that address.
 
 ## Priority channels
 

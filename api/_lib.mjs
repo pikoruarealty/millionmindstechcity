@@ -336,7 +336,7 @@ export function sendLeadEmail(lead, config) {
     ["Requirement", lead.requirement],
     ["Budget", lead.budget],
     ["Message", lead.message || "—"],
-    ["Received", new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) + " IST"],
+    ["Received", new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) + " IST"]
   ];
   const table = rows
     .map(([label, value]) => `<tr><th style="padding:10px;text-align:left;border:1px solid #dbe2ea;background:#f4f7f9">${escapeHtml(label)}</th><td style="padding:10px;border:1px solid #dbe2ea">${escapeHtml(value)}</td></tr>`)

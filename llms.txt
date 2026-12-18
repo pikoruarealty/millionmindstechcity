@@ -5,7 +5,7 @@
 ## Site identity
 
 - Website: https://www.millionmindstechcity.in/
-- Operator: PIKORUA Realty
+- Operator: Independent leasing desk
 - Status: Independent real-estate information and enquiry-assistance platform
 - Official relationship: This is not the official website of Ganesh Housing Limited or Million Minds Tech City unless expressly documented otherwise.
 - Project entity: Million Minds Tech City, Ahmedabad
@@ -33,6 +33,4 @@ Project facts are checked against official project/developer material, company o
 
 ## Primary external references
 
-- Developer project page: https://ganeshhousing.com/millionmindstechcity
-- Developer website: https://ganeshhousing.com/
 

@@ -220,7 +220,7 @@ const SINGLETON_SCHEMA_TYPES = new Set([
   "Organization",
   "WebSite",
   "BreadcrumbList",
-  "RealEstateListing",
+  "RealEstateListing"
 ]);
 
 function schemaTypeOf(block) {
@@ -232,7 +232,7 @@ function appendSchema(html, jsonLdBlocks) {
   if (!jsonLdBlocks || jsonLdBlocks.length === 0) return html;
 
   const existing = [
-    ...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
+    ...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)
   ].map((m) => {
     let json = null;
     try {
