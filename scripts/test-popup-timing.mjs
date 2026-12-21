@@ -207,7 +207,7 @@ submitted.element('#email').value = 'already-entered@example.com';
 submitPopupDetails(submitted);
 await nextTurn();
 assert.equal(submitted.requests[0]?.url, '/api/request-otp');
-assert.equal(submitted.localStorage.getItem('mg_v1_lead_submitted'), '1', 'accepted popup details must suppress future popups');
+assert.equal(submitted.localStorage.getItem('mg_v1_lead_submitted'), null, 'sending an OTP must not mark an unverified lead as complete');
 assert.equal(submitted.element('mg-details-step').hidden, true);
 assert.equal(submitted.element('mg-otp-step').hidden, false);
 
@@ -216,6 +216,9 @@ submitted.element('mg-otp-form').__handlers.get('submit')({ preventDefault() {} 
 assert.equal(submitted.element('mg-verify-otp').getAttribute('aria-busy'), 'true');
 confirmVerification({ ok: true, json: async () => ({ ok: true }) });
 await nextTurn();
+assert.equal(submitted.localStorage.getItem('mg_v1_lead_submitted'), '1', 'a verified popup enquiry must suppress future forms');
+assert.equal(submitted.element('contactForm').hidden, true, 'verified visitors must not be asked for the same details again');
+assert.equal(submitted.element('contactComplete').hidden, false, 'verified visitors see a clear enquiry confirmation');
 assert.equal(submitted.element('mg-success-step').hidden, false, 'verified enquiries show confirmation');
 assert.equal(submitted.element('mg-otp-step').hidden, true);
 assert.equal(submitted.element('#fname').value, 'Test Lead');
