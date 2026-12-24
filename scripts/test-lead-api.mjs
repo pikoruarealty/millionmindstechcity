@@ -8,6 +8,10 @@ process.env.BREVO_API_KEY = 'test-brevo-key';
 process.env.BREVO_SENDER_EMAIL = 'verified@example.com';
 process.env.BREVO_SENDER_NAME = 'Million Minds Test';
 process.env.ADMIN_EMAIL = 'admin@example.com';
+// Pin every accepted alias so real deployment variables (e.g. in Vercel) never leak into the test.
+process.env.LEAD_NOTIFY_EMAIL = 'admin@example.com';
+delete process.env.BREVO_API;
+delete process.env.TWOFACTOR_API_KEY;
 const brevoRecipients = [];
 
 const { default: requestOtp } = await import('../api/request-otp.mjs');
