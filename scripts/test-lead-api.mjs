@@ -8,6 +8,7 @@ process.env.BREVO_API_KEY = 'test-brevo-key';
 process.env.BREVO_SENDER_EMAIL = 'verified@example.com';
 process.env.BREVO_SENDER_NAME = 'Million Minds Test';
 process.env.ADMIN_EMAIL = 'admin@example.com';
+const brevoRecipients = [];
 
 const { default: requestOtp } = await import('../api/request-otp.mjs');
 const { default: verifyOtp } = await import('../api/verify-otp.mjs');
@@ -52,6 +53,7 @@ globalThis.fetch = async (input, options = {}) => {
   }
   if (url === 'https://api.brevo.com/v3/smtp/email') {
     sentEmails += 1;
+    brevoRecipients.push(JSON.parse(options.body).to[0].email);
     return Response.json({ messageId: `email-${sentEmails}` }, { status: 201 });
   }
   throw new Error(`Unexpected mocked request: ${method} ${url}`);
@@ -119,7 +121,10 @@ assert.deepEqual(await contactResponse.json(), { ok: true });
 assert.equal(savedLeads.length, 2);
 assert.equal(savedLeads[1].source, 'Website contact form');
 assert.equal(savedLeads[1].verified_at, null);
-assert.equal(sentEmails, 2);
+// Each lead sends the admin notification and a client thank-you.
+assert.equal(sentEmails, 4);
+assert.equal(brevoRecipients.filter((to) => to === 'admin@example.com').length, 2);
+assert.equal(brevoRecipients.filter((to) => to !== 'admin@example.com').length, 2);
 
 failSupabase = true;
 const originalConsoleError = console.error;
@@ -139,7 +144,7 @@ const emailFallbackResponse = await submitLead.fetch(apiRequest('submit-lead', {
 assert.equal(emailFallbackResponse.status, 200);
 assert.deepEqual(await emailFallbackResponse.json(), { ok: true });
 assert.equal(savedLeads.length, 2);
-assert.equal(sentEmails, 3);
+assert.equal(sentEmails, 6);
 console.error = originalConsoleError;
 failSupabase = false;
 
