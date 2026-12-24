@@ -4,3 +4,14 @@
 .vercel
 node_modules
 .git
+
+# Files the website does not need. Without this list anyone could open them on the live site.
+/.github
+/deploy
+/docs
+/CLAUDE.md
+/scripts/check-private-numbers.mjs
+/scripts/seo-*.mjs
+/scripts/test-private-numbers.mjs
+/scripts/test-seo-*.mjs
+/scripts/test-start-script.mjs

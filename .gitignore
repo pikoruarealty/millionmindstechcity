@@ -3,3 +3,7 @@
 .env.*.local
 .vercel
 node_modules
+
+# Weekly SEO agent: private figures and hand-off files, never committed
+data/
+.seo-run/
