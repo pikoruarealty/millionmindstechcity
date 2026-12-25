@@ -94,7 +94,7 @@ function runPopup({ leadSubmitted = false, legacyUnlocked = false, sessionDismis
   const document = {
     body,
     getElementById: id => missing.includes(id) ? null : element(id),
-    dispatchEvent: event => announced.push(event.type),
+    dispatchEvent: event => announced.push({ type: event.type, detail: { ...event.detail } }),
   };
   const window = {
     setTimeout: (callback, delay) => { timers.push({ callback, delay }); return timers.length; },
@@ -182,11 +182,12 @@ for (const accepted of [true, false]) {
   page.timers[0].callback();
   assert.equal(page.element('mg-otp-gate').hidden, true, 'popup must wait while the enquiry is sending');
 
-  finishRequest({ ok: accepted, json: async () => ({ ok: accepted }) });
+  finishRequest({ ok: accepted, json: async () => ({ ok: accepted, counted: true }) });
   await nextTurn();
   assert.equal(page.element('.form-submit').disabled, false);
   if (accepted) {
     assert.equal(page.localStorage.getItem('mg_v1_lead_submitted'), '1', 'a saved enquiry must suppress future popups');
+    assert.deepEqual(page.announced.map(event => event.detail), [{ source: 'contact_form', counted: true }]);
     assert.equal(page.element('mg-otp-gate').removed, true);
   } else {
     assert.equal(page.localStorage.getItem('mg_v1_lead_submitted'), null, 'a failed enquiry must not suppress future popups');
@@ -293,7 +294,7 @@ inner.element('mg-otp-form').__handlers.get('submit')({ preventDefault() {} });
 await nextTurn();
 assert.deepEqual(inner.requests.map(request => request.url), ['/api/request-otp', '/api/verify-otp']);
 assert.equal(inner.localStorage.getItem('mg_v1_lead_submitted'), '1');
-assert.deepEqual(inner.announced, ['mg-enquiry-accepted'], 'an accepted enquiry is announced once, for the counter');
+assert.deepEqual(inner.announced.map(event => [event.type, event.detail]), [['mg-enquiry-accepted', { source: 'popup', counted: false }]], 'an accepted enquiry is announced once, for the counter');
 assert.equal(inner.element('mg-success-step').hidden, false);
 inner.element('mg-finish').__handlers.get('click')();
 assert.equal(inner.element('main').inert, false);

@@ -10,6 +10,7 @@ import {
   notifyLead,
   verifyOtpChallenge,
 } from "./_lib.mjs";
+import { countEnquiry } from "./_count-enquiry.mjs";
 
 export default {
   async fetch(request) {
@@ -27,7 +28,7 @@ export default {
       } catch (emailError) {
         console.error("Verified lead saved but admin email failed.", emailError);
       }
-      return json({ ok: true });
+      return json({ ok: true, counted: await countEnquiry(request, "popup") });
     } catch (error) {
       return publicErrorResponse(error, "Verification failed. Please try again.");
     }

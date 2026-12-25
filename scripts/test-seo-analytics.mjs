@@ -9,40 +9,23 @@ const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf
 const code = read('scripts/analytics.js');
 
 /** Runs the script on a pretend page; returns what it queued for Google and ways to act on the page. */
-function open({ host = 'www.millionmindstechcity.in', forms = true, alreadySent = false } = {}) {
+function open({ host = 'www.millionmindstechcity.in' } = {}) {
   const added = [];
-  const onClick = [];
-  const onFinished = [];
-  const onAccepted = [];
-  let notify = null;
-  const complete = { hidden: !alreadySent };
-  const nodes = forms ? { contactForm: { addEventListener: (name, fn) => name === 'mg-contact-submission-finished' && onFinished.push(fn) }, contactComplete: complete } : {};
+  const listeners = { click: [], 'mg-enquiry-accepted': [] };
   const document = {
     createElement: () => ({}),
     head: { appendChild: (node) => added.push(node.src) },
-    addEventListener: (name, fn) => ({ click: onClick, 'mg-enquiry-accepted': onAccepted })[name]?.push(fn),
-    getElementById: (id) => nodes[id] ?? null,
+    addEventListener: (name, fn) => listeners[name].push(fn),
   };
-  class MutationObserver {
-    constructor(fn) { this.fn = fn; }
-    observe() { notify = this.fn; }
-    disconnect() { notify = null; }
-  }
-  const window = { location: { hostname: host }, MutationObserver };
-  vm.runInNewContext(code, { window, document, MutationObserver });
+  const window = { location: { hostname: host } };
+  vm.runInNewContext(code, { window, document });
   const all = () => Array.from(window.mmAnalytics ?? [], (args) => JSON.parse(JSON.stringify(Array.from(args))));
   return {
     added,
     all,
     events: () => all().filter(([kind]) => kind === 'event').map(([, ...rest]) => rest),
-    click: (href) => onClick.forEach((fn) => fn({ target: { closest: () => (href.startsWith('tel:') ? {} : null) } })),
-    finish: (accepted) => {
-      onFinished.forEach((fn) => fn({ detail: accepted }));
-      if (accepted) { complete.hidden = false; notify?.(); }
-    },
-    // The form's script announces it on every page; only the homepage has the message.
-    verifyPopup: () => { complete.hidden = false; notify?.(); onAccepted.forEach((fn) => fn()); },
-    change: () => notify?.(),
+    click: (href) => listeners.click.forEach((fn) => fn({ target: { closest: () => (href.startsWith('tel:') ? {} : null) } })),
+    accept: (source, counted) => listeners['mg-enquiry-accepted'].forEach((fn) => fn({ detail: { source, counted } })),
   };
 }
 
@@ -65,56 +48,31 @@ const tests = {
     assert.equal(queue[1][2].region.length, 32);
     assert.equal(queue[3][2].allow_google_signals, false);
   },
-  'counts an accepted contact form once'() {
+  'counts an accepted enquiry when the server did not'() {
+    for (const source of ['popup', 'contact_form']) {
+      const page = open();
+      assert.deepEqual(page.events(), []);
+      page.accept(source, false);
+      assert.deepEqual(page.events(), [lead(source)]);
+    }
+  },
+  'does not count an enquiry twice when the server counted it'() {
     const page = open();
-    page.finish(true);
-    page.change();
-    assert.deepEqual(page.events(), [lead('contact_form')]);
-  },
-  'does not count a refused enquiry, then counts the retry'() {
-    const page = open();
-    page.finish(false);
-    assert.deepEqual(page.events(), []);
-    page.finish(true);
-    assert.deepEqual(page.events(), [lead('contact_form')]);
-  },
-  'counts a verified pop-up'() {
-    const page = open();
-    page.verifyPopup();
-    assert.deepEqual(page.events(), [lead('popup')]);
-  },
-  'counts a verified enquiry once on a page without the homepage form'() {
-    const page = open({ forms: false });
-    assert.deepEqual(page.events(), []);
-    page.verifyPopup();
-    assert.deepEqual(page.events(), [lead('popup')]);
-  },
-  'a refused contact form followed by the pop-up counts as the pop-up'() {
-    const page = open();
-    page.finish(false);
-    page.change();
-    assert.deepEqual(page.events(), []);
-    page.verifyPopup();
-    assert.deepEqual(page.events(), [lead('popup')]);
-  },
-  'does not count a returning visitor who enquired before'() {
-    const page = open({ alreadySent: true });
-    page.change();
+    page.accept('popup', true);
     assert.deepEqual(page.events(), []);
   },
-  'counts phone taps, not other links, also on pages without a form'() {
-    const page = open({ forms: false });
+  'counts phone taps, not other links'() {
+    const page = open();
     page.click('/contact');
     page.click('tel:+910000000000');
     assert.deepEqual(page.events(), [CONTACT_EVENTS]);
   },
   'the homepage still gives the signals this script listens for'() {
     const html = read('index.html');
-    assert.match(html, /id="contactForm"/);
-    assert.match(html, /id="contactComplete"[^>]*\bhidden\b/);
-    assert.match(html, /contactForm\.dispatchEvent\(new CustomEvent\('mg-contact-submission-finished', \{ detail: accepted \}\)\)/);
-    assert.match(html, /document\.dispatchEvent\(new CustomEvent\("mg-enquiry-accepted"\)\)/);
-    assert.match(html, /function rememberLead\(\) \{[^}]*\{[^}]*\}[^}]*\{\}\s*showSubmittedEnquiry\(\);/);
+    assert.match(html, /\{ detail: accepted && \{ counted: counted \} \}/);
+    assert.match(html, /new CustomEvent\("mg-enquiry-accepted", \{ detail: \{ source: source, counted: counted === true \} \}\)/);
+    assert.match(html, /rememberLead\("contact_form", event\.detail\.counted\)/);
+    assert.match(html, /rememberLead\("popup", result\.counted\)/);
   },
   'every kind of page loads the script and the security header allows Google'() {
     for (const file of ['index.html', 'office-space-ahmedabad.html', 'blog/index.html', 'privacy-policy.html', '404.html'])

@@ -10,6 +10,7 @@ import {
   notifyLead,
   validateContactLead,
 } from "./_lib.mjs";
+import { countEnquiry } from "./_count-enquiry.mjs";
 
 export default {
   async fetch(request) {
@@ -30,7 +31,7 @@ export default {
       if (storageResult.status === "rejected" && emailResult.status === "rejected") {
         throw new Error("Both lead capture channels failed.");
       }
-      return json({ ok: true });
+      return json({ ok: true, counted: await countEnquiry(request, "contact_form") });
     } catch (error) {
       return publicErrorResponse(error, "Your enquiry could not be sent. Please try again shortly.");
     }

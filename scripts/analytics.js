@@ -35,28 +35,10 @@
     if (link) gtag('event', 'phone_click');
   });
 
-  // On the other pages the form is behind a small card, and its script announces an
-  // accepted enquiry. The homepage makes the same announcement but is counted below.
-  var form = document.getElementById('contactForm');
-  var complete = document.getElementById('contactComplete');
-  if (!form) {
-    document.addEventListener('mg-enquiry-accepted', function () {
-      gtag('event', 'generate_lead', { lead_source: 'popup' });
-    });
-    return;
-  }
-
-  // Both homepage forms swap the enquiry form for the "contactComplete" message once
-  // the server has accepted the enquiry. The contact form also announces it first.
-  if (!complete || !complete.hidden || !window.MutationObserver) return;
-  var source = 'popup';
-  form.addEventListener('mg-contact-submission-finished', function (event) {
-    if (event.detail) source = 'contact_form';
+  // The form's script announces every enquiry the server accepted, on every page. Our
+  // server normally counts it itself, because a browser can block Google
+  // (api/_count-enquiry.mjs). Count here only when it did not.
+  document.addEventListener('mg-enquiry-accepted', function (event) {
+    if (!event.detail.counted) gtag('event', 'generate_lead', { lead_source: event.detail.source });
   });
-  var watcher = new MutationObserver(function () {
-    if (complete.hidden) return;
-    watcher.disconnect();
-    gtag('event', 'generate_lead', { lead_source: source });
-  });
-  watcher.observe(complete, { attributes: true, attributeFilter: ['hidden'] });
 })();

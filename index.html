@@ -951,6 +951,7 @@ body {
           }
           if (formSuccess) formSuccess.style.display = 'none';
           var accepted = false;
+          var counted = false;
 
           var payload = Object.fromEntries(new FormData(contactForm).entries());
           var contactController = typeof AbortController === 'function' ? new AbortController() : null;
@@ -968,8 +969,9 @@ body {
                 return data;
               });
             })
-            .then(function () {
+            .then(function (data) {
               accepted = true;
+              counted = data.counted === true;
               trackSeoEvent('enquiry_form_submit', { form_name: 'homepage_contact' });
               if (formSuccess) {
                 formSuccess.classList.remove('is-error');
@@ -991,7 +993,7 @@ body {
                 submitBtn.disabled = false;
                 submitBtn.textContent = 'Send Enquiry';
               }
-              contactForm.dispatchEvent(new CustomEvent('mg-contact-submission-finished', { detail: accepted }));
+              contactForm.dispatchEvent(new CustomEvent('mg-contact-submission-finished', { detail: accepted && { counted: counted } }));
             });
         }
       });
@@ -1168,10 +1170,11 @@ body {
     contactComplete.hidden = false;
   }
 
-  function rememberLead() {
+  // counted: our server has already told the visitor counter (scripts/analytics.js).
+  function rememberLead(source, counted) {
     try { localStorage.setItem(leadStorageKey, "1"); } catch (e) {}
     showSubmittedEnquiry();
-    document.dispatchEvent(new CustomEvent("mg-enquiry-accepted"));
+    document.dispatchEvent(new CustomEvent("mg-enquiry-accepted", { detail: { source: source, counted: counted === true } }));
   }
 
   function isGateOpen() {
@@ -1320,7 +1323,7 @@ body {
 
   if (contactForm) contactForm.addEventListener("mg-contact-submission-finished", function (event) {
     if (event.detail) {
-      rememberLead();
+      rememberLead("contact_form", event.detail.counted);
       closeGate();
     } else if (popupDeferred) {
       // Give the visitor time to read the error and retry the enquiry.
@@ -1451,8 +1454,8 @@ body {
     }
     startRequest(verifyBtn, "Verifying…");
     requestJson("/api/verify-otp", { challenge: challenge, otp: code })
-      .then(function () {
-        rememberLead();
+      .then(function (result) {
+        rememberLead("popup", result.counted);
         if (!isGateOpen()) return;
         prefillEnquiry(acceptedLead);
         acceptedLead = null;
