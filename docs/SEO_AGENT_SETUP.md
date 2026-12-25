@@ -1,6 +1,6 @@
 # Weekly SEO agent: setup guide
 
-How to switch on the weekly SEO agent for www.millionmindstechcity.in. Every **Wednesday at about 06:07 IST** it reads Google Search Console and website analytics, compares our pages with the ones ranking above them, makes up to five improvements and checks them. A second, independent Claude then checks every line. What it approves can go live by itself; anything it doubts stays open as a pull request (PR) for a person.
+How to switch on the weekly SEO agent for www.millionmindstechcity.in. Every **Wednesday at about 06:00 IST** it reads Google Search Console and website analytics, compares our pages with the ones ranking above them, makes up to five improvements and checks them. A second, independent Claude then checks every line. What it approves can go live by itself; anything it doubts stays open as a pull request (PR) for a person.
 
 It runs on GitHub, so it works when your Mac is off.
 

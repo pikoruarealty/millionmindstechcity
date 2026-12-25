@@ -134,9 +134,10 @@ Facts may come only from:
 | First office tower | M One: 16 storeys, typical floor about 42,000 sq. ft. of carpet area, 4.2-metre floor height, 25 lifts |
 | Offices | IT/ITeS SEZ and non-SEZ, subject to approval for each unit |
 
+**How much of M One is let.** Use the developer's newest investor call, filed with BSE or NSE each quarter, with its date and the words "the developer told investors". Today that is 68.4% on 2 November 2026 (`m_one_let_share` in `seo/content-facts.json`), and it includes letters of intent. Do not use the older "8 lakh sq. ft." or "over 90%" press figures. Never quote the rents mentioned in those calls.
+
 **Known doubts. Do not repeat these more prominently, and do not add to them, until a person settles them:**
 
-- how much of M One is leased. Reports describe talks, letters of intent and leases in different ways;
 - "1.3 million sq. ft." for Phase 1. Sources give different figures for construction area and leasable area;
 - the IGBC Platinum rating. Say "as reported by the developer"; it may be a pre-certification;
 - the planned total. Newer documents may give another figure than 18 million sq. ft.

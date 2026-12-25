@@ -12,7 +12,7 @@
 # --install asks for a GitHub key (fine-grained, only this repository, only
 # "Actions: read and write"), tests it, stores it for root only and adds
 # /etc/cron.d/millionminds-seo-agent. Cron calls this script twice an hour; it does
-# nothing except on Wednesdays from 06:07 to 20:59 IST, and stops for the week
+# nothing except on Wednesdays from 06:00 to 20:59 IST, and stops for the week
 # once GitHub has accepted a start. The workflow itself refuses a second run.
 set -euo pipefail
 
@@ -53,11 +53,11 @@ case "${1:-}" in
     install -d -m 700 "$(dirname "$KEY_FILE")"
     install -d -m 755 "$(dirname "$STATE_FILE")"
     (umask 077 && printf '%s\n' "$key" > "$KEY_FILE")
-    # Minutes 7 and 37 hit 06:07 IST whether the server clock is UTC or IST.
-    printf '# Million Minds weekly SEO agent, see %s\n7,37 * * * * root bash %s >> %s 2>&1\n' \
+    # Minutes 0 and 30 hit 06:00 IST whether the server clock is UTC or IST.
+    printf '# Million Minds weekly SEO agent, see %s\n0,30 * * * * root bash %s >> %s 2>&1\n' \
       "$(realpath "$0")" "$(realpath "$0")" "$LOG_FILE" > "$CRON_FILE"
     chmod 644 "$CRON_FILE"
-    echo "GOOD: the key works, a harmless test run was started, and Wednesdays 06:07 IST is set."
+    echo "GOOD: the key works, a harmless test run was started, and Wednesdays 06:00 IST is set."
     exit 0
     ;;
   --uninstall)
@@ -72,7 +72,7 @@ esac
 now=${MM_SEO_AGENT_NOW:-$(date +%s)}
 today=$(at "$now" +%F)
 clock=$(at "$now" +%H%M)
-[ "$(at "$now" +%u)" = 3 ] && [ "$clock" -ge 0607 ] && [ "$clock" -le 2059 ] || exit 0
+[ "$(at "$now" +%u)" = 3 ] && [ "$clock" -ge 0600 ] && [ "$clock" -le 2059 ] || exit 0
 [ "$(cat "$STATE_FILE" 2>/dev/null || true)" != "$today" ] || exit 0
 
 [ -r "$KEY_FILE" ] || { say "No key in $KEY_FILE; run with --install"; exit 1; }

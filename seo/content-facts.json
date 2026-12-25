@@ -1,5 +1,5 @@
 {
-  "last_reviewed": "2026-09-12",
+  "last_reviewed": "2026-12-25",
   "facts": [
     {
       "claim": "project_developer",
@@ -81,6 +81,33 @@
       "source_date": "2026-05-19",
       "last_verified": "2026-09-12",
       "status": "reported_by_company_current_status_requires_reconfirmation"
+    },
+    {
+      "claim": "m_one_let_share",
+      "value": "68.4% of M One's leasable carpet area let across 15 deals: 4.21 of 6.16 lakh sq. ft. About 1.95 lakh sq. ft. left, in four adjoining upper floors. Some deals are letters of intent",
+      "source_name": "Ganesh Housing Limited, Q2 FY27 investor call of 2 November 2026, transcript filed with BSE and NSE on 4 November 2026",
+      "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/759633c5-fae7-4c64-85df-1a7130d7ce4e.pdf",
+      "source_date": "2026-11-02",
+      "last_verified": "2026-12-25",
+      "status": "developer_statement_to_stock_exchange"
+    },
+    {
+      "claim": "new_occupiers_nov_2026",
+      "value": "New letters of intent with Airtel, Conga Software, Flagler Health and iBase-t. Myntra named in the occupier base",
+      "source_name": "Ganesh Housing Limited, Q2 FY27 investor call of 2 November 2026, transcript filed with BSE and NSE on 4 November 2026",
+      "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/759633c5-fae7-4c64-85df-1a7130d7ce4e.pdf",
+      "source_date": "2026-11-02",
+      "last_verified": "2026-12-25",
+      "status": "letters_of_intent_not_signed_leases"
+    },
+    {
+      "claim": "second_office_tower",
+      "value": "Plans submitted for approval. Developer expects an 18 to 24-month build, ready for fit-outs between May and November 2028",
+      "source_name": "Ganesh Housing Limited, Q2 FY27 investor call of 2 November 2026, transcript filed with BSE and NSE on 4 November 2026",
+      "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/759633c5-fae7-4c64-85df-1a7130d7ce4e.pdf",
+      "source_date": "2026-11-02",
+      "last_verified": "2026-12-25",
+      "status": "developer_expectation_can_change"
     }
   ]
 }
