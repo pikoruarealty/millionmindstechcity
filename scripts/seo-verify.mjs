@@ -88,6 +88,7 @@ const [built] = await Promise.all([
   run('private-numbers tests', node, ['scripts/test-private-numbers.mjs']),
   run('safety-guard tests', node, ['scripts/test-seo-guard.mjs']),
   run('search-data tests', node, ['scripts/test-seo-data.mjs']),
+  run('analytics tests', node, ['scripts/test-seo-analytics.mjs']),
   run('start-script tests', node, ['scripts/test-start-script.mjs']),
 ]);
 
