@@ -123,6 +123,18 @@
         ]
       ],
       [
+        "Before you visit",
+        [
+          "Confirm the appointment time, entrance, contact person and parking instructions, and check live traffic on the day. If you are choosing an office, test the journey at your team’s real shift hours, including public transport, last-mile safety and the trip to the airport."
+        ]
+      ],
+      [
+        "Landmarks and the legal address",
+        [
+          "Landmarks such as Nirma University and Vaishnodevi Circle help visitors find the campus. Contracts and compliance records need the exact premises: ask for the tower, floor, survey or plot reference and postal details in the formal documents."
+        ]
+      ],
+      [
         "Why the location works for office teams",
         [
           "The site is on the northern part of SG Highway, Ahmedabad’s main commercial road, so it links the residential and business districts of west Ahmedabad with Gandhinagar. Colleges, hospitals, hotels and clubs are all a short drive away, which helps with hiring, client visits and everyday life for employees.",
@@ -152,6 +164,10 @@
         "No. It is located off SG Highway in Ahmedabad, near Nirma University and Vaishnodevi Circle. GIFT City is a separate business district in the wider regional corridor."
       ],
       [
+        "How do I reach Million Minds Tech City?",
+        "Head for Nirma University on the northern stretch of SG Highway near Vaishnodevi Circle, then ask the leasing team for the visitor map pin."
+      ],
+      [
         "How far is Million Minds Tech City from Nirma University?",
         "About three minutes by road, based on the developer’s published approximate travel times."
       ],
@@ -168,7 +184,7 @@
       "/office-space-vaishnodevi-circle-ahmedabad"
     ],
     "sources": [],
-    "updated": "2026-11-06"
+    "updated": "2026-12-25"
   },
   {
     "route": "/million-minds-tech-city-companies",
@@ -293,6 +309,12 @@
         ]
       ],
       [
+        "Questions to ask about each company name",
+        [
+          "Is the source a company disclosure, a signed lease announcement, a developer statement or a media report? Does it describe a working office, a planned centre, managed workspace or a fit-out? When was it published, and has a later source changed the status? A leasing announcement, a fit-out and a staffed office are different milestones, so the table keeps them apart."
+        ]
+      ],
+      [
         "Can my company take an office at Million Minds Tech City?",
         [
           "Yes. Current leasing is in M One, the first office tower, where a typical floor has about 42,000 sq. ft. of carpet area. You can ask about part of a floor, a full floor or several floors, in IT/ITeS SEZ or non-SEZ premises, subject to approval for each unit. Availability and terms are shared on request.",
@@ -319,6 +341,14 @@
         "Public reports name IBM, TCS, Searce, Valtech, Withum, Kashiv BioSciences, APSER Life Sciences, DevX and Incuspaze in connection with offices or workspace at the campus."
       ],
       [
+        "Is IBM at Million Minds Tech City?",
+        "A May 2026 Times of India report linked IBM with planned operations at the campus. Current operating status should be confirmed separately."
+      ],
+      [
+        "Which co-working operators are at Million Minds Tech City?",
+        "DevX has referred to an 84,000 sq. ft. managed workspace, and Incuspaze has announced a 60,000 sq. ft. centre with more than 1,200 seats."
+      ],
+      [
         "Are all listed companies currently operating here?",
         "No. Most names are publicly reported as planning operations or associated with leasing activity; operational status needs separate confirmation."
       ],
@@ -338,7 +368,6 @@
     "related": [
       "/m-one-million-minds-tech-city",
       "/million-minds-tech-city-office-space",
-      "/blog/companies-in-million-minds-tech-city",
       "/million-minds-tech-city-news",
       "/gcc-office-space-ahmedabad",
       "/contact"
@@ -1825,155 +1854,6 @@
       [
         "When did Million Minds Tech City open?",
         "The Press Information Bureau reported its inauguration on 17 May 2026."
-      ]
-    ],
-    "updated": "2026-11-06",
-    "related": [
-      "/million-minds-tech-city-office-space",
-      "/million-minds-tech-city-address-location",
-      "/million-minds-tech-city-companies"
-    ],
-    "sources": [],
-    "article": true
-  },
-  {
-    "route": "/blog/companies-in-million-minds-tech-city",
-    "title": "Companies in Million Minds Tech City: Reported Occupiers",
-    "desc": "Review publicly reported companies associated with Million Minds Tech City, with status cautions, source links and a verification framework.",
-    "eyebrow": "Research guide",
-    "h1": "Companies in Million Minds Tech City: Reported Occupiers",
-    "intro": "Review publicly reported companies associated with Million Minds Tech City, with status cautions, source links and a verification framework. A May 2026 Times of India report named IBM, TCS, Searce, Valtech, Withum, Kashiv BioSciences, DevX and APSER Life Sciences in connection with planned operations. A DevX corporate newsletter filed with NSE separately referenced an 84,000 sq. ft. workspace.",
-    "facts": [
-      [
-        "Companies reported",
-        "IBM, TCS, Searce, Valtech and more"
-      ],
-      [
-        "Workspace operators",
-        "DevX and Incuspaze"
-      ],
-      [
-        "Phase 1 leased (reported)",
-        "About 8 lakh sq. ft."
-      ]
-    ],
-    "sections": [
-      [
-        "What has been reported",
-        "A May 2026 Times of India report named IBM, TCS, Searce, Valtech, Withum, Kashiv BioSciences, DevX and APSER Life Sciences in connection with planned operations. A DevX corporate newsletter filed with NSE separately referenced an 84,000 sq. ft. workspace."
-      ],
-      [
-        "Why status labels matter",
-        "A leasing announcement, fit-out, planned operation and live staffed office are different milestones. Publishing them as one “tenant list” would mislead readers. Our dedicated tracker uses dated status labels and links to the source."
-      ],
-      [
-        "How updates are handled",
-        "The list changes only when a credible primary, company, regulatory, developer or major-media source supports the change. Companies can submit corrections through the contact page."
-      ],
-      [
-        "Questions to ask about each company name",
-        [
-          "Is the source a company disclosure, signed lease announcement, developer statement or media report? Does it refer to an operational office, a planned centre, managed workspace, fit-out or only interest? What was the publication date, and has a later source changed the status?"
-        ]
-      ],
-      [
-        "Why an occupier mix matters",
-        [
-          "A genuine cluster can strengthen vendor networks, talent mobility and the everyday business ecosystem. But a list of announced names should not be used as proof of current occupancy. Companies evaluating the campus should request current, permissioned references rather than relying on marketing logos."
-        ]
-      ]
-    ],
-    "faqs": [
-      [
-        "Is IBM at Million Minds Tech City?",
-        "A May 2026 Times of India report linked IBM with planned operations at the campus. Current operating status should be confirmed separately."
-      ],
-      [
-        "Which co-working operators are at Million Minds Tech City?",
-        "DevX referenced an 84,000 sq. ft. workspace and Incuspaze announced a 60,000 sq. ft. centre with more than 1,200 seats."
-      ],
-      [
-        "Where can I see the full company list?",
-        "The Million Minds Tech City companies page keeps a dated list with sources and status labels."
-      ]
-    ],
-    "updated": "2026-11-06",
-    "related": [
-      "/million-minds-tech-city-office-space",
-      "/million-minds-tech-city-address-location",
-      "/million-minds-tech-city-companies"
-    ],
-    "sources": [
-      [
-        "Times of India company and leasing report, 18 May 2026",
-        "https://timesofindia.indiatimes.com/city/ahmedabad/big-tech-firms-mncs-eye-new-tech-park-in-ahmedabad/articleshow/131161085.cms"
-      ],
-      [
-        "DevX corporate newsletter filed with NSE, 30 March 2026",
-        "https://nsearchives.nseindia.com/corporate/DEVACCE_30032026192944_SE_Newsletter.pdf"
-      ]
-    ],
-    "article": true
-  },
-  {
-    "route": "/blog/million-minds-tech-city-address-location-guide",
-    "title": "Million Minds Tech City Address, Location & How to Reach",
-    "desc": "Plan a visit to Million Minds Tech City with its public Ahmedabad address, SG Highway context and accurate GIFT City clarification.",
-    "eyebrow": "Research guide",
-    "h1": "Million Minds Tech City Address, Location & How to Reach",
-    "intro": "Plan a visit to Million Minds Tech City with its public Ahmedabad address, SG Highway context and accurate GIFT City clarification. The current developer page lists: Behind Nirma University, Off SG Highway, Ahmedabad, Gujarat – 382470. Because entrance arrangements can change, request the current visitor pin when booking.",
-    "facts": [
-      [
-        "PIN code",
-        "382470"
-      ],
-      [
-        "Nearest landmark",
-        "Nirma University, about 3 min"
-      ],
-      [
-        "Nearby hotels",
-        "Taj Skyline and Renaissance, about 12 min"
-      ]
-    ],
-    "sections": [
-      [
-        "Verified public location",
-        "The current developer page lists: Behind Nirma University, Off SG Highway, Ahmedabad, Gujarat – 382470. Because entrance arrangements can change, request the current visitor pin when booking."
-      ],
-      [
-        "Regional context",
-        "The site is near Vaishnodevi Circle within Ahmedabad’s northern SG Highway corridor. It is connected to the wider Ahmedabad–Gandhinagar region but is not located inside GIFT City."
-      ],
-      [
-        "Before travelling",
-        "Confirm the appointment time, entrance, contact person and parking instructions. Check live traffic for the day rather than relying on permanent drive-time claims."
-      ],
-      [
-        "Location questions for employees and visitors",
-        [
-          "Map employee origins by real shift patterns, not only office hours. Review public and company transport, last-mile safety, visitor wayfinding, delivery access and emergency routes. For senior leadership and customer travel, test the airport and intercity journey with live conditions."
-        ]
-      ],
-      [
-        "Landmarks versus legal address",
-        [
-          "A familiar landmark such as Nirma University or Vaishnodevi Circle is useful for orientation, but contracts and compliance records need the precise legal premises description. Ask for the correct tower, floor, survey or plot references and postal details in formal documents."
-        ]
-      ]
-    ],
-    "faqs": [
-      [
-        "What is the full address of Million Minds Tech City?",
-        "Behind Nirma University, Off SG Highway, Ahmedabad, Gujarat 382470."
-      ],
-      [
-        "How do I reach Million Minds Tech City?",
-        "Head for Nirma University on the northern stretch of SG Highway near Vaishnodevi Circle, then ask the leasing team for the visitor map pin."
-      ],
-      [
-        "Which schools and colleges are close by?",
-        "Nirma University is about 3 minutes away, SGVP International School about 8 minutes and IIM Ahmedabad about 22 minutes by road."
       ]
     ],
     "updated": "2026-11-06",

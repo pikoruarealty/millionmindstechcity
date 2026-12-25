@@ -53,11 +53,11 @@ Make a new token for this repository. Do not reuse another project's.
 3. The browser opens. Sign in to the Claude account that should pay for the runs.
 4. Click **Authorize**.
 5. Return to Terminal. A long token starting with `sk-ant-oat` is shown.
-6. Select the whole token, even if it covers two lines, and copy it.
-7. Paste this line and press Enter. It saves the token without showing it:
+6. Paste the line below, but **do not press Enter yet**. (Copy it first: copying it later would replace the token you copied.)
+7. Press Enter. It waits. Now select the whole token, even if it covers two lines, copy it, and press Enter again. It saves the token without showing it:
 
    ```bash
-   pbpaste | tr -d ' \n\r' | gh secret set CLAUDE_CODE_OAUTH_TOKEN -R pikoruarealty/millionmindstechcity
+   read -s "?Now copy the token, then press Enter." && pbpaste | tr -d ' \n\r' | gh secret set CLAUDE_CODE_OAUTH_TOKEN -R pikoruarealty/millionmindstechcity
    ```
 
 8. Clear the clipboard: `pbcopy < /dev/null`

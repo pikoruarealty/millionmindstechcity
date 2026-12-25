@@ -10,6 +10,8 @@ node_modules
 /deploy
 /docs
 /CLAUDE.md
+/supabase
+/netlify.toml
 /scripts/check-private-numbers.mjs
 /scripts/seo-*.mjs
 /scripts/test-private-numbers.mjs

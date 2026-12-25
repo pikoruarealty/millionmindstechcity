@@ -71,7 +71,7 @@ passes('homepage title', (f) => { home((h) => h)(f); f.json(HOME_META, (m) => { 
 passes('one new page', newPage());
 
 const outside = ['api/verify-otp.mjs', 'scripts/seo-guard.mjs', 'scripts/generate-seo-pages.mjs', '.github/workflows/seo-agent.yml', 'vercel.json', 'netlify.toml',
-  'supabase/schema.sql', 'docs/SEO_AGENT.md', 'docs/SEO_REVIEW.md', 'CLAUDE.md', 'robots.txt', 'seo/reip.config.json', 'google123.html', 'styles/home.css', 'notes.txt', '.env'];
+  'supabase/schema.sql', 'docs/SEO_AGENT.md', 'docs/SEO_REVIEW.md', 'CLAUDE.md', 'robots.txt', 'scripts/apply-seo.mjs', 'google123.html', 'styles/home.css', 'notes.txt', '.env'];
 for (const file of outside) blocks(file, /not allowed to change/, (f) => f.text(file, (t) => `${t}\n#`));
 
 blocks('page removed', /was removed or renamed/, (f) => f.json(CORE, (p) => p.splice(3, 1)));
