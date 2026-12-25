@@ -381,7 +381,7 @@ jobs:
           git config user.name "seo-agent[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
-          git commit -m "$title" -m "Automated weekly SEO run. See docs/seo-log.md." -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+          git commit -m "$title" -m "Automated weekly SEO run. See docs/seo-log.md." -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
           git push -u origin "$branch"
           {
             cat "$RUNNER_TEMP/handoff/pr-body.md"
@@ -501,3 +501,38 @@ jobs:
 
       - name: Check that the old pages are back
         run: node scripts/seo-live-check.mjs "$(git rev-parse HEAD^1)" --minutes 20 | tee -a "$GITHUB_STEP_SUMMARY"
+
+  # Leaves the result as the message of the tag "seo-agent-result", so the owner's
+  # Wednesday message (a Claude cloud task, which can read tags but not this page) can
+  # say what happened. Result words and links only, never a figure.
+  tell:
+    name: Leave the result
+    needs: [due, agent, review, verify, propose, publish, live, undo]
+    if: always() && needs.due.outputs.run == 'true' && !inputs.data_only
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - name: Write the result
+        env:
+          AGENT: ${{ needs.agent.result }}
+          PROPOSED: ${{ needs.agent.outputs.propose }}
+          REVIEW: ${{ needs.review.result }}
+          REVIEWED: ${{ needs.review.outputs.propose }}
+          VERIFY: ${{ needs.verify.result }}
+          PROPOSE: ${{ needs.propose.result }}
+          PR: ${{ needs.propose.outputs.number }}
+          PUBLISH: ${{ needs.publish.result }}
+          LIVE: ${{ needs.live.result }}
+          UNDO: ${{ needs.undo.result }}
+          EVENT: ${{ github.event_name == 'schedule' && 'GitHub timer' || 'a computer or a person' }}
+          RUN_ID: ${{ github.run_id }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          bash deploy/seo-result.sh | tee "$RUNNER_TEMP/result.txt" "$GITHUB_STEP_SUMMARY"
+          git config user.name "seo-agent[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -f -a seo-agent-result -F "$RUNNER_TEMP/result.txt"
+          git push -f origin refs/tags/seo-agent-result
