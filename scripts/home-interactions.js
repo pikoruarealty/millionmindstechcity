@@ -154,3 +154,25 @@ document.querySelectorAll('[data-glass-tilt]').forEach(surface => {
   surface.addEventListener('pointerleave', resetTilt);
   reducedMotion.addEventListener('change', resetTilt);
 });
+
+// Footer wordmark: rises into place as the footer scrolls into view (transform/opacity only).
+(function () {
+  const wordmark = document.querySelector('.footer-wordmark');
+  if (!wordmark || reducedMotion.matches) return;
+  let frame = 0;
+  function update() {
+    frame = 0;
+    const rect = wordmark.getBoundingClientRect();
+    const viewport = window.innerHeight || document.documentElement.clientHeight;
+    const progress = Math.min(Math.max((viewport - rect.top) / (viewport * 0.45), 0), 1);
+    wordmark.style.setProperty('--wm', progress.toFixed(3));
+  }
+  function schedule() { if (!frame) frame = requestAnimationFrame(update); }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) wordmark.style.removeProperty('--wm');
+    else schedule();
+  });
+  update();
+})();

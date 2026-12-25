@@ -7,7 +7,7 @@ import {
   publicErrorResponse,
   readJson,
   saveLead,
-  sendLeadEmail,
+  notifyLead,
   verifyOtpChallenge,
 } from "./_lib.mjs";
 
@@ -23,7 +23,7 @@ export default {
       const verifiedLead = await verifyOtpChallenge(input.challenge, input.otp, config);
       await saveLead(verifiedLead, request, true, config);
       try {
-        await sendLeadEmail(verifiedLead, config);
+        await notifyLead(verifiedLead, config);
       } catch (emailError) {
         console.error("Verified lead saved but admin email failed.", emailError);
       }

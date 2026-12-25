@@ -1,6 +1,17 @@
 import { createHmac, randomInt, randomUUID, timingSafeEqual } from "node:crypto";
 
 const BREVO_API_BASE = "https://api.brevo.com/v3";
+// BREVO_SENDER_EMAIL must be a sender verified inside Brevo, otherwise Brevo answers 400.
+// LEAD_NOTIFY_EMAIL (or ADMIN_EMAIL) is the inbox that receives each new lead.
+
+// First non-empty value among several accepted env var names.
+function env(...names) {
+  for (const name of names) {
+    const value = process.env[name]?.trim();
+    if (value) return value;
+  }
+  return undefined;
+}
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const memory = globalThis.__millionMindsRateLimits ??= new Map();
 
@@ -42,18 +53,18 @@ export function publicErrorResponse(error, fallback) {
 export function getConfig({ requireDatabase = false, requireSms = false } = {}) {
   const required = [];
   if (requireDatabase || requireSms) required.push("OTP_SECRET", "SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY");
-  if (requireSms) required.push("TWO_FACTOR_API_KEY");
   const missing = required.filter((key) => !process.env[key]);
+  if (requireSms && !env("TWO_FACTOR_API_KEY", "TWOFACTOR_API_KEY")) missing.push("TWO_FACTOR_API_KEY");
   if (missing.length) throw new Error(`Missing environment variables: ${missing.join(", ")}`);
   if ((requireDatabase || requireSms) && process.env.OTP_SECRET.length < 32) throw new Error("OTP_SECRET must be at least 32 characters.");
 
   return {
-    apiKey: process.env.BREVO_API_KEY,
-    senderEmail: process.env.BREVO_SENDER_EMAIL,
+    apiKey: env("BREVO_API_KEY", "BREVO_API"),
+    senderEmail: env("BREVO_SENDER_EMAIL"),
     senderName: process.env.BREVO_SENDER_NAME || "Million Minds Tech City",
-    adminEmail: process.env.ADMIN_EMAIL,
+    adminEmail: env("LEAD_NOTIFY_EMAIL", "ADMIN_EMAIL"),
     otpSecret: process.env.OTP_SECRET,
-    twoFactorApiKey: process.env.TWO_FACTOR_API_KEY,
+    twoFactorApiKey: env("TWO_FACTOR_API_KEY", "TWOFACTOR_API_KEY"),
     supabaseUrl: process.env.SUPABASE_URL?.replace(/\/$/, ""),
     supabaseServiceRoleKey: process.env.SUPABASE_SERVICE_ROLE_KEY,
     otpMinutes: Math.min(Math.max(Number(process.env.OTP_EXPIRES_MINUTES) || 5, 2), 10),
@@ -280,7 +291,9 @@ export async function saveLead(lead, request, verified, config) {
       user_agent: clean(request.headers.get("user-agent"), 500) || null,
     }),
   }, config);
-  return rows?.[0] || null;
+  const saved = rows?.[0] || null;
+  console.log(`[lead] saved to Supabase (id=${saved?.id || "unknown"}, source=${lead.source}, verified=${Boolean(verified)})`);
+  return saved;
 }
 
 async function brevoRequest(path, payload, config) {
@@ -294,8 +307,14 @@ async function brevoRequest(path, payload, config) {
     body: JSON.stringify(payload),
   });
   if (!response.ok) {
-    const detail = await response.text();
-    throw new Error(`Brevo ${path} failed (${response.status}): ${detail.slice(0, 500)}`);
+    const detail = (await response.text()).slice(0, 500);
+    const hints = {
+      401: "API key rejected - check BREVO_API_KEY / BREVO_API in Vercel",
+      400: "bad request - most often the sender email is not verified in Brevo",
+      403: "forbidden - Brevo may be blocking this IP (Security > Authorised IPs) or the key lacks permission",
+    };
+    console.error(`[brevo] ${path} failed (${response.status}): ${hints[response.status] || "unexpected error"}. Response: ${detail}`);
+    throw new Error(`Brevo ${path} failed (${response.status}): ${detail}`);
   }
   return response.json().catch(() => ({}));
 }
@@ -323,10 +342,22 @@ function escapeHtml(value) {
     .replace(/'/g, "&#039;");
 }
 
-export function sendLeadEmail(lead, config) {
-  if (!config.apiKey || !config.senderEmail || !config.adminEmail) {
-    throw new Error("Missing environment variables: BREVO_API_KEY, BREVO_SENDER_EMAIL, ADMIN_EMAIL");
+// Fails loudly (and logs a [brevo] line for Vercel) when mail configuration is incomplete.
+function assertBrevoConfig(config, needs = []) {
+  const labels = {
+    apiKey: "BREVO_API_KEY (or BREVO_API)",
+    senderEmail: "BREVO_SENDER_EMAIL",
+    adminEmail: "LEAD_NOTIFY_EMAIL (or ADMIN_EMAIL)",
+  };
+  const missing = ["apiKey", "senderEmail", ...needs].filter((key) => !config[key]).map((key) => labels[key]);
+  if (missing.length) {
+    console.error(`[brevo] email NOT sent - missing environment variable(s): ${missing.join(", ")}`);
+    throw new Error(`Missing environment variables: ${missing.join(", ")}`);
   }
+}
+
+export async function sendLeadEmail(lead, config) {
+  assertBrevoConfig(config, ["adminEmail"]);
   const fullName = `${lead.first_name || ""} ${lead.last_name || ""}`.trim();
   const rows = [
     ["Source", lead.source],
@@ -342,7 +373,7 @@ export function sendLeadEmail(lead, config) {
     .map(([label, value]) => `<tr><th style="padding:10px;text-align:left;border:1px solid #dbe2ea;background:#f4f7f9">${escapeHtml(label)}</th><td style="padding:10px;border:1px solid #dbe2ea">${escapeHtml(value)}</td></tr>`)
     .join("");
 
-  return brevoRequest(
+  const result = await brevoRequest(
     "/smtp/email",
     {
       sender: { name: config.senderName, email: config.senderEmail },
@@ -354,4 +385,44 @@ export function sendLeadEmail(lead, config) {
     },
     config,
   );
+  console.log(`[brevo] lead notification sent to the configured lead inbox (messageId=${result?.messageId || "n/a"})`);
+  return result;
+}
+
+// Confirmation e-mail to the person who submitted the enquiry.
+export async function sendLeadThankYou(lead, config) {
+  assertBrevoConfig(config);
+  const firstName = escapeHtml(lead.first_name || "there");
+  const summary = [
+    ["Requirement", lead.requirement],
+    ["Budget", lead.budget],
+    ["Message", lead.message],
+  ]
+    .filter(([, value]) => value)
+    .map(([label, value]) => `<tr><td style="padding:6px 12px 6px 0;color:#617084">${escapeHtml(label)}</td><td style="padding:6px 0">${escapeHtml(value)}</td></tr>`)
+    .join("");
+  const recipientName = `${lead.first_name || ""} ${lead.last_name || ""}`.trim();
+  const result = await brevoRequest(
+    "/smtp/email",
+    {
+      sender: { name: config.senderName, email: config.senderEmail },
+      to: [{ email: lead.email, ...(recipientName ? { name: recipientName } : {}) }],
+      ...(config.adminEmail ? { replyTo: { email: config.adminEmail, name: config.senderName } } : {}),
+      subject: "Thank you for your enquiry - Million Minds Tech City",
+      htmlContent: `<html><body style="font-family:Arial,sans-serif;color:#0d1b2e;line-height:1.6;max-width:600px"><h2 style="margin:0 0 12px">Thank you, ${firstName}.</h2><p>We have received your enquiry about Million Minds Tech City, Ahmedabad. Our leasing team will contact you shortly to discuss availability and arrange a site visit.</p>${summary ? `<p style="margin:20px 0 6px"><strong>Your enquiry</strong></p><table style="border-collapse:collapse">${summary}</table>` : ""}<p style="margin-top:20px">If you need anything sooner, call us on <a href="tel:+919904969298">+91 99049 69298</a> (Mon - Sat, 9:00 AM - 7:00 PM).</p><p style="margin-top:24px;color:#617084;font-size:13px">Million Minds Tech City - independent project information and leasing assistance.</p></body></html>`,
+      tags: ["million-minds-thank-you"],
+    },
+    config,
+  );
+  console.log(`[brevo] thank-you email sent to the enquirer (messageId=${result?.messageId || "n/a"})`);
+  return result;
+}
+
+// Sends the lead notification and the client thank-you independently.
+// Rejects only when the lead notification fails; a thank-you failure is logged but never blocks the lead.
+export async function notifyLead(lead, config) {
+  const [admin, client] = await Promise.allSettled([sendLeadEmail(lead, config), sendLeadThankYou(lead, config)]);
+  if (client.status === "rejected") console.error("[brevo] thank-you email to the enquirer failed:", client.reason?.message || client.reason);
+  if (admin.status === "rejected") throw admin.reason;
+  return { admin: admin.value, client: client.status === "fulfilled" ? client.value : null };
 }
