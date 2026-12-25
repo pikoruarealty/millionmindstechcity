@@ -2,7 +2,7 @@
 
 How to switch on the weekly SEO agent for www.millionmindstechcity.in. Every **Wednesday at about 06:00 IST** it reads Google Search Console and website analytics, compares our pages with the ones ranking above them, makes up to five improvements and checks them. A second, independent Claude then checks every line. What it approves can go live by itself; anything it doubts stays open as a pull request (PR) for a person.
 
-It runs on GitHub, so it works when your Mac is off.
+It runs on GitHub, so it works when your Mac is off. GitHub has many start times on Wednesday, and only the first does the work: starts before 06:00 wait for it, later ones are backups. On other days a check that takes seconds does the week's run only if Wednesday was missed completely.
 
 **Off switch.** Changes go live by themselves only while the repository variable `SEO_AUTO_PUBLISH` is `on` (part 8). Until then every change waits as a PR.
 

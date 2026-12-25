@@ -35,11 +35,20 @@
     if (link) gtag('event', 'phone_click');
   });
 
-  // Both homepage forms swap the enquiry form for the "contactComplete" message once
-  // the server has accepted the enquiry. The contact form also announces it first.
+  // On the other pages the form is behind a small card, and its script announces an
+  // accepted enquiry. The homepage makes the same announcement but is counted below.
   var form = document.getElementById('contactForm');
   var complete = document.getElementById('contactComplete');
-  if (!form || !complete || !complete.hidden || !window.MutationObserver) return;
+  if (!form) {
+    document.addEventListener('mg-enquiry-accepted', function () {
+      gtag('event', 'generate_lead', { lead_source: 'popup' });
+    });
+    return;
+  }
+
+  // Both homepage forms swap the enquiry form for the "contactComplete" message once
+  // the server has accepted the enquiry. The contact form also announces it first.
+  if (!complete || !complete.hidden || !window.MutationObserver) return;
   var source = 'popup';
   form.addEventListener('mg-contact-submission-finished', function (event) {
     if (event.detail) source = 'contact_form';

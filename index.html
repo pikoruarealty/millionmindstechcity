@@ -182,6 +182,7 @@ body {
 <style id="mg-otp-gate-style">
   body.mg-locked { overflow: hidden !important; }
   #mg-otp-gate[hidden], #mg-otp-gate [hidden] { display: none !important; }
+  .mg-honeypot { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%); white-space: nowrap !important; }
   #mg-otp-gate {
     position: fixed;
     inset: 0;
@@ -1096,12 +1097,17 @@ body {
 <script id="mg-otp-gate-script">
 (function () {
   "use strict";
+  // The form comes after 15 seconds on the website, counted over all pages of a visit.
   var popupDelay = 15000;
+  var timeStorageKey = "mg_v1_time_on_site";
   var leadStorageKey = "mg_v1_lead_submitted";
   var body = document.body;
   var gate = document.getElementById("mg-otp-gate");
   var galleryDialog = document.getElementById("lightbox");
+  // Only on the other pages: a small card that opens this form (scripts/enquiry-popup-build.mjs).
+  var card = document.getElementById("mg-enquiry-card");
   var site = document.getElementById("mg-site-content");
+  var background = site ? [site] : Array.from(body.children).filter(function (part) { return part !== gate; });
   var contactForm = document.getElementById("contactForm");
   var contactComplete = document.getElementById("contactComplete");
   var contactSubmitButton = contactForm && contactForm.querySelector(".form-submit");
@@ -1127,6 +1133,8 @@ body {
   var resendTimer = null;
   var returnFocus = null;
   var popupDeferred = false;
+  var popupTimer = null;
+  var arrivedAt = 0;
 
   function requestJson(url, payload) {
     var controller = typeof AbortController === "function" ? new AbortController() : null;
@@ -1163,6 +1171,7 @@ body {
   function rememberLead() {
     try { localStorage.setItem(leadStorageKey, "1"); } catch (e) {}
     showSubmittedEnquiry();
+    document.dispatchEvent(new CustomEvent("mg-enquiry-accepted"));
   }
 
   function isGateOpen() {
@@ -1195,8 +1204,9 @@ body {
     acceptedLead = null;
     challenge = "";
     body.classList.remove("mg-locked");
-    if (site) site.inert = false;
+    background.forEach(function (part) { part.inert = false; });
     gate.remove();
+    hideCard();
     if (returnFocus && returnFocus.isConnected) returnFocus.focus({ preventScroll: true });
   }
 
@@ -1226,10 +1236,25 @@ body {
       popupDeferred = true;
       return;
     }
+    if (card) {
+      card.hidden = false;
+      body.classList.add("mg-card-shown");
+    } else openGate();
+  }
+
+  function hideCard() {
+    if (!card) return;
+    card.hidden = true;
+    body.classList.remove("mg-card-shown");
+  }
+
+  function openGate() {
+    if (isGateOpen()) return;
     returnFocus = document.activeElement;
+    hideCard();
     gate.hidden = false;
     body.classList.add("mg-locked");
-    if (site) site.inert = true;
+    background.forEach(function (part) { part.inert = true; });
     window.requestAnimationFrame(function () {
       if (isGateOpen()) showStep(detailsStep);
     });
@@ -1265,7 +1290,33 @@ body {
     } catch (e) { return false; }
   }
   if (hasSubmittedLead()) showSubmittedEnquiry();
-  if (!alreadyHandled()) window.setTimeout(showGate, popupDelay);
+
+  function timeOnSite() {
+    try { return Math.max(0, Number(sessionStorage.getItem(timeStorageKey)) || 0); } catch (e) { return 0; }
+  }
+  function startPopupTimer() {
+    arrivedAt = Date.now();
+    // Someone sent straight to the enquiry form gets the full time to use it.
+    var before = window.location.hash === "#contact" ? 0 : timeOnSite();
+    popupTimer = window.setTimeout(showGate, Math.max(1000, popupDelay - before));
+  }
+  if (!alreadyHandled()) startPopupTimer();
+  window.addEventListener("pagehide", function () {
+    if (!arrivedAt) return;
+    try { sessionStorage.setItem(timeStorageKey, String(timeOnSite() + Date.now() - arrivedAt)); } catch (e) {}
+    arrivedAt = 0;
+  });
+  // The browser's Back button can bring a page back exactly as it was left.
+  window.addEventListener("pageshow", function (event) {
+    if (!event.persisted) return;
+    window.clearTimeout(popupTimer);
+    if (alreadyHandled()) hideCard();
+    else startPopupTimer();
+  });
+  if (card) {
+    document.getElementById("mg-card-open").addEventListener("click", openGate);
+    document.getElementById("mg-card-close").addEventListener("click", dismissGate);
+  }
 
   if (contactForm) contactForm.addEventListener("mg-contact-submission-finished", function (event) {
     if (event.detail) {

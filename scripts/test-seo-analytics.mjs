@@ -13,13 +13,14 @@ function open({ host = 'www.millionmindstechcity.in', forms = true, alreadySent 
   const added = [];
   const onClick = [];
   const onFinished = [];
+  const onAccepted = [];
   let notify = null;
   const complete = { hidden: !alreadySent };
   const nodes = forms ? { contactForm: { addEventListener: (name, fn) => name === 'mg-contact-submission-finished' && onFinished.push(fn) }, contactComplete: complete } : {};
   const document = {
     createElement: () => ({}),
     head: { appendChild: (node) => added.push(node.src) },
-    addEventListener: (name, fn) => name === 'click' && onClick.push(fn),
+    addEventListener: (name, fn) => ({ click: onClick, 'mg-enquiry-accepted': onAccepted })[name]?.push(fn),
     getElementById: (id) => nodes[id] ?? null,
   };
   class MutationObserver {
@@ -39,7 +40,8 @@ function open({ host = 'www.millionmindstechcity.in', forms = true, alreadySent 
       onFinished.forEach((fn) => fn({ detail: accepted }));
       if (accepted) { complete.hidden = false; notify?.(); }
     },
-    verifyPopup: () => { complete.hidden = false; notify?.(); },
+    // The form's script announces it on every page; only the homepage has the message.
+    verifyPopup: () => { complete.hidden = false; notify?.(); onAccepted.forEach((fn) => fn()); },
     change: () => notify?.(),
   };
 }
@@ -81,6 +83,12 @@ const tests = {
     page.verifyPopup();
     assert.deepEqual(page.events(), [lead('popup')]);
   },
+  'counts a verified enquiry once on a page without the homepage form'() {
+    const page = open({ forms: false });
+    assert.deepEqual(page.events(), []);
+    page.verifyPopup();
+    assert.deepEqual(page.events(), [lead('popup')]);
+  },
   'a refused contact form followed by the pop-up counts as the pop-up'() {
     const page = open();
     page.finish(false);
@@ -105,6 +113,7 @@ const tests = {
     assert.match(html, /id="contactForm"/);
     assert.match(html, /id="contactComplete"[^>]*\bhidden\b/);
     assert.match(html, /contactForm\.dispatchEvent\(new CustomEvent\('mg-contact-submission-finished', \{ detail: accepted \}\)\)/);
+    assert.match(html, /document\.dispatchEvent\(new CustomEvent\("mg-enquiry-accepted"\)\)/);
     assert.match(html, /function rememberLead\(\) \{[^}]*\{[^}]*\}[^}]*\{\}\s*showSubmittedEnquiry\(\);/);
   },
   'every kind of page loads the script and the security header allows Google'() {
