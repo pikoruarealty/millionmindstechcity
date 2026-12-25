@@ -1,0 +1,28 @@
+name: Start the SEO agent (backup)
+
+# A Claude cloud task checks on Wednesday mornings whether the weekly SEO agent has
+# started. If not, it pushes an empty commit with the message below to a claude/ branch,
+# because it can push but cannot start a workflow. This then starts the agent on main.
+# The agent itself still stops when this week's run is already done.
+on:
+  push:
+    branches: ["claude/**"]
+
+permissions: {}
+
+jobs:
+  start:
+    if: startsWith(github.event.head_commit.message, 'Start the weekly SEO agent')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write # start the workflow
+      contents: write # remove the used branch
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Start the agent if this week's run is due
+        run: gh workflow run seo-agent.yml --ref main -f only_if_due=true
+      - name: Remove the branch
+        run: gh api -X DELETE "repos/$GH_REPO/git/$GITHUB_REF"

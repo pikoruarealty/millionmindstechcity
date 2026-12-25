@@ -79,10 +79,11 @@
     contactComplete.hidden = false;
   }
 
-  function rememberLead() {
+  // counted: our server has already told the visitor counter (scripts/analytics.js).
+  function rememberLead(source, counted) {
     try { localStorage.setItem(leadStorageKey, "1"); } catch (e) {}
     showSubmittedEnquiry();
-    document.dispatchEvent(new CustomEvent("mg-enquiry-accepted"));
+    document.dispatchEvent(new CustomEvent("mg-enquiry-accepted", { detail: { source: source, counted: counted === true } }));
   }
 
   function isGateOpen() {
@@ -231,7 +232,7 @@
 
   if (contactForm) contactForm.addEventListener("mg-contact-submission-finished", function (event) {
     if (event.detail) {
-      rememberLead();
+      rememberLead("contact_form", event.detail.counted);
       closeGate();
     } else if (popupDeferred) {
       // Give the visitor time to read the error and retry the enquiry.
@@ -362,8 +363,8 @@
     }
     startRequest(verifyBtn, "Verifying…");
     requestJson("/api/verify-otp", { challenge: challenge, otp: code })
-      .then(function () {
-        rememberLead();
+      .then(function (result) {
+        rememberLead("popup", result.counted);
         if (!isGateOpen()) return;
         prefillEnquiry(acceptedLead);
         acceptedLead = null;

@@ -168,6 +168,7 @@ Copy `.env.example` to `.env.local` for local serverless development. Never comm
 | `TWO_FACTOR_API_KEY` | Delivers OTP SMS |
 | `SUPABASE_URL` | Supabase project endpoint |
 | `SUPABASE_SERVICE_ROLE_KEY` | Server-only lead and OTP database access |
+| `GA4_API_SECRET` | Optional, Production only: lets the server count accepted enquiries in Google Analytics |
 | `ADMIN_EMAIL` | Receives verified leads |
 | `OTP_SECRET` | Minimum 32-character private OTP secret |
 | `OTP_EXPIRES_MINUTES` | Optional OTP lifetime; defaults to five minutes |

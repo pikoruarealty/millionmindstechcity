@@ -53,6 +53,25 @@ const cases = [
   ['a start by hand always goes ahead', due('2026-12-31T09:00:00', [waited], { event: 'workflow_dispatch' }), 'run=true'],
   ['the Mac or a server stops when it is done', due('2026-12-30T07:00:00', [waited], { event: 'workflow_dispatch', onlyIfDue: 'true' }), 'run=false'],
 ];
+
+// deploy/seo-result.sh: the first word of the result left for the Wednesday message.
+const skip = 'skipped';
+const result = (steps) => spawnSync('bash', ['deploy/seo-result.sh'], {
+  encoding: 'utf8',
+  env: { PATH: process.env.PATH, AGENT: 'success', PROPOSED: 'true', REVIEW: 'success', REVIEWED: 'true', VERIFY: 'success', PROPOSE: 'success', PR: '9', PUBLISH: 'success', LIVE: 'success', UNDO: skip, EVENT: 'GitHub timer', RUN_ID: '1', REPO_URL: 'https://x', ...steps },
+}).stdout.split(':')[0];
+const none = { VERIFY: skip, PROPOSE: skip, PR: '', PUBLISH: skip, LIVE: skip };
+cases.push(
+  ['published', result({}), 'LIVE'],
+  ['held by the second Claude', result({ PUBLISH: skip, LIVE: skip }), 'WAITING'],
+  ['publishing failed', result({ PUBLISH: 'failure', LIVE: skip }), 'WAITING'],
+  ['taken back', result({ LIVE: 'failure', UNDO: 'success' }), 'UNDONE'],
+  ['could not be taken back', result({ LIVE: 'failure', UNDO: 'failure' }), 'URGENT'],
+  ['nothing to change', result({ ...none, PROPOSED: '', REVIEW: skip, REVIEWED: '' }), 'NO CHANGE'],
+  ['refused by the second Claude', result({ ...none, REVIEWED: '' }), 'NO CHANGE'],
+  ['the agent failed', result({ ...none, AGENT: 'failure', PROPOSED: '', REVIEW: skip, REVIEWED: '' }), 'FAILED'],
+  ['the checks failed', result({ ...none, VERIFY: 'failure' }), 'FAILED'],
+);
 const failed = cases.filter(([, got, wanted]) => got !== wanted);
 for (const [label, got, wanted] of failed) console.error(`FAIL ${label}: got "${got}", wanted "${wanted}"`);
 console.log(`[test-seo-due] ${cases.length - failed.length} of ${cases.length} passed`);
