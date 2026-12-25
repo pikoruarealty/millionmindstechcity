@@ -23,7 +23,12 @@ run-name: ${{ inputs.data_only && 'SEO agent (data test only)' || 'SEO agent (we
 #   propose  may push a branch and open a pull request.
 #   publish  may merge that exact commit. Vercel then puts it live by itself.
 #   live     waits for the new pages and checks them. Read-only.
-#   undo     runs only when `live` fails: takes the change back.
+#   inspect  every week, changed or not: a real browser uses the live website like a
+#            visitor (menu, pop-up, both forms), then a third Claude looks at the
+#            pictures and writes the owner's report (docs/SEO_SITE_CHECK.md). Read-only.
+#   undo     runs only when `live` fails or `inspect` finds the website broken: takes
+#            the change back.
+#   tell     leaves the result and the report where the owner's message can read them.
 # None of them receives a Vercel, Supabase, Brevo or 2Factor secret.
 #
 # Repository secrets (Settings > Secrets and variables > Actions):
@@ -200,6 +205,7 @@ jobs:
             fi
             echo "No changes proposed this week."
             [ ! -f .seo-run/no-changes.md ] || cat .seo-run/no-changes.md | tee -a "$GITHUB_STEP_SUMMARY"
+            [ ! -s .seo-run/no-changes.md ] || echo "reason=true" >> "$GITHUB_OUTPUT"
             echo "propose=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
           for file in pr-title.txt pr-body.md; do
@@ -214,6 +220,15 @@ jobs:
           cp .seo-run/pr-title.txt .seo-run/pr-body.md "$RUNNER_TEMP/handoff/"
           [ ! -s .seo-run/review-notes.md ] || cp .seo-run/review-notes.md "$RUNNER_TEMP/handoff/"
           echo "propose=true" >> "$GITHUB_OUTPUT"
+
+      - name: Pass on why nothing changed
+        if: steps.handoff.outputs.reason == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: no-changes
+          path: .seo-run/no-changes.md
+          include-hidden-files: true
+          retention-days: 7
 
       # Contains only what the public pull request will contain.
       - name: Pass the proposal on
@@ -462,10 +477,122 @@ jobs:
       - name: Wait for the new pages and check them
         run: node scripts/seo-live-check.mjs "$(git rev-parse HEAD^1)" --minutes 20 --indexnow | tee -a "$GITHUB_STEP_SUMMARY"
 
+  # Also runs in a week without a change, and when a change waits for a person. Skipped
+  # when `live` failed, so that nothing delays `undo`.
+  inspect:
+    name: Use the website like a visitor
+    needs: [due, agent, review, propose, publish, live]
+    if: always() && needs.due.outputs.run == 'true' && !inputs.data_only && needs.live.result != 'failure' && needs.live.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      site: ${{ steps.result.outputs.site }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.publish.outputs.commit || github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      # Neither file has to exist: it depends on how the run went.
+      - name: Get what changed and the fact check
+        if: needs.review.outputs.propose == 'true'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: reviewed
+          path: .seo-run/handoff
+      - name: Get the reason for no change
+        if: needs.agent.result == 'success' && needs.agent.outputs.propose != 'true'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: no-changes
+          path: .seo-run/handoff
+
+      - name: Open pages, click, and send both forms
+        id: visit
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          COMMIT: ${{ needs.publish.outputs.commit }}
+          PR: ${{ needs.propose.outputs.number }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          mkdir -p .seo-run/site
+          {
+            if [ -n "$COMMIT" ]; then echo "Published: yes. The new pages are live."; else echo "Published: no. Nothing new went live in this run."; fi
+            if [ -n "$PR" ]; then echo "Pull request: $REPO_URL/pull/$PR"; else echo "Pull request: none"; fi
+          } > .seo-run/facts.txt
+          if [ -n "$COMMIT" ]; then set -- --base "$(git rev-parse HEAD^1)"; else set --; fi
+          node scripts/seo-site-test.mjs "$@" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Inspect with Claude and write the report
+        id: claude
+        continue-on-error: true
+        timeout-minutes: 25
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            You inspect the live website www.millionmindstechcity.in after this week's SEO run.
+            Read docs/SEO_SITE_CHECK.md and follow it exactly.
+            Finish by writing .seo-run/site-check.json and .seo-run/report.md.
+          claude_args: >-
+            --model claude-opus-5-6
+            --effort high
+            --max-turns 120
+            --allowedTools "Read,Write,Glob,Grep,TodoWrite,WebFetch(domain:www.millionmindstechcity.in),Bash(git log:*),Bash(git show:*),Bash(git diff:*),Bash(ls:*)"
+
+      # broken   a check failed twice, or Claude points to a fault that stops visitors
+      # problem  works, but a person should look
+      # partly   the test or Claude's inspection did not finish; no fault was found
+      - name: Read the result
+        id: result
+        run: |
+          visit="$(jq -r .ok .seo-run/site/result.json 2>/dev/null || true)"
+          verdict="$(jq -r .verdict .seo-run/site-check.json 2>/dev/null || true)"
+          if [ "$visit" = false ] || [ "$verdict" = broken ]; then site=broken
+          elif [ "$verdict" = problem ]; then site=problem
+          elif [ "$visit" = true ] && [ "$verdict" = ok ]; then site=ok
+          else site=partly
+          fi
+          echo "site=$site" >> "$GITHUB_OUTPUT"
+          mkdir -p "$RUNNER_TEMP/report"
+          if [ -s .seo-run/report.md ]; then head -c 6000 .seo-run/report.md > "$RUNNER_TEMP/report/report.md"
+          else
+            {
+              echo "Claude's inspection did not finish. Automatic checks of the live website:"
+              jq -r '.checks[] | "- " + (if .ok then "pass: " else "FAIL: " end) + .check + (if .ok then "" else " (" + .problem + ")" end)' .seo-run/site/result.json 2>/dev/null || echo "- they did not finish either"
+            } > "$RUNNER_TEMP/report/report.md"
+          fi
+          { echo; echo "Website: $site"; echo; cat "$RUNNER_TEMP/report/report.md"; } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Pass the report on
+        uses: actions/upload-artifact@v7
+        with:
+          name: report
+          path: ${{ runner.temp }}/report
+          retention-days: 30
+
+      - name: Keep the pictures
+        uses: actions/upload-artifact@v7
+        with:
+          name: pictures
+          path: .seo-run/site
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14
+
   undo:
     name: Take the change back
-    needs: [propose, publish, live]
-    if: always() && needs.publish.outputs.commit != '' && needs.live.result != 'success'
+    needs: [propose, publish, live, inspect]
+    if: always() && needs.publish.outputs.commit != '' && (needs.live.result != 'success' || needs.inspect.outputs.site == 'broken')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -493,21 +620,24 @@ jobs:
           git config user.name "seo-agent[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git revert -m 1 --no-edit "$COMMIT" && git push "https://x-access-token:$GH_TOKEN@github.com/$GH_REPO.git" HEAD:main; then
-            gh pr comment "$PR" --body "The live check failed after this was published, so the change was undone automatically and the website goes back to the version before it. Details: $RUN_URL"
+            gh pr comment "$PR" --body "A check of the live website failed after this was published, so the change was undone automatically and the website goes back to the version before it. Details: $RUN_URL"
           else
-            gh pr comment "$PR" --body "**Needs a person now.** The live check failed after this was published, and it could not be undone automatically. Press Revert on this pull request, or roll back in Vercel. Details: $RUN_URL"
+            gh pr comment "$PR" --body "**Needs a person now.** A check of the live website failed after this was published, and it could not be undone automatically. Press Revert on this pull request, or roll back in Vercel. Details: $RUN_URL"
             echo "::error::Could not undo the change automatically."; exit 1
           fi
 
       - name: Check that the old pages are back
         run: node scripts/seo-live-check.mjs "$(git rev-parse HEAD^1)" --minutes 20 | tee -a "$GITHUB_STEP_SUMMARY"
 
+      - name: Use the website like a visitor again
+        run: node scripts/seo-site-test.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+
   # Leaves the result as the message of the tag "seo-agent-result", so the owner's
   # Wednesday message (a Claude cloud task, which can read tags but not this page) can
-  # say what happened. Result words and links only, never a figure.
+  # say what happened, followed by the report. Never a figure about traffic or enquiries.
   tell:
     name: Leave the result
-    needs: [due, agent, review, verify, propose, publish, live, undo]
+    needs: [due, agent, review, verify, propose, publish, live, inspect, undo]
     if: always() && needs.due.outputs.run == 'true' && !inputs.data_only
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -515,6 +645,13 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v5
+      - name: Get the report
+        if: needs.inspect.result == 'success'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: report
+          path: ${{ runner.temp }}/report
       - name: Write the result
         env:
           AGENT: ${{ needs.agent.result }}
@@ -526,13 +663,21 @@ jobs:
           PR: ${{ needs.propose.outputs.number }}
           PUBLISH: ${{ needs.publish.result }}
           LIVE: ${{ needs.live.result }}
+          SITE: ${{ needs.inspect.outputs.site }}
           UNDO: ${{ needs.undo.result }}
           EVENT: ${{ github.event_name == 'schedule' && 'GitHub timer' || 'a computer or a person' }}
           RUN_ID: ${{ github.run_id }}
           REPO_URL: ${{ github.server_url }}/${{ github.repository }}
         run: |
-          bash deploy/seo-result.sh | tee "$RUNNER_TEMP/result.txt" "$GITHUB_STEP_SUMMARY"
+          {
+            bash deploy/seo-result.sh
+            if [ -s "$RUNNER_TEMP/report/report.md" ]; then
+              echo; echo "REPORT"
+              [ "$UNDO" = skipped ] || echo "(Written before the change was taken back.)"
+              cat "$RUNNER_TEMP/report/report.md"
+            fi
+          } | tee "$RUNNER_TEMP/result.txt" "$GITHUB_STEP_SUMMARY"
           git config user.name "seo-agent[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git tag -f -a seo-agent-result -F "$RUNNER_TEMP/result.txt"
+          git tag -f -a seo-agent-result --cleanup=whitespace -F "$RUNNER_TEMP/result.txt"
           git push -f origin refs/tags/seo-agent-result

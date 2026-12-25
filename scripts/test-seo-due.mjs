@@ -58,7 +58,7 @@ const cases = [
 const skip = 'skipped';
 const result = (steps) => spawnSync('bash', ['deploy/seo-result.sh'], {
   encoding: 'utf8',
-  env: { PATH: process.env.PATH, AGENT: 'success', PROPOSED: 'true', REVIEW: 'success', REVIEWED: 'true', VERIFY: 'success', PROPOSE: 'success', PR: '9', PUBLISH: 'success', LIVE: 'success', UNDO: skip, EVENT: 'GitHub timer', RUN_ID: '1', REPO_URL: 'https://x', ...steps },
+  env: { PATH: process.env.PATH, AGENT: 'success', PROPOSED: 'true', REVIEW: 'success', REVIEWED: 'true', VERIFY: 'success', PROPOSE: 'success', PR: '9', PUBLISH: 'success', LIVE: 'success', SITE: 'ok', UNDO: skip, EVENT: 'GitHub timer', RUN_ID: '1', REPO_URL: 'https://x', ...steps },
 }).stdout.split(':')[0];
 const none = { VERIFY: skip, PROPOSE: skip, PR: '', PUBLISH: skip, LIVE: skip };
 cases.push(
@@ -69,6 +69,9 @@ cases.push(
   ['could not be taken back', result({ LIVE: 'failure', UNDO: 'failure' }), 'URGENT'],
   ['nothing to change', result({ ...none, PROPOSED: '', REVIEW: skip, REVIEWED: '' }), 'NO CHANGE'],
   ['refused by the second Claude', result({ ...none, REVIEWED: '' }), 'NO CHANGE'],
+  ['the visitor test failed and the change was taken back', result({ SITE: 'broken', UNDO: 'success' }), 'UNDONE'],
+  ['the website is broken without a change', result({ ...none, PROPOSED: '', REVIEW: skip, REVIEWED: '', SITE: 'broken' }), 'URGENT'],
+  ['published, a person should look at something', result({ SITE: 'problem' }), 'LIVE'],
   ['the agent failed', result({ ...none, AGENT: 'failure', PROPOSED: '', REVIEW: skip, REVIEWED: '' }), 'FAILED'],
   ['the checks failed', result({ ...none, VERIFY: 'failure' }), 'FAILED'],
 );

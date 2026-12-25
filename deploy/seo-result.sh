@@ -3,14 +3,22 @@
 # Wednesday message (the `tell` job in .github/workflows/seo-agent.yml).
 # Tests: node scripts/test-seo-due.mjs
 set -euo pipefail
-if   [ "$UNDO" = success ];  then result="UNDONE: the live check failed, so the change was taken back; the old pages are live"
-elif [ "$UNDO" = failure ];  then result="URGENT: the live check failed and taking the change back also failed; a person must look now"
-elif [ "$LIVE" = success ];  then result="LIVE: the changes were checked by a second Claude, published, and the live pages were checked"
-elif [ -n "$PR" ] && [ "$PUBLISH" = failure ]; then result="WAITING: approved, but publishing failed; a person can merge the pull request"
-elif [ -n "$PR" ];           then result="WAITING: the pull request needs a person's yes"
-elif [ "$AGENT" = success ] && [ "$PROPOSED" != true ]; then result="NO CHANGE: the run finished and nothing needed a change"
-elif [ "$AGENT" = success ] && [ "$REVIEW" = success ] && [ "$REVIEWED" != true ]; then result="NO CHANGE: the second Claude did not let the proposed change through"
-else result="FAILED: the run stopped before the end"
+case "${SITE:-}" in
+  ok)      site="the live website was used like a visitor and works" ;;
+  partly)  site="the inspection of the live website did not finish; no fault was found" ;;
+  problem) site="the website works, but the inspection found something a person should look at" ;;
+  broken)  site="the live website has a fault that stops visitors" ;;
+  *)       site="the live website was not inspected" ;;
+esac
+if   [ "$UNDO" = success ];  then result="UNDONE: a check of the live website failed, so the change was taken back; the old pages are live and work"
+elif [ "$UNDO" = failure ];  then result="URGENT: a check of the live website failed, and taking the change back failed or did not cure it; a person must look now"
+elif [ "${SITE:-}" = broken ]; then result="URGENT: nothing new went live, but $site; a person must look now"
+elif [ "$LIVE" = success ];  then result="LIVE: the changes were checked by a second Claude and published; $site"
+elif [ -n "$PR" ] && [ "$PUBLISH" = failure ]; then result="WAITING: approved, but publishing failed; a person can merge the pull request; $site"
+elif [ -n "$PR" ];           then result="WAITING: the pull request needs a person's yes; $site"
+elif [ "$AGENT" = success ] && [ "$PROPOSED" != true ]; then result="NO CHANGE: the run finished and nothing needed a change; $site"
+elif [ "$AGENT" = success ] && [ "$REVIEW" = success ] && [ "$REVIEWED" != true ]; then result="NO CHANGE: the second Claude did not let the proposed change through; $site"
+else result="FAILED: the run stopped before the end; $site"
 fi
 echo "$result"
 echo
@@ -18,4 +26,4 @@ echo "Finished: $(TZ=Asia/Kolkata date '+%A %d %B %Y, %H:%M IST')"
 echo "Started by: $EVENT"
 [ -z "$PR" ] || echo "Pull request: $REPO_URL/pull/$PR"
 echo "Run: $REPO_URL/actions/runs/$RUN_ID"
-echo "Steps: improve=$AGENT, second Claude=$REVIEW, checks=$VERIFY, pull request=$PROPOSE, publish=$PUBLISH, live check=$LIVE, undo=$UNDO"
+echo "Steps: improve=$AGENT, second Claude=$REVIEW, checks=$VERIFY, pull request=$PROPOSE, publish=$PUBLISH, live check=$LIVE, visitor test=${SITE:-not run}, undo=$UNDO"
