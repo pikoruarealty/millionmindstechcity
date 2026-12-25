@@ -189,22 +189,22 @@
   {
     "route": "/million-minds-tech-city-companies",
     "title": "Million Minds Tech City Companies | 2026 Occupier List",
-    "desc": "Companies at Million Minds Tech City Ahmedabad: IBM, TCS, Searce, Valtech, Incuspaze, DevX and more, with dates, space details and sources.",
+    "desc": "Companies at Million Minds Tech City Ahmedabad: Airtel, Myntra, IBM, TCS, Searce, Incuspaze, DevX and more, with dates, status and sources.",
     "eyebrow": "Occupier tracker",
     "h1": "Companies at Million Minds Tech City Ahmedabad",
     "intro": "Technology, IT services, consulting, life-sciences and managed-workspace companies have all been publicly linked with Million Minds Tech City since early 2026. The table lists each company with its announcement date, the space reported and the source, and separates announced plans from offices that are already running.",
     "facts": [
       [
         "Companies tracked",
-        "9 publicly reported names"
+        "14 publicly reported names"
       ],
       [
-        "Largest reported space",
-        "DevX, 84,000 sq. ft."
+        "M One let (developer, Nov 2026)",
+        "68.4%, across 15 deals"
       ],
       [
         "Last reviewed",
-        "6 November 2026"
+        "25 December 2026"
       ]
     ],
     "table": {
@@ -218,6 +218,51 @@
         "Last verified"
       ],
       "rows": [
+        [
+          "Airtel",
+          "Telecom",
+          "Letter of intent signed",
+          "2 Nov 2026",
+          "Not disclosed",
+          "Ganesh Housing investor call",
+          "25 Dec 2026"
+        ],
+        [
+          "Conga Software",
+          "Enterprise software",
+          "Letter of intent signed",
+          "2 Nov 2026",
+          "Not disclosed",
+          "Ganesh Housing investor call",
+          "25 Dec 2026"
+        ],
+        [
+          "Flagler Health",
+          "Health technology",
+          "Letter of intent signed",
+          "2 Nov 2026",
+          "Not disclosed",
+          "Ganesh Housing investor call",
+          "25 Dec 2026"
+        ],
+        [
+          "iBase-t",
+          "Aerospace and defence software",
+          "Letter of intent signed",
+          "2 Nov 2026",
+          "Not disclosed",
+          "Ganesh Housing investor call",
+          "25 Dec 2026"
+        ],
+        [
+          "Myntra",
+          "Online fashion retail",
+          "Named by the developer as an occupier",
+          "2 Nov 2026",
+          "Not disclosed",
+          "Ganesh Housing investor call",
+          "25 Dec 2026"
+        ],
         [
           "IBM",
           "Technology",
@@ -305,7 +350,7 @@
       [
         "How to read this list",
         [
-          "“Reported” means a reputable public source linked the company with plans or leasing activity at the development. It does not confirm that an office is currently staffed or open to visitors. Fit-out and move-in status should be checked with the company or the leasing team."
+          "“Reported” means a reputable public source linked the company with plans or leasing activity at the development. It does not confirm that an office is currently staffed or open to visitors. Fit-out and move-in status should be checked with the company or the leasing team. A letter of intent comes before a signed lease."
         ]
       ],
       [
@@ -323,9 +368,11 @@
         ]
       ],
       [
-        "Leasing momentum in Phase 1",
+        "How much of M One is leased?",
         [
-          "The Times of India reported in May 2026 that about 8 lakh sq. ft. of the 1.3 million sq. ft. first phase had been leased. Managed-workspace operators such as DevX and Incuspaze are also taking large areas, which gives smaller teams a way into the campus through ready-to-use seats. For the building these companies are moving into, see [M One at Million Minds Tech City](/m-one-million-minds-tech-city)."
+          "On 2 November 2026 the developer, Ganesh Housing Limited, told investors that 68.4% of the leasable carpet area in the first office tower, M One, was let: 4.21 lakh of 6.16 lakh sq. ft., across 15 deals. Some of these deals are letters of intent. In July 2026 the figure was about 43%.",
+          "The developer said the remaining space, about 1.95 lakh sq. ft., was concentrated in four adjoining upper floors, which suits a large team that wants to stay together. Availability changes, so ask which floors or part floors are free today.",
+          "Managed-workspace operators such as DevX and Incuspaze have also taken large areas, which gives smaller teams a way into the campus through ready-to-use seats. For the building itself, see [M One at Million Minds Tech City](/m-one-million-minds-tech-city)."
         ]
       ],
       [
@@ -338,7 +385,11 @@
     "faqs": [
       [
         "Which companies are coming to Million Minds Tech City?",
-        "Public reports name IBM, TCS, Searce, Valtech, Withum, Kashiv BioSciences, APSER Life Sciences, DevX and Incuspaze in connection with offices or workspace at the campus."
+        "The developer has named Airtel, Conga Software, Flagler Health, iBase-t and Myntra. Earlier public reports name IBM, TCS, Searce, Valtech, Withum, Kashiv BioSciences, APSER Life Sciences, DevX and Incuspaze in connection with offices or workspace at the campus."
+      ],
+      [
+        "How much of M One is leased?",
+        "On 2 November 2026 the developer, Ganesh Housing Limited, told investors that 68.4% of the leasable carpet area in the first office tower, M One, was let: 4.21 lakh of 6.16 lakh sq. ft., across 15 deals. Some of these deals are letters of intent. Ask the leasing team which floors are free today."
       ],
       [
         "Is IBM at Million Minds Tech City?",
@@ -350,7 +401,7 @@
       ],
       [
         "Are all listed companies currently operating here?",
-        "No. Most names are publicly reported as planning operations or associated with leasing activity; operational status needs separate confirmation."
+        "No. Most names are publicly reported as planning operations or have signed letters of intent or leases; operational status needs separate confirmation."
       ],
       [
         "How often is this page reviewed?",
@@ -373,6 +424,10 @@
       "/contact"
     ],
     "sources": [
+      [
+        "Ganesh Housing Limited, transcript of the 2 November 2026 investor call (BSE filing)",
+        "https://www.bseindia.com/xml-data/corpfiling/AttachHis/759633c5-fae7-4c64-85df-1a7130d7ce4e.pdf"
+      ],
       [
         "Times of India company and leasing report, 18 May 2026",
         "https://timesofindia.indiatimes.com/city/ahmedabad/big-tech-firms-mncs-eye-new-tech-park-in-ahmedabad/articleshow/131161085.cms"
@@ -1531,8 +1586,8 @@
         "17 May 2026"
       ],
       [
-        "Phase 1 leased (reported)",
-        "About 8 lakh of 1.3 million sq. ft."
+        "M One let (developer, Nov 2026)",
+        "68.4%, across 15 deals"
       ],
       [
         "Latest review",
@@ -1548,6 +1603,12 @@
       ],
       "rows": [
         [
+          "2 Nov 2026",
+          "The developer told investors that 68.4% of M One’s leasable carpet area was let across 15 deals, with new letters of intent from Airtel, Conga Software, Flagler Health and iBase-t",
+          "Stock-exchange filing",
+          "Ganesh Housing investor call"
+        ],
+        [
           "19 May 2026",
           "Incuspaze announced a 60,000 sq. ft. managed workspace with more than 1,200 seats",
           "Company announcement",
@@ -1555,7 +1616,7 @@
         ],
         [
           "18 May 2026",
-          "IBM, TCS, Searce, Valtech, Withum, Kashiv BioSciences, DevX and APSER Life Sciences linked with planned operations; about 8 lakh sq. ft. of Phase 1 reported as leased",
+          "IBM, TCS, Searce, Valtech, Withum, Kashiv BioSciences, DevX and APSER Life Sciences linked with planned operations",
           "Media report",
           "Times of India"
         ],
@@ -1596,14 +1657,21 @@
         "Is Million Minds Tech City open?",
         [
           "Yes. The Press Information Bureau reported the inauguration of the newly built Million Minds Tech Park in Ahmedabad on 17 May 2026, and the developer states that M One, the first office tower, is ready for office fit-outs and leasing. Whether each named company is already working there is a separate question; the [companies page](/million-minds-tech-city-companies) shows each one's status.",
-          "The wider campus is planned in phases; the [master plan](/million-minds-tech-city-master-plan) explains what is planned. This page adds dates for later phases only when the developer, a stock-exchange filing or a credible news report publishes them.",
+          "The wider campus is planned in phases; the [master plan](/million-minds-tech-city-master-plan) explains what is planned. On 2 November 2026 the developer said plans for a second office tower had been submitted for approval, and that it expected the tower to be ready for fit-outs between May and November 2028.",
           "To see M One for yourself, the leasing team arranges a site visit after an enquiry. Say which floor size or area you want to see, then use the Enquire now button at the end of this page, or read about [office space at Million Minds Tech City](/million-minds-tech-city-office-space)."
+        ]
+      ],
+      [
+        "Leasing update, November 2026",
+        [
+          "On 2 November 2026 the developer, Ganesh Housing Limited, told investors that 68.4% of the leasable carpet area in the first office tower, M One, was let: 4.21 lakh of 6.16 lakh sq. ft., across 15 deals. Some of these deals are letters of intent. It named Airtel, Conga Software, Flagler Health and iBase-t as new letters of intent, and expected the first rentals between January and March 2027.",
+          "About 1.95 lakh sq. ft. was still to be let, mostly in four adjoining upper floors. Each company’s status is on the [companies page](/million-minds-tech-city-companies)."
         ]
       ],
       [
         "Inauguration and first leases",
         [
-          "The Press Information Bureau reported the inauguration of the new Million Minds Tech Park in Ahmedabad on 17 May 2026. In the days that followed, the Times of India linked several well-known companies with planned offices at the campus and reported that about 8 lakh sq. ft. of the 1.3 million sq. ft. first phase had been leased, and Incuspaze announced a 60,000 sq. ft. managed workspace. The full occupier list, with status labels, is on the [Million Minds Tech City companies](/million-minds-tech-city-companies) page."
+          "The Press Information Bureau reported the inauguration of the new Million Minds Tech Park in Ahmedabad on 17 May 2026. In the days that followed, the Times of India linked several well-known companies with planned offices at the campus, and Incuspaze announced a 60,000 sq. ft. managed workspace. The full occupier list, with status labels, is on the [Million Minds Tech City companies](/million-minds-tech-city-companies) page."
         ]
       ],
       [
@@ -1635,8 +1703,8 @@
         "The Press Information Bureau reported the inauguration of the newly built Million Minds Tech Park in Ahmedabad on 17 May 2026."
       ],
       [
-        "How much of Phase 1 has been leased?",
-        "The Times of India reported in May 2026 that about 8 lakh sq. ft. of the 1.3 million sq. ft. first phase had been leased."
+        "How much of M One has been leased?",
+        "On 2 November 2026 the developer, Ganesh Housing Limited, told investors that 68.4% of the leasable carpet area in the first office tower, M One, was let: 4.21 lakh of 6.16 lakh sq. ft., across 15 deals. Some of these deals are letters of intent."
       ],
       [
         "Are the named companies confirmed as currently operating?",
@@ -1644,7 +1712,7 @@
       ],
       [
         "When will the later phases be built?",
-        "The sources this page cites give no dated schedule for later phases. This page will add one when the developer, a stock-exchange filing or a credible news report publishes it."
+        "On 2 November 2026 the developer said plans for a second office tower had been submitted for approval. It expected construction to take 18 to 24 months and the tower to be ready for fit-outs between May and November 2028. These are the developer’s expectations and can change."
       ]
     ],
     "related": [
@@ -1655,6 +1723,10 @@
       "/contact"
     ],
     "sources": [
+      [
+        "Ganesh Housing Limited, transcript of the 2 November 2026 investor call (BSE filing)",
+        "https://www.bseindia.com/xml-data/corpfiling/AttachHis/759633c5-fae7-4c64-85df-1a7130d7ce4e.pdf"
+      ],
       [
         "Press Information Bureau, Government of India, 17 May 2026",
         "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2262002&lang=1&reg=20"

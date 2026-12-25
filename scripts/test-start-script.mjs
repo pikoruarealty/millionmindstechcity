@@ -59,12 +59,12 @@ function run(time, { folder, key = true, args = [], input } = {}) {
 // 23 Dec 2026 is a Wednesday.
 for (const [time, starts, label] of [
   ['2026-12-22T09:00:00', false, 'Tuesday'],
-  ['2026-12-23T06:06:59', false, 'Wednesday before 06:07'],
-  ['2026-12-23T06:07:00', true, 'Wednesday 06:07'],
-  ['2026-12-23T08:37:00', true, 'Wednesday, server was off until 08:37'],
+  ['2026-12-23T05:59:59', false, 'Wednesday before 06:00'],
+  ['2026-12-23T06:00:00', true, 'Wednesday 06:00'],
+  ['2026-12-23T08:30:00', true, 'Wednesday, server was off until 08:30'],
   ['2026-12-23T20:59:00', true, 'Wednesday 20:59'],
   ['2026-12-23T21:00:00', false, 'Wednesday after 21:00'],
-  ['2026-12-24T06:07:00', false, "Thursday, another agent's day"],
+  ['2026-12-24T06:00:00', false, "Thursday, another agent's day"],
 ]) {
   const result = await run(time);
   expect(result.sent.length === (starts ? 1 : 0), `${label}: should ${starts ? '' : 'not '}start`);
@@ -73,13 +73,13 @@ for (const [time, starts, label] of [
 
 const folder = mkdtempSync(join(tmpdir(), 'mm-start-'));
 answer = 500;
-const failed = await run('2026-12-23T06:07:00', { folder });
+const failed = await run('2026-12-23T06:00:00', { folder });
 expect(failed.code === 1 && failed.state === null, 'GitHub is down: remembered as not started');
 answer = 204;
-const retry = await run('2026-12-23T06:37:00', { folder });
+const retry = await run('2026-12-23T06:30:00', { folder });
 expect(retry.sent.length === 1 && retry.state === '2026-12-23', 'tries again 30 minutes later and remembers it');
-expect((await run('2026-12-23T07:07:00', { folder })).sent.length === 0, 'does not start twice in a week');
-expect((await run('2026-12-30T06:07:00', { folder })).sent.length === 1, 'starts again the next Wednesday');
+expect((await run('2026-12-23T07:00:00', { folder })).sent.length === 0, 'does not start twice in a week');
+expect((await run('2026-12-30T06:00:00', { folder })).sent.length === 1, 'starts again the next Wednesday');
 rmSync(folder, { recursive: true, force: true });
 
 const [sent] = retry.sent;
@@ -88,10 +88,10 @@ expect(sent.key === `Bearer ${KEY}`, 'sends the key');
 expect(JSON.parse(sent.body).inputs.only_if_due === 'true' && JSON.parse(sent.body).ref === 'main', 'asks GitHub to skip if a run already happened');
 expect(!retry.output.includes(KEY) && !failed.output.includes(KEY), 'never prints the key');
 
-const noKey = await run('2026-12-23T06:07:00', { key: false });
+const noKey = await run('2026-12-23T06:00:00', { key: false });
 expect(noKey.code === 1 && noKey.sent.length === 0 && /--install/.test(noKey.output), 'no key: says what to do');
-if (process.getuid?.() !== 0) expect((await run('2026-12-23T06:07:00', { args: ['--install'], input: `${KEY}\n` })).code === 1, 'install needs an administrator');
-expect((await run('2026-12-23T06:07:00', { args: ['--wrong'] })).code === 2, 'unknown option is refused');
+if (process.getuid?.() !== 0) expect((await run('2026-12-23T06:00:00', { args: ['--install'], input: `${KEY}\n` })).code === 1, 'install needs an administrator');
+expect((await run('2026-12-23T06:00:00', { args: ['--wrong'] })).code === 2, 'unknown option is refused');
 
 const text = readFileSync(SCRIPT, 'utf8');
 const names = [...text.matchAll(/\/(?:root|var|etc)\/[\w./-]+/g)].map((m) => m[0]).filter((name) => /agent|\.config/.test(name));

@@ -37,10 +37,10 @@ run-name: ${{ inputs.data_only && 'SEO agent (data test only)' || 'SEO agent (we
 on:
   schedule:
     # GitHub can start scheduled runs late or drop them, so a small script on an
-    # always-on server starts the agent at 06:07 IST
+    # always-on server starts the agent at 06:00 IST
     # (deploy/start-millionminds-seo-agent.sh); these are backups. The `due` job
     # lets only the first one that starts do the work.
-    - cron: "37 0 * * 3" # Wednesdays 06:07 IST
+    - cron: "30 0 * * 3" # Wednesdays 06:00 IST
     - cron: "56 0 * * 3" # Wednesdays 06:26 IST, backup
     - cron: "17 3 * * 3" # Wednesdays 08:47 IST, backup
   workflow_dispatch:
@@ -163,7 +163,7 @@ jobs:
             Do not commit, push or open a pull request: write the hand-off files
             in .seo-run/ as the rulebook describes.
           claude_args: >-
-            --model claude-opus-5-5
+            --model claude-opus-5-6
             --effort high
             --max-turns 200
             --allowedTools "Read,Edit,Write,Glob,Grep,WebSearch,WebFetch,TodoWrite,Bash(node scripts/seo-build.mjs),Bash(node scripts/seo-verify.mjs),Bash(node scripts/seo-guard.mjs),Bash(node scripts/check-private-numbers.mjs),Bash(node scripts/seo-crawl.mjs),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(ls:*),Bash(mkdir -p .seo-run)"
@@ -269,7 +269,7 @@ jobs:
             Start with `git diff HEAD`, then .seo-run/review-notes.md.
             Finish by writing .seo-run/review.json and .seo-run/review.md.
           claude_args: >-
-            --model claude-opus-5-5
+            --model claude-opus-5-6
             --effort high
             --max-turns 120
             --allowedTools "Read,Edit,Write,Glob,Grep,WebSearch,WebFetch,TodoWrite,Bash(node scripts/seo-build.mjs),Bash(node scripts/seo-verify.mjs),Bash(node scripts/seo-guard.mjs),Bash(node scripts/check-private-numbers.mjs),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(git show:*),Bash(ls:*)"
