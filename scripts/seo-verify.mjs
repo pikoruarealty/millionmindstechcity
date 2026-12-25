@@ -90,6 +90,7 @@ const [built] = await Promise.all([
   run('search-data tests', node, ['scripts/test-seo-data.mjs']),
   run('analytics tests', node, ['scripts/test-seo-analytics.mjs']),
   run('start-script tests', node, ['scripts/test-start-script.mjs']),
+  run('start-day tests', node, ['scripts/test-seo-due.mjs']),
 ]);
 
 if (built) {

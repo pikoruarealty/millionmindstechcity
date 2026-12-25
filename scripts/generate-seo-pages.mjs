@@ -1,11 +1,13 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { buildEnquiryPopup } from './enquiry-popup-build.mjs';
 
 const ROOT = process.cwd();
 const ORIGIN = 'https://www.millionmindstechcity.in';
 const UPDATED = '2026-09-01';
 const OPERATOR = 'Leasing Research Desk';
-const ANALYTICS = '<script src="/scripts/analytics.js" defer></script>';
+// On every page except the homepage, which has the enquiry form in the page itself.
+const PAGE_SCRIPTS = '<script src="/scripts/analytics.js" defer></script><script src="/scripts/enquiry-popup.js" defer></script>';
 
 // Page text lives in data files, so it can be edited without touching this script,
 // which runs in the hosting build next to the site's secret settings.
@@ -87,13 +89,15 @@ function renderPage(p) {
     '<title>' + esc(p.title) + '</title><meta name="description" content="' + esc(p.desc) + '"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><link rel="canonical" href="' + url + '">\n' +
     '<meta property="og:type" content="' + (p.article ? 'article' : 'website') + '"><meta property="og:title" content="' + esc(p.title) + '"><meta property="og:description" content="' + esc(p.desc) + '"><meta property="og:url" content="' + url + '"><meta property="og:image" content="' + image + '"><meta property="og:site_name" content="Million Minds Tech City Ahmedabad - Independent Information">\n' +
     '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="' + esc(p.title) + '"><meta name="twitter:description" content="' + esc(p.desc) + '"><meta name="twitter:image" content="' + image + '"><link rel="stylesheet" href="' + prefix + '/styles/landing-pages.css">\n' +
-    '<script type="application/ld+json">' + JSON.stringify(identitySchema).replace(/</g, '\\u003c') + '</script><script type="application/ld+json">' + JSON.stringify(pageSchema).replace(/</g, '\\u003c') + '</script><script type="application/ld+json">' + JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') + '</script>' + (faqSchema ? '<script type="application/ld+json">' + JSON.stringify(faqSchema).replace(/</g, '\\u003c') + '</script>' : '') + ANALYTICS + '</head><body>\n' +
+    '<script type="application/ld+json">' + JSON.stringify(identitySchema).replace(/</g, '\\u003c') + '</script><script type="application/ld+json">' + JSON.stringify(pageSchema).replace(/</g, '\\u003c') + '</script><script type="application/ld+json">' + JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') + '</script>' + (faqSchema ? '<script type="application/ld+json">' + JSON.stringify(faqSchema).replace(/</g, '\\u003c') + '</script>' : '') + PAGE_SCRIPTS + '</head><body>\n' +
     '<header class="site-header"><nav class="nav shell" aria-label="Primary navigation"><a class="brand" href="/" aria-label="Million Minds Tech City home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand-copy">Million <strong>Minds</strong><small>Tech City</small></span></a><div class="nav-links"><a href="/office-space-ahmedabad">Office space</a><a href="/million-minds-tech-city-address-location">Location</a><a href="/million-minds-tech-city-amenities">Amenities</a><a href="/m-one-million-minds-tech-city">M One</a><a href="/blog">Guides</a><a class="nav-cta" href="/#contact">Enquire</a></div></nav></header>\n' +
     '<main><section class="hero article-hero" style="background-image:url(\'' + prefix + '/images/08_rockefeller-center.webp\')"><div class="shell"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a>' + (p.article ? '<span>/</span><a href="/blog">Blog</a>' : '') + '<span>/</span><span aria-current="page">' + esc(p.h1) + '</span></nav><span class="eyebrow">' + esc(p.eyebrow) + '</span><h1>' + esc(p.h1) + '</h1><p class="hero-copy">' + esc(p.desc) + '</p></div></section>\n' +
     '<article class="article shell"><div class="article-meta">By ' + esc(OPERATOR) + ' · Updated <time datetime="' + pageUpdated + '">' + esc(updatedLabel) + '</time></div>' + contactLinks + '<div class="facts">' + facts + '</div>' + resourceLink + table + sections + siteIndex + sources + authorNote + '</article>' + faq +
     '<section class="related"><div class="shell"><span class="section-label">Related pages</span><h2>Explore more</h2><div class="related-grid">' + renderLinks(p.related) + '</div></div></section><section class="cta"><div class="shell"><h2>Looking for a space?</h2><p>Tell us what you need.</p><a class="button" href="/#contact">Enquire now</a></div></section></main>\n' +
     '<footer class="site-footer"><div class="shell"><div class="footer-row"><span>Independent information & leasing assistance</span><a href="/disclaimer">Disclaimer</a></div><p class="footer-disclaimer">Independent project information. Verify details before making a decision.</p><nav class="legal-links" aria-label="Legal"><a href="/site-index">Site index</a><a href="/about">About</a><a href="/editorial-policy">Editorial policy</a><a href="/sources-methodology">Sources</a><a href="/privacy-policy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a></nav></div></footer></body></html>\n';
 }
+
+await writeFile(path.join(ROOT, 'scripts/enquiry-popup.js'), buildEnquiryPopup(await readFile(path.join(ROOT, 'index.html'), 'utf8')), 'utf8');
 
 for (const p of pages) {
   const file = fileFor(p.route); const target = path.join(ROOT, file);
@@ -115,11 +119,11 @@ const blogListSchema = { '@context': 'https://schema.org', '@graph': [{ '@type':
 const enhancedBlogIndex = blogIndex
   .replaceAll('Million Minds Tech City Blog | Ahmedabad Office & GCC Insights', 'Million Minds Tech City Blog | Ahmedabad Offices')
   .replaceAll(ORIGIN + '/images/08_rockefeller-center.webp', ORIGIN + '/images/og/million-minds-tech-city-ahmedabad.webp')
-  .replace('</head>', '<meta name="twitter:image" content="' + ORIGIN + '/images/og/million-minds-tech-city-ahmedabad.webp"><script type="application/ld+json">' + JSON.stringify(blogListSchema).replace(/</g, '\\u003c') + '</script>' + ANALYTICS + '</head>');
+  .replace('</head>', '<meta name="twitter:image" content="' + ORIGIN + '/images/og/million-minds-tech-city-ahmedabad.webp"><script type="application/ld+json">' + JSON.stringify(blogListSchema).replace(/</g, '\\u003c') + '</script>' + PAGE_SCRIPTS + '</head>');
 await mkdir(path.join(ROOT, 'blog'), { recursive: true });
 await writeFile(path.join(ROOT, 'blog/index.html'), enhancedBlogIndex, 'utf8');
 
-const notFound = '<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page Not Found | Million Minds Tech City Guide</title><meta name="robots" content="noindex, follow"><link rel="stylesheet" href="./styles/landing-pages.css">' + ANALYTICS + '</head><body><main class="not-found shell"><span class="eyebrow">404</span><h1>That page could not be found.</h1><p>Use the project guide, location pages or research hub to continue.</p><p><a class="button" href="/">Return home</a> <a class="text-link" href="/blog">Browse guides</a></p></main></body></html>';
+const notFound = '<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page Not Found | Million Minds Tech City Guide</title><meta name="robots" content="noindex, follow"><link rel="stylesheet" href="./styles/landing-pages.css">' + PAGE_SCRIPTS + '</head><body><main class="not-found shell"><span class="eyebrow">404</span><h1>That page could not be found.</h1><p>Use the project guide, location pages or research hub to continue.</p><p><a class="button" href="/">Return home</a> <a class="text-link" href="/blog">Browse guides</a></p></main></body></html>';
 await writeFile(path.join(ROOT, '404.html'), notFound, 'utf8');
 
 const keywordStrategy = {

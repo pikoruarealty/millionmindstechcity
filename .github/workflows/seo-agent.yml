@@ -36,12 +36,19 @@ run-name: ${{ inputs.data_only && 'SEO agent (data test only)' || 'SEO agent (we
 
 on:
   schedule:
-    # GitHub can start scheduled runs late or drop them, so a small script on an
-    # always-on computer can also start the agent at 06:00 IST
-    # (deploy/start-millionminds-seo-agent.sh). The `due` job lets only the first
-    # start each week do the work.
-    - cron: "30 0 * * 3" # Wednesdays 06:00 IST
-    # Backups. GitHub sometimes drops a start, so there are several at quiet minutes.
+    # GitHub can start scheduled runs late or drop them. So there are many starts, at
+    # quiet minutes, and the `due` job lets only the first one each week do the work:
+    #   before 06:00 IST  they wait for 06:00, so a late start is still on time;
+    #   after 06:00       backups;
+    #   every other day   a check that takes seconds. It does the week's run only if
+    #                     Wednesday was missed completely.
+    # A small script on an always-on computer can start it as well
+    # (deploy/start-millionminds-seo-agent.sh).
+    - cron: "19 22 * * 2" # Wednesdays 03:49 IST, waits
+    - cron: "52 22 * * 2" # 04:22 IST, waits
+    - cron: "27 23 * * 2" # 04:57 IST, waits
+    - cron: "9 0 * * 3" # 05:39 IST, waits
+    - cron: "30 0 * * 3" # 06:00 IST
     - cron: "41 0 * * 3" # 06:11 IST
     - cron: "56 0 * * 3" # 06:26 IST
     - cron: "13 1 * * 3" # 06:43 IST
@@ -50,6 +57,8 @@ on:
     - cron: "17 3 * * 3" # 08:47 IST
     - cron: "47 4 * * 3" # 10:17 IST
     - cron: "37 7 * * 3" # 13:07 IST
+    - cron: "22 1 * * 0,1,2,4,5,6" # other days 06:52 IST
+    - cron: "38 8 * * 0,1,2,4,5,6" # other days 14:08 IST
   workflow_dispatch:
     inputs:
       data_only:
@@ -57,7 +66,7 @@ on:
         type: boolean
         default: false
       only_if_due:
-        description: "For automatic starts: stop if the agent already ran in the last 20 hours"
+        description: "For automatic starts: stop if the agent already ran since Wednesday 06:00 IST"
         type: boolean
         default: false
 
@@ -74,45 +83,30 @@ defaults:
     shell: bash
 
 jobs:
-  # A run started by hand always goes ahead. An automatic one (GitHub's timer,
-  # or our server with only_if_due) stops here if the
-  # agent already started in the last 20 hours, even if that run failed: a failure
-  # needs a person, and a retry would use up the Claude plan. The concurrency
-  # group above means no other run is active while this looks.
+  # A run started by hand always goes ahead. An automatic one (GitHub's timer, or a
+  # computer with only_if_due) stops here if the agent already started since the last
+  # Wednesday 06:00 IST, even if that run failed: a failure needs a person, and a
+  # retry would use up the Claude plan. The concurrency group above means no other run
+  # is active while this looks. Tests: node scripts/test-seo-due.mjs
   due:
     name: Is a run still due?
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 175 # an early Wednesday start waits here for 06:00
     permissions:
       actions: read
+      contents: read
     outputs:
       run: ${{ steps.check.outputs.run }}
     steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
       - name: Look for an earlier run
         id: check
+        run: bash deploy/seo-due.sh
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ONLY_IF_DUE: ${{ inputs.only_if_due }}
-        run: |
-          set -euo pipefail
-          if [ "$GITHUB_EVENT_NAME" != "schedule" ] && [ "$ONLY_IF_DUE" != "true" ]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"; exit 0
-          fi
-          api="repos/$GITHUB_REPOSITORY/actions"
-          since="$(date -u -d '20 hours ago' +%Y-%m-%dT%H:%M:%SZ)"
-          ids="$(gh api "$api/workflows/seo-agent.yml/runs?per_page=50&created=%3E%3D$since" \
-            --jq '.workflow_runs[] | select(.display_title != "SEO agent (data test only)") | .id')"
-          for id in $ids; do
-            [ "$id" != "$GITHUB_RUN_ID" ] || continue
-            # A skipped job has no steps.
-            started="$(gh api "$api/runs/$id/jobs" \
-              --jq '[.jobs[] | select(.name == "Measure and improve" and (.steps | length) > 0)] | length')"
-            if [ "$started" -gt 0 ]; then
-              echo "Already done: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$id" | tee -a "$GITHUB_STEP_SUMMARY"
-              echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
-            fi
-          done
-          echo "run=true" >> "$GITHUB_OUTPUT"
 
   agent:
     name: Measure and improve

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
+import { buildEnquiryPopup } from './enquiry-popup-build.mjs';
 
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const script = html.match(/<script id="mg-otp-gate-script">([\s\S]*?)<\/script>/)?.[1];
@@ -24,7 +25,7 @@ function storage(initial = {}) {
   };
 }
 
-function runPopup({ leadSubmitted = false, legacyUnlocked = false, sessionDismissed = false, contactResponse, verifyResponse } = {}) {
+function runPopup({ leadSubmitted = false, legacyUnlocked = false, sessionDismissed = false, contactResponse, verifyResponse, otherPage = false, timeOnSite = 0, hash = '' } = {}) {
   const classes = new Set();
   const timers = [];
   const requests = [];
@@ -33,7 +34,16 @@ function runPopup({ leadSubmitted = false, legacyUnlocked = false, sessionDismis
     ...(leadSubmitted ? { mg_v1_lead_submitted: '1' } : {}),
     ...(legacyUnlocked ? { mg_v1_unlocked: '1' } : {}),
   });
-  const sessionStorage = storage(sessionDismissed ? { mg_v1_dismissed: '1' } : {});
+  const sessionStorage = storage({
+    ...(sessionDismissed ? { mg_v1_dismissed: '1' } : {}),
+    ...(timeOnSite ? { mg_v1_time_on_site: String(timeOnSite) } : {}),
+  });
+  // What a page does not have: the card on the homepage; the homepage's own parts elsewhere.
+  const missing = otherPage
+    ? ['mg-site-content', 'contactForm', 'contactComplete', 'lightbox']
+    : ['mg-enquiry-card', 'mg-card-open', 'mg-card-close'];
+  const windowEvents = new Map();
+  const announced = [];
 
   const makeClassList = () => {
     const names = new Set();
@@ -49,7 +59,7 @@ function runPopup({ leadSubmitted = false, legacyUnlocked = false, sessionDismis
       const handlers = new Map();
       const attributes = new Map();
       const node = {
-        hidden: ['mg-otp-gate', 'mg-otp-step', 'mg-success-step'].includes(id),
+        hidden: ['mg-otp-gate', 'mg-otp-step', 'mg-success-step', 'mg-enquiry-card'].includes(id),
         inert: false,
         disabled: false,
         textContent: '',
@@ -75,14 +85,22 @@ function runPopup({ leadSubmitted = false, legacyUnlocked = false, sessionDismis
     return elements.get(id);
   };
 
+  const pageMain = element('main');
   const body = {
+    children: [pageMain, element('mg-otp-gate')],
     classList: { add: name => classes.add(name), remove: name => classes.delete(name) },
     contains: node => node === elements.get('mg-otp-gate') && !node.removed,
   };
-  const document = { body, getElementById: element };
+  const document = {
+    body,
+    getElementById: id => missing.includes(id) ? null : element(id),
+    dispatchEvent: event => announced.push(event.type),
+  };
   const window = {
     setTimeout: (callback, delay) => { timers.push({ callback, delay }); return timers.length; },
-    clearTimeout() {},
+    clearTimeout: id => { if (timers[id - 1]) timers[id - 1].cancelled = true; },
+    addEventListener: (type, handler) => windowEvents.set(type, handler),
+    location: { hash },
     requestAnimationFrame: callback => callback(),
   };
   class FormDataMock {
@@ -109,10 +127,10 @@ function runPopup({ leadSubmitted = false, legacyUnlocked = false, sessionDismis
     clearInterval() {},
   };
   vm.createContext(context);
-  vm.runInContext(contactScript, context, { filename: 'homepage-contact-form' });
+  if (!otherPage) vm.runInContext(contactScript, context, { filename: 'homepage-contact-form' });
   vm.runInContext(script, context, { filename: 'mg-otp-gate-script' });
 
-  return { classes, timers, requests, element, localStorage, sessionStorage };
+  return { classes, timers, requests, element, localStorage, sessionStorage, announced, windowEvent: (type, event = {}) => windowEvents.get(type)(event) };
 }
 
 const fresh = runPopup();
@@ -236,5 +254,81 @@ await nextTurn();
 unverified.element('mg-continue-browsing').__handlers.get('click')();
 assert.equal(unverified.element('#phone').value, '+91 9876543210', 'closing the OTP step keeps accepted details available in the enquiry form');
 assert.equal(unverified.requests.length, 1);
+
+// The 15 seconds count over all pages of a visit.
+const secondPage = runPopup({ timeOnSite: 6000 });
+assert.equal(secondPage.timers[0].delay, 9000, 'six seconds on an earlier page leave nine');
+assert.equal(runPopup({ timeOnSite: 60000 }).timers[0].delay, 1000, 'a visitor past the 15 seconds sees the page first');
+assert.equal(runPopup({ timeOnSite: 60000, hash: '#contact' }).timers[0].delay, 15000, 'a visitor sent to the enquiry form keeps the full time');
+secondPage.windowEvent('pagehide');
+const saved = Number(secondPage.sessionStorage.getItem('mg_v1_time_on_site'));
+assert.ok(saved >= 6000 && saved < 9000, 'leaving a page adds its time to the visit');
+secondPage.windowEvent('pageshow', { persisted: true });
+assert.equal(secondPage.timers[0].cancelled, true, 'the Back button must not leave two timers running');
+assert.equal(secondPage.timers.length, 2);
+const backAfterClosing = runPopup({ otherPage: true });
+backAfterClosing.timers[0].callback();
+backAfterClosing.sessionStorage.setItem('mg_v1_dismissed', '1');
+backAfterClosing.windowEvent('pageshow', { persisted: true });
+assert.equal(backAfterClosing.element('mg-enquiry-card').hidden, true, 'the card must not come back after it was closed on another page');
+
+// Other pages: a small card first, then the same form.
+const inner = runPopup({ otherPage: true });
+assert.equal(inner.timers[0].delay, 15000);
+assert.equal(inner.element('mg-enquiry-card').hidden, true, 'the card starts hidden');
+inner.timers[0].callback();
+assert.equal(inner.element('mg-enquiry-card').hidden, false, 'the card comes after the timer');
+assert.equal(inner.element('mg-otp-gate').hidden, true, 'the full form must not cover the page by itself');
+assert.ok(!inner.classes.has('mg-locked'), 'the page can still be read and scrolled');
+inner.element('mg-card-open').__handlers.get('click')();
+assert.equal(inner.element('mg-enquiry-card').hidden, true);
+assert.equal(inner.element('mg-otp-gate').hidden, false, 'the card opens the full form');
+assert.equal(inner.element('main').inert, true, 'the page behind the form becomes inert');
+assert.equal(inner.element('mg-otp-gate').inert, false, 'the form itself must stay usable');
+inner.element('mg-details-form').__values = leadDetails;
+inner.element('mg-details-form').__handlers.get('submit')({ preventDefault() {} });
+await nextTurn();
+inner.element('mg-otp-form').__values = { otp: '123456' };
+inner.element('mg-otp-form').__handlers.get('submit')({ preventDefault() {} });
+await nextTurn();
+assert.deepEqual(inner.requests.map(request => request.url), ['/api/request-otp', '/api/verify-otp']);
+assert.equal(inner.localStorage.getItem('mg_v1_lead_submitted'), '1');
+assert.deepEqual(inner.announced, ['mg-enquiry-accepted'], 'an accepted enquiry is announced once, for the counter');
+assert.equal(inner.element('mg-success-step').hidden, false);
+inner.element('mg-finish').__handlers.get('click')();
+assert.equal(inner.element('main').inert, false);
+
+const closedCard = runPopup({ otherPage: true });
+closedCard.timers[0].callback();
+closedCard.element('mg-card-close').__handlers.get('click')();
+assert.equal(closedCard.element('mg-enquiry-card').hidden, true);
+assert.equal(closedCard.sessionStorage.getItem('mg_v1_dismissed'), '1', 'closing the card is remembered for the visit');
+for (const done of [{ leadSubmitted: true }, { sessionDismissed: true }])
+  assert.equal(runPopup({ otherPage: true, ...done }).timers.length, 0, 'no card after an enquiry or after closing');
+
+// Every page has it, and the shared file is the homepage's own form.
+const shared = await readFile(new URL('../scripts/enquiry-popup.js', import.meta.url), 'utf8');
+assert.equal(shared, buildEnquiryPopup(html), 'run node scripts/seo-build.mjs');
+assert.ok(shared.includes(script.trim()));
+new vm.Script(shared);
+// The other pages do not load the homepage's style sheet, so the form must bring every style itself.
+const formHtml = html.match(/<section id="mg-otp-gate"[\s\S]*?<\/section>/)[0];
+const formStyle = html.match(/<style id="mg-otp-gate-style">([\s\S]*?)<\/style>/)[1];
+for (const name of new Set([...formHtml.matchAll(/class="([^"]+)"/g)].flatMap(match => match[1].split(' '))))
+  assert.match(formStyle, new RegExp(`\\.${name}\\b`), `.${name} has no rule in the pop-up's own style`);
+const { default: { readdirSync } } = await import('node:fs');
+const root = new URL('..', import.meta.url);
+const files = ['.', 'blog', 'localities'].flatMap(folder => readdirSync(new URL(`${folder}/`, root)).filter(name => name.endsWith('.html') && !name.startsWith('google')).map(name => `${folder}/${name}`));
+let covered = 0;
+for (const file of files) {
+  const text = await readFile(new URL(file, root), 'utf8');
+  if (file === './index.html' || text.includes('http-equiv="refresh"')) {
+    assert.ok(!text.includes('/scripts/enquiry-popup.js'), `${file} must not load the form twice`);
+    continue;
+  }
+  assert.equal(text.split('<script src="/scripts/enquiry-popup.js" defer></script>').length, 2, `${file} must load the enquiry form once`);
+  covered += 1;
+}
+assert.ok(covered > 50);
 
 console.log('[test-popup-timing] timing, suppression, OTP steps and enquiry prefill passed');

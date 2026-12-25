@@ -6,6 +6,7 @@ Static HTML site on Vercel. A push to `main` goes live by itself.
 
 - Page text: `seo/core-pages.json`, `seo/expansion-pages.json`, `seo/project-pages.json`; home page title and dates: `seo/home-meta.json`. Policy pages and the template: `scripts/generate-seo-pages.mjs`.
 - `index.html`, `llms.txt` and `robots.txt` are edited by hand.
+- The enquiry pop-up lives in `index.html`. The build copies it to `scripts/enquiry-popup.js` for all other pages, where a small card opens it.
 - Every other `.html` file, `sitemap.xml`, `seo/metadata.json`, `seo/keyword-map.csv` and `SEO_KEYWORD_MAP_2026.md` are generated. Never edit them by hand.
 - After an edit: `node scripts/seo-build.mjs`, then `node scripts/seo-verify.mjs`. No packages to install.
 - When a page's text really changes, set its `updated` date; otherwise leave it.
