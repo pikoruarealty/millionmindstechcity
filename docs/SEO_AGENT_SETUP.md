@@ -1,6 +1,6 @@
 # Weekly SEO agent: setup guide
 
-How to switch on the weekly SEO agent for www.millionmindstechcity.in. Every **Wednesday at about 06:00 IST** it reads Google Search Console and website analytics, compares our pages with the ones ranking above them, makes up to five improvements and checks them. A second, independent Claude then checks every line. What it approves can go live by itself; anything it doubts stays open as a pull request (PR) for a person.
+How to switch on the weekly SEO agent for www.millionmindstechcity.in. Every **Wednesday at about 06:00 IST** it reads Google Search Console and website analytics, compares our pages with the ones ranking above them, makes up to five improvements and checks them. A second, independent Claude then checks every line. What it approves can go live by itself; anything it doubts stays open as a pull request (PR) for a person. At the end, a real browser uses the live website like a visitor (pages, menu, pop-up, both forms), a third Claude inspects the pictures and writes a report, and a change that broke the website is taken back.
 
 It runs on GitHub, so it works when your Mac is off. GitHub has many start times on Wednesday, and only the first does the work: starts before 06:00 wait for it, later ones are backups. On other days a check that takes seconds does the week's run only if Wednesday was missed completely.
 
@@ -194,6 +194,7 @@ If a run fails:
 | private-numbers FAIL or seo-guard FAIL | The agent broke a rule, and nothing was proposed. Run it again |
 | main moved during the run | Someone changed the website meanwhile. The PR waits for a person |
 | live-check FAIL | The change was undone automatically. The PR has a comment that says so |
+| site-test FAIL | A visitor could not use the live website. A change published in that run was undone. The line below FAIL says what did not work; the run's **pictures** file shows it |
 
 ---
 

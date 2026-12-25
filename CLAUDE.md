@@ -23,4 +23,4 @@ Static HTML site on Vercel. A push to `main` goes live by itself.
 
 ## Weekly SEO agent
 
-Rulebook `docs/SEO_AGENT.md`, reviewer `docs/SEO_REVIEW.md`, setup `docs/SEO_AGENT_SETUP.md`, history `docs/seo-log.md`, workflow `.github/workflows/seo-agent.yml`. A change goes live by itself only while the repository variable `SEO_AUTO_PUBLISH` is `on`.
+Rulebook `docs/SEO_AGENT.md`, reviewer `docs/SEO_REVIEW.md`, website inspection and report `docs/SEO_SITE_CHECK.md` (browser test `scripts/seo-site-test.mjs`), setup `docs/SEO_AGENT_SETUP.md`, history `docs/seo-log.md`, workflow `.github/workflows/seo-agent.yml`. A change goes live by itself only while the repository variable `SEO_AUTO_PUBLISH` is `on`.
