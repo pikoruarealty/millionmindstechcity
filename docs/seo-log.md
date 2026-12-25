@@ -6,6 +6,51 @@ This file can be public. Describe results in words, never with figures from Sear
 
 ## Changes
 
+### 2026-12-25: SEZ page answers which M One floors are non-SEZ
+- **Pages:** /million-minds-tech-city-sez, /m-one-million-minds-tech-city, /blog/is-million-minds-tech-city-an-sez (also two lines in llms.txt)
+- **Change:** Rewrote the SEZ page around a direct, floor-by-floor answer, with a table comparing SEZ and non-SEZ floors, new FAQs, a new title and three government sources. Corrected one passage on each of the other two pages to match.
+- **Reason:** The page is clicked now and then from just around page one, but it named no source. Web-search answers to our SEZ question said that non-SEZ offices could not be confirmed. Government minutes settle it, and they also show that non-SEZ floors are only for IT and ITeS businesses, which our pages did not say.
+- **Metric to watch:** clicks and average position of /million-minds-tech-city-sez, and whether AI answers to the SEZ question name this site
+- **Baseline:** just around the bottom of page one, with a small audience; not named in this week's web-search answer.
+- **Check on:** 2027-01-29
+- **Result:**
+
+### 2026-12-25: Office space page shows what is left, by need
+- **Pages:** /million-minds-tech-city-office-space
+- **Change:** New opening answer on availability, a table that matches five common needs (several floors, one floor, part of a floor, ready seats, a later move) with what is on record and what to ask, a section on what happens after an enquiry, five FAQs, a new title and three sources. The outdated availability wording is gone.
+- **Reason:** Aimed directly at enquiries. This is the main page for people who want an office here, but it did not say what was left or what happens next, and it had no sources. The listing sites that rank for office searches show formats and sizes at a glance.
+- **Metric to watch:** enquiries and phone taps that start on this page, once analytics returns data; until then, whether the page starts to appear for searches about office space at the project
+- **Baseline:** indexed but hardly shown; enquiries could not be measured.
+- **Check on:** 2027-01-29
+- **Result:**
+
+### 2026-12-25: Large office page rebuilt around full floors
+- **Pages:** /large-office-space-ahmedabad (now also linked from the office space and M One pages)
+- **Change:** Replaced a thin page with a direct answer to where a company can lease a 40,000 sq. ft. floor, a comparison table with the published M One detail for each point, practical sections, four FAQs and two sources.
+- **Reason:** Google has found this page but not indexed it. For the matching question, web-search answers name listing portals for floors in this project, not this site. The ranking pages list small units and say little about full floors.
+- **Metric to watch:** whether Google indexes /large-office-space-ahmedabad, then its impressions for large-office searches
+- **Baseline:** not indexed.
+- **Check on:** 2027-01-29
+- **Result:**
+
+### 2026-12-25: Second tower and land size on the master plan
+- **Pages:** /million-minds-tech-city-master-plan
+- **Change:** Added a dated answer to when phase 2 will be built, a section that matches the move-in date to a phase with an enquiry step, a table row for the second tower, FAQs on the tower's timing and on the land area in square yards, and the exchange filing as a source.
+- **Reason:** Searches about phase 2, plot area, land size and square yards reach this site, and the page did not mention the second tower. Companies planning a later move had no reason to enquire.
+- **Metric to watch:** click rate of /million-minds-tech-city-master-plan
+- **Baseline:** close to the bottom of page one, clicked now and then.
+- **Check on:** 2027-01-29
+- **Result:**
+
+### 2026-12-25: Home page answers on availability and next steps
+- **Pages:** / (home page)
+- **Change:** Added an FAQ on whether office space is still available, updated the FAQs on SEZ floors, on what changed in 2026 and on arranging a consultation, and added a link from the leasing section to the office space page.
+- **Reason:** The home page is shown far more than any other page. Its answers dated from September, did not mention what is left, and did not say what happens after an enquiry. Its main text had no link to the office space page.
+- **Metric to watch:** enquiries that start on the home page, once analytics returns data; until then, click rate of / for the project name
+- **Baseline:** shown very often, seldom clicked, below the developer's site for the project name; enquiries could not be measured.
+- **Check on:** 2027-01-29
+- **Result:**
+
 ### 2026-12-25: Next step for companies on the occupier list
 - **Pages:** /million-minds-tech-city-companies
 - **Change:** Added a section and two FAQs answering "Can my company take an office here?": the M One floor options, managed seats for smaller teams, what to send in an enquiry and what happens after it, with links to the office, GCC and contact pages. A second FAQ tells job seekers that this is not a vacancies list.

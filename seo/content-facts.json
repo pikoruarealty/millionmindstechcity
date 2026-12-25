@@ -108,6 +108,42 @@
       "source_date": "2026-11-02",
       "last_verified": "2026-12-25",
       "status": "developer_expectation_can_change"
+    },
+    {
+      "claim": "non_sez_floors_tower_1",
+      "value": "Tower 1: basement 1, ground floor and floors 1 to 8 permitted as non-processing area (non-SEZ) under Rule 11B, with conditions. An earlier version was deferred on 21 August 2026",
+      "source_name": "Board of Approval for SEZs, minutes of the 143rd meeting, item 143.11(ii), Department of Commerce",
+      "source_url": "https://sezindia.gov.in/sites/default/files/board_of_approval/files/Image_3083.pdf",
+      "source_date": "2026-09-25",
+      "last_verified": "2026-12-25",
+      "status": "verified_government_source"
+    },
+    {
+      "claim": "sez_rule_11b",
+      "value": "A non-processing area in an IT/ITeS SEZ is made of complete floors, may be used only by IT and ITeS businesses, and gives no rights or facilities of an SEZ unit",
+      "source_name": "SEZ (Fifth Amendment) Rules, 2023, G.S.R. 881(E), Department of Commerce",
+      "source_url": "https://sezindia.gov.in/sites/default/files/sez_rules_amendments/floor%20wise%2011%20B%20Rules%20on%2006_12_2023.pdf",
+      "source_date": "2023-12-06",
+      "last_verified": "2026-12-25",
+      "status": "verified_government_source"
+    },
+    {
+      "claim": "m_one_adjoining_floors_held",
+      "value": "The four adjoining upper floors still to be let were being held for one or two large companies",
+      "source_name": "Ganesh Housing Limited, Q2 FY27 investor call of 2 November 2026, transcript filed with BSE and NSE on 4 November 2026",
+      "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/759633c5-fae7-4c64-85df-1a7130d7ce4e.pdf",
+      "source_date": "2026-11-02",
+      "last_verified": "2026-12-25",
+      "status": "developer_statement_to_stock_exchange"
+    },
+    {
+      "claim": "second_office_tower_size",
+      "value": "6.6 lakh sq. ft. of leasable carpet area planned, one more floor than Tower 1. Pre-leasing expected from late 2027. The two towers are two of seven planned office phases",
+      "source_name": "Ganesh Housing Limited, Q2 FY27 investor call of 2 November 2026, transcript filed with BSE and NSE on 4 November 2026",
+      "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/759633c5-fae7-4c64-85df-1a7130d7ce4e.pdf",
+      "source_date": "2026-11-02",
+      "last_verified": "2026-12-25",
+      "status": "developer_expectation_can_change"
     }
   ]
 }
