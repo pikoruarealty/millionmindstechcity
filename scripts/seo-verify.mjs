@@ -26,10 +26,10 @@ process.on('exit', () => rmSync(work, { recursive: true, force: true }));
 process.on('SIGINT', () => process.exit(1));
 const failures = [];
 
-function run(label, command, args, cwd = ROOT) {
+function run(label, command, args, cwd = ROOT, extra = {}) {
   const started = Date.now();
   return new Promise((done) => {
-    const child = spawn(command, args, { cwd, env: ENV });
+    const child = spawn(command, args, { cwd, env: { ...ENV, ...extra } });
     let output = '';
     child.stdout.on('data', (chunk) => (output += chunk));
     child.stderr.on('data', (chunk) => (output += chunk));
@@ -98,10 +98,15 @@ if (built) {
   if (stale.length) failures.push(`These files differ after a rebuild. Edit the source in seo/, then run node scripts/seo-build.mjs:\n${stale.slice(0, 30).join('\n')}`);
 
   const before = crawl(lastCommit());
+  // From here on the copy is what visitors get: the build's own data files are gone.
+  await run('hiding internal files', node, ['scripts/hide-internal-files.mjs'], site, { VERCEL: '1' });
+  const visible = [...walk(site)].filter((file) => /^(?:seo|supabase|docs|deploy)\/|\.md$|^scripts\/.*\.mjs$|\.sql$|\.toml$/.test(file));
+  if (visible.length) failures.push(`Internal files would be public:\n${visible.join('\n')}`);
   const after = crawl(site);
   const old = new Set(before.problems);
   const fresh = after.problems.filter((p) => !old.has(p));
-  for (const path of before.sitemap) if (!after.sitemap.includes(path)) fresh.push(`${path} left the sitemap`);
+  const moved = new Set(JSON.parse(readFileSync('vercel.json', 'utf8')).redirects.filter((r) => r.permanent && !r.has).map((r) => r.source));
+  for (const path of before.sitemap) if (!after.sitemap.includes(path) && !moved.has(path)) fresh.push(`${path} left the sitemap without a permanent redirect`);
   console.log(`[seo-verify] ${fresh.length ? 'FAIL' : 'pass'}  crawl: ${after.pages} pages, ${after.links} links`);
   if (fresh.length) failures.push(`New faults found by the crawl:\n${fresh.join('\n')}`);
   const known = after.problems.length - after.problems.filter((p) => !old.has(p)).length;

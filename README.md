@@ -171,7 +171,6 @@ Copy `.env.example` to `.env.local` for local serverless development. Never comm
 | `ADMIN_EMAIL` | Receives verified leads |
 | `OTP_SECRET` | Minimum 32-character private OTP secret |
 | `OTP_EXPIRES_MINUTES` | Optional OTP lifetime; defaults to five minutes |
-| `REIP_MANIFEST_TOKEN` | Optional external SEO-manifest integration |
 
 See [Vercel deployment](VERCEL_DEPLOYMENT.md) and [Supabase setup](SUPABASE_SETUP.md) for the complete backend setup.
 

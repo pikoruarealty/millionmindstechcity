@@ -1,4 +1,4 @@
-# Million Minds Tech City .in — Keyword & Page Map (63 indexable pages)
+# Million Minds Tech City .in — Keyword & Page Map (61 indexable pages)
 
 Updated: 13 September 2026  
 Primary domain: `https://www.millionmindstechcity.in`  
@@ -25,13 +25,11 @@ Each primary keyword has one owning URL. Secondary phrases are semantic variatio
 | P1 | `/blog` | million minds tech city blog | Ahmedabad office space guide · GCC Ahmedabad insights | editorial hub |
 | P1 | `/blog/best-office-locations-ahmedabad-gcc` | best office locations in ahmedabad for gcc teams |  | editorial/informational |
 | P1 | `/blog/commercial-office-lease-checklist-ahmedabad` | commercial office lease checklist Ahmedabad | office lease due diligence India · commercial property lease checklist · Ahmedabad office leasing documents · office rent agreement checklist | informational/commercial research |
-| P1 | `/blog/companies-in-million-minds-tech-city` | companies in million minds tech city: reported occupiers |  | editorial/informational |
 | P1 | `/blog/gcc-office-site-selection-checklist` | GCC office site selection checklist | GCC office Ahmedabad · Global Capability Centre location strategy · GCC real estate checklist India · Ahmedabad GCC office requirements | informational/commercial research |
 | P1 | `/blog/is-million-minds-tech-city-an-sez` | is million minds tech city an it/ites sez? |  | editorial/informational |
 | P1 | `/blog/it-park-ahmedabad-evaluation-guide` | it park in ahmedabad: what global companies should evaluate |  | editorial/informational |
 | P1 | `/blog/large-floor-plates-enterprise-office-planning` | why large floor plates matter for enterprise office planning |  | editorial/informational |
 | P1 | `/blog/m-one-floor-plates-specifications-leasing` | m one: floor plates, specifications & leasing |  | editorial/informational |
-| P1 | `/blog/million-minds-tech-city-address-location-guide` | million minds tech city address, location & how to reach |  | editorial/informational |
 | P1 | `/blog/million-minds-tech-city-ahmedabad-guide` | million minds tech city ahmedabad: complete 2026 guide |  | editorial/informational |
 | P1 | `/blog/million-minds-tech-city-vs-gift-city` | million minds tech city vs gift city: office ecosystem comparison |  | editorial/informational |
 | P1 | `/blog/office-space-requirement-calculator-ahmedabad` | office space requirement calculator Ahmedabad | office space per employee Ahmedabad · office size calculator · corporate workplace area planning · how much office space do I need | informational/research |

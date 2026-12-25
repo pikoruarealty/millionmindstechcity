@@ -11,7 +11,6 @@ Add these Environment Variables in **Vercel → Project → Settings → Environ
 - `ADMIN_EMAIL`: inbox that receives every verified lead and contact enquiry.
 - `OTP_SECRET`: a private random value of at least 32 characters.
 - `OTP_EXPIRES_MINUTES`: optional; defaults to 5 and is restricted to 2–10.
-- `REIP_MANIFEST_TOKEN`: optional; only needed if you want the external REIP schema/sitemap sync at build time.
 
 Before going live, enable Transactional Email in Brevo and verify the sender email/domain. In 2Factor, create the required Indian DLT-compliant OTP template, add SMS credits and generate the API key.
 

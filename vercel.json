@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "node scripts/test-lead-api.mjs && node scripts/generate-seo-pages.mjs && node scripts/apply-seo.mjs && node scripts/test-popup-timing.mjs && node scripts/validate-seo.mjs",
+  "buildCommand": "node scripts/test-lead-api.mjs && node scripts/generate-seo-pages.mjs && node scripts/apply-seo.mjs && node scripts/test-popup-timing.mjs && node scripts/validate-seo.mjs && node scripts/hide-internal-files.mjs",
   "outputDirectory": ".",
   "framework": null,
   "cleanUrls": true,
@@ -14,6 +14,16 @@
     {
       "source": "/office-space-near-vaishnodevi-circle",
       "destination": "/office-space-vaishnodevi-circle-ahmedabad",
+      "permanent": true
+    },
+    {
+      "source": "/blog/companies-in-million-minds-tech-city",
+      "destination": "/million-minds-tech-city-companies",
+      "permanent": true
+    },
+    {
+      "source": "/blog/million-minds-tech-city-address-location-guide",
+      "destination": "/million-minds-tech-city-address-location",
       "permanent": true
     }
   ],
