@@ -293,6 +293,14 @@
         ]
       ],
       [
+        "Can my company take an office at Million Minds Tech City?",
+        [
+          "Yes. Current leasing is in M One, the first office tower, where a typical floor has about 42,000 sq. ft. of carpet area. You can ask about part of a floor, a full floor or several floors, in IT/ITeS SEZ or non-SEZ premises, subject to approval for each unit. Availability and terms are shared on request.",
+          "Smaller teams can also look at managed workspace. DevX and Incuspaze, both in the table above, have each described a managed workspace at the campus. Ready-to-use seats can suit a team that is too small for a floor or needs to start quickly.",
+          "To enquire, share your headcount, the carpet area you need, your move-in date, your fit-out preference and whether you need SEZ or non-SEZ space. The leasing team then shortlists matching floors, arranges a site visit and sends a written proposal. Price is on request. Use the Enquire now button at the end of this page, or see [how to contact the leasing team](/contact). For more detail, read about [office space at Million Minds Tech City](/million-minds-tech-city-office-space) and [GCC office space in Ahmedabad](/gcc-office-space-ahmedabad)."
+        ]
+      ],
+      [
         "Leasing momentum in Phase 1",
         [
           "The Times of India reported in May 2026 that about 8 lakh sq. ft. of the 1.3 million sq. ft. first phase had been leased. Managed-workspace operators such as DevX and Incuspaze are also taking large areas, which gives smaller teams a way into the campus through ready-to-use seats. For the building these companies are moving into, see [M One at Million Minds Tech City](/m-one-million-minds-tech-city)."
@@ -317,13 +325,23 @@
       [
         "How often is this page reviewed?",
         "It is reviewed when credible company, regulatory, developer or major media disclosures become available."
+      ],
+      [
+        "Can my company lease an office at Million Minds Tech City?",
+        "Yes. Office space is leased in M One, in IT/ITeS SEZ or non-SEZ premises, subject to approval for each unit. Share your headcount, area and move-in date; the leasing team shortlists floors, arranges a site visit and sends a written proposal. Price is on request."
+      ],
+      [
+        "Is this a list of job vacancies?",
+        "No. This page tracks which companies have been publicly linked with offices at the campus. For jobs, check each company's own careers page; this website does not handle recruitment."
       ]
     ],
     "related": [
       "/m-one-million-minds-tech-city",
       "/million-minds-tech-city-office-space",
       "/blog/companies-in-million-minds-tech-city",
-      "/million-minds-tech-city-news"
+      "/million-minds-tech-city-news",
+      "/gcc-office-space-ahmedabad",
+      "/contact"
     ],
     "sources": [
       [
@@ -339,7 +357,7 @@
         "https://www.incuspaze.com/resource/blog/incuspaze-leases-60000-sq-ft-office-space-in-milli"
       ]
     ],
-    "updated": "2026-11-06"
+    "updated": "2026-12-25"
   },
   {
     "route": "/m-one-million-minds-tech-city",
@@ -1070,8 +1088,8 @@
   },
   {
     "route": "/gcc-office-space-ahmedabad",
-    "title": "GCC Office Space in Ahmedabad | Enterprise Location Guide",
-    "desc": "Compare Ahmedabad office-location factors for Global Capability Centres, including SG Highway, GIFT City corridor access, infrastructure and scalability.",
+    "title": "GCC Office Space Ahmedabad | Policy 2.0 & Set-Up Guide",
+    "desc": "Plan a GCC office in Ahmedabad: Gujarat GCC Policy 2.0 (2026–31), set-up routes from leased floors to plug-and-play seats, a site scorecard and next steps.",
     "eyebrow": "Enterprise location strategy",
     "h1": "GCC Office Space in Ahmedabad",
     "intro": "Ahmedabad is attracting greater attention from Global Capability Centres assessing cost, talent, resilience and access to Gujarat’s business ecosystem. A GCC office decision should balance real-estate economics with recruitment, technology, compliance and employee experience.",
@@ -1081,8 +1099,8 @@
         "GCC, technology and enterprise teams"
       ],
       [
-        "Core test",
-        "Talent, resilience, compliance and scalable space"
+        "State policy",
+        "Gujarat GCC Policy 2.0 (2026–31)"
       ],
       [
         "Project context",
@@ -1090,6 +1108,20 @@
       ]
     ],
     "sections": [
+      [
+        "How to set up a GCC office in Ahmedabad",
+        [
+          "Start with a written brief: headcount now and in three years, shift patterns, power and security needs, and the move-in date. Then choose a set-up route and compare sites on talent access, resilience and room to grow, not on rent alone.",
+          "The table above compares the usual set-up routes and what to check for each one. For a full checklist, see the [GCC office site selection checklist](/blog/gcc-office-site-selection-checklist)."
+        ]
+      ],
+      [
+        "What is Gujarat GCC Policy 2.0?",
+        [
+          "Gujarat GCC Policy 2.0 (2026–31) is the state's policy for global capability centres, published by the Department of Science and Technology. Its stated aims include at least 250 new GCC units, more than 50,000 jobs and the skilling of more than 50,000 people.",
+          "For incentives, eligibility and claim rules, read the official policy document from the department. Check them with the department or a tax adviser before relying on any incentive. Companies that applied under the earlier Gujarat GCC policy should ask the department how the new policy affects them."
+        ]
+      ],
       [
         "Build the location scorecard",
         [
@@ -1107,22 +1139,78 @@
         [
           "SG Highway, Gandhinagar and GIFT City serve different operating contexts. Million Minds Tech City is off SG Highway in Ahmedabad and not inside GIFT City; compare the implications honestly."
         ]
+      ],
+      [
+        "What to send in a GCC office enquiry",
+        [
+          "A short brief gets a faster and more useful answer. Include the parent company and sector, the starting headcount and three-year plan, the carpet area, shift pattern, SEZ or non-SEZ need, power, cooling and security requirements, the fit-out you want and your target move-in date.",
+          "At Million Minds Tech City, the leasing team uses this brief to shortlist floors in M One, arrange a site visit and send a written proposal. Price is on request. M One has 16 storeys, a typical floor of about 42,000 sq. ft. of carpet area, a 4.2-metre floor height and 25 lifts, and offices are IT/ITeS SEZ and non-SEZ, subject to approval for each unit. See [office space at Million Minds Tech City](/million-minds-tech-city-office-space), then use the Enquire now button at the end of this page."
+        ]
       ]
     ],
     "faqs": [
       [
         "What should a GCC include in an office brief?",
         "Headcount, growth, shift patterns, power and cooling loads, security zones, resilience, compliance, amenities, commute and fit-out timing."
+      ],
+      [
+        "What is Gujarat GCC Policy 2.0?",
+        "It is Gujarat's policy for global capability centres for 2026 to 2031, from the Department of Science and Technology. It aims to attract at least 250 new GCC units. Check eligibility and incentives in the official policy document."
+      ],
+      [
+        "Is Million Minds Tech City inside GIFT City?",
+        "No. It is behind Nirma University, off SG Highway, near Vaishnodevi Circle, Ahmedabad 382470. GIFT City is a separate business district on the wider Ahmedabad–Gandhinagar corridor."
+      ],
+      [
+        "How do I enquire about GCC office space at Million Minds Tech City?",
+        "Send a short brief with headcount, carpet area, move-in date, fit-out preference and SEZ or non-SEZ need. The leasing team shortlists floors, arranges a site visit and sends a written proposal. Price is on request."
       ]
     ],
     "related": [
       "/million-minds-tech-city-office-space",
       "/office-space-near-gift-city",
       "/blog/why-ahmedabad-is-emerging-as-gcc-destination",
-      "/office-space-ahmedabad"
+      "/office-space-ahmedabad",
+      "/million-minds-tech-city-sez",
+      "/m-one-million-minds-tech-city",
+      "/blog/gcc-office-site-selection-checklist"
     ],
-    "sources": [],
-    "updated": "2026-09-12"
+    "sources": [
+      [
+        "Gujarat GCC Policy 2.0 (2026–31), Department of Science and Technology, Government of Gujarat",
+        "https://dst.gujarat.gov.in/Home/GujaratGCCPolicy2"
+      ]
+    ],
+    "updated": "2026-12-25",
+    "table": {
+      "headers": [
+        "Set-up route",
+        "Suits",
+        "What to check in the space"
+      ],
+      "rows": [
+        [
+          "Leased Grade A floor, fitted out by you",
+          "Teams that want their own office and room to grow",
+          "Floor size, column grid, power backup, fit-out period, SEZ or non-SEZ status"
+        ],
+        [
+          "Plug-and-play or managed seats",
+          "Pilot teams and fast starts",
+          "Seat count, contract length, room to expand, data security"
+        ],
+        [
+          "Start in managed seats, then move to a leased floor",
+          "Teams that expect to grow quickly",
+          "Whether the next floor can be held, and the move timeline"
+        ],
+        [
+          "Own building",
+          "Large centres planning for the long term",
+          "Land, approvals and construction time"
+        ]
+      ]
+    }
   },
   {
     "route": "/office-space-vaishnodevi-circle-ahmedabad",
@@ -1403,8 +1491,8 @@
   },
   {
     "route": "/million-minds-tech-city-news",
-    "title": "Million Minds Tech City News 2026 | Launch, Leases, Events",
-    "desc": "Latest Million Minds Tech City news: the 17 May 2026 inauguration, Incuspaze and DevX workspace deals, GATE 2026 and the GCC roadshows.",
+    "title": "Million Minds Tech City News: Is It Open? 2026 Updates",
+    "desc": "Is Million Minds Tech City open? It was inaugurated on 17 May 2026 and M One is ready for office fit-outs. Dated news on leases, companies and events.",
     "eyebrow": "Dated project updates",
     "h1": "Million Minds Tech City News & Updates",
     "intro": "Million Minds Tech City moved from launch to leasing in 2026. The campus was inaugurated in May, large technology and workspace companies were linked with M One, and the developer took the project to business events in Gujarat, Bengaluru and Hyderabad. This page records each milestone with its date and source.",
@@ -1419,7 +1507,7 @@
       ],
       [
         "Latest review",
-        "6 November 2026"
+        "25 December 2026"
       ]
     ],
     "table": {
@@ -1476,6 +1564,14 @@
     },
     "sections": [
       [
+        "Is Million Minds Tech City open?",
+        [
+          "Yes. The Press Information Bureau reported the inauguration of the newly built Million Minds Tech Park in Ahmedabad on 17 May 2026, and the developer states that M One, the first office tower, is ready for office fit-outs and leasing. Whether each named company is already working there is a separate question; the [companies page](/million-minds-tech-city-companies) shows each one's status.",
+          "The wider campus is planned in phases; the [master plan](/million-minds-tech-city-master-plan) explains what is planned. This page adds dates for later phases only when the developer, a stock-exchange filing or a credible news report publishes them.",
+          "To see M One for yourself, the leasing team arranges a site visit after an enquiry. Say which floor size or area you want to see, then use the Enquire now button at the end of this page, or read about [office space at Million Minds Tech City](/million-minds-tech-city-office-space)."
+        ]
+      ],
+      [
         "Inauguration and first leases",
         [
           "The Press Information Bureau reported the inauguration of the new Million Minds Tech Park in Ahmedabad on 17 May 2026. In the days that followed, the Times of India linked several well-known companies with planned offices at the campus and reported that about 8 lakh sq. ft. of the 1.3 million sq. ft. first phase had been leased, and Incuspaze announced a 60,000 sq. ft. managed workspace. The full occupier list, with status labels, is on the [Million Minds Tech City companies](/million-minds-tech-city-companies) page."
@@ -1502,6 +1598,10 @@
     ],
     "faqs": [
       [
+        "Is Million Minds Tech City open now?",
+        "Yes. The Press Information Bureau reported its inauguration on 17 May 2026, and the developer states that M One is ready for office fit-outs and leasing. Confirm which floors are free before planning a move."
+      ],
+      [
         "When was Million Minds Tech City inaugurated?",
         "The Press Information Bureau reported the inauguration of the newly built Million Minds Tech Park in Ahmedabad on 17 May 2026."
       ],
@@ -1512,12 +1612,18 @@
       [
         "Are the named companies confirmed as currently operating?",
         "No. The cited coverage describes planned operations or workspace activity; current operating status requires a later company-level confirmation."
+      ],
+      [
+        "When will the later phases be built?",
+        "The sources this page cites give no dated schedule for later phases. This page will add one when the developer, a stock-exchange filing or a credible news report publishes it."
       ]
     ],
     "related": [
       "/million-minds-tech-city-companies",
       "/m-one-million-minds-tech-city",
-      "/blog"
+      "/blog",
+      "/million-minds-tech-city-office-space",
+      "/contact"
     ],
     "sources": [
       [
@@ -1537,7 +1643,7 @@
         "https://nsearchives.nseindia.com/corporate/DEVACCE_30032026192944_SE_Newsletter.pdf"
       ]
     ],
-    "updated": "2026-11-06"
+    "updated": "2026-12-25"
   },
   {
     "route": "/large-office-space-ahmedabad",
