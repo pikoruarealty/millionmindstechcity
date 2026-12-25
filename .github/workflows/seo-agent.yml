@@ -37,12 +37,19 @@ run-name: ${{ inputs.data_only && 'SEO agent (data test only)' || 'SEO agent (we
 on:
   schedule:
     # GitHub can start scheduled runs late or drop them, so a small script on an
-    # always-on server starts the agent at 06:00 IST
-    # (deploy/start-millionminds-seo-agent.sh); these are backups. The `due` job
-    # lets only the first one that starts do the work.
+    # always-on computer can also start the agent at 06:00 IST
+    # (deploy/start-millionminds-seo-agent.sh). The `due` job lets only the first
+    # start each week do the work.
     - cron: "30 0 * * 3" # Wednesdays 06:00 IST
-    - cron: "56 0 * * 3" # Wednesdays 06:26 IST, backup
-    - cron: "17 3 * * 3" # Wednesdays 08:47 IST, backup
+    # Backups. GitHub sometimes drops a start, so there are several at quiet minutes.
+    - cron: "41 0 * * 3" # 06:11 IST
+    - cron: "56 0 * * 3" # 06:26 IST
+    - cron: "13 1 * * 3" # 06:43 IST
+    - cron: "43 1 * * 3" # 07:13 IST
+    - cron: "23 2 * * 3" # 07:53 IST
+    - cron: "17 3 * * 3" # 08:47 IST
+    - cron: "47 4 * * 3" # 10:17 IST
+    - cron: "37 7 * * 3" # 13:07 IST
   workflow_dispatch:
     inputs:
       data_only:
