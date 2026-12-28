@@ -4,6 +4,8 @@ How to switch on the weekly SEO agent for www.millionmindstechcity.in. Every **W
 
 It runs on GitHub, so it works when your Mac is off. GitHub has many start times on Wednesday, and only the first does the work: starts before 06:00 wait for it, later ones are backups. On other days a check that takes seconds does the week's run only if Wednesday was missed completely.
 
+**How you hear about it.** When a run ends, GitHub emails the person named in `NOTIFY` in the workflow file. The first word says what happened: `LIVE`, `WAITING` (it needs your yes), `NO CHANGE`, `UNDONE`, `FAILED` or `URGENT`. It is a comment on that week's pull request, or an issue when there is none. No email by Wednesday evening means that nothing started: press **Run workflow** (part 6).
+
 **Off switch.** Changes go live by themselves only while the repository variable `SEO_AUTO_PUBLISH` is `on` (part 8). Until then every change waits as a PR.
 
 The agent's rules are in [SEO_AGENT.md](SEO_AGENT.md), the reviewer's in [SEO_REVIEW.md](SEO_REVIEW.md), and its history is in [seo-log.md](seo-log.md).
