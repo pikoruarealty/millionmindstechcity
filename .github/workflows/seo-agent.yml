@@ -159,6 +159,7 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # Read-only in this job. Also means the Claude GitHub App is not needed.
           github_token: ${{ secrets.GITHUB_TOKEN }}
+          allowed_bots: ${{ github.actor == 'github-actions[bot]' && 'github-actions' || '' }}
           # The full check can take longer than the usual 2-minute command limit.
           settings: '{"permissions": {"deny": ["Edit(scripts/**)", "Edit(api/**)", "Edit(supabase/**)", "Edit(deploy/**)", "Edit(.github/**)", "Edit(styles/**)", "Edit(docs/SEO_*.md)", "Edit(*.toml)", "Edit(vercel.json)", "Edit(CLAUDE.md)"]}, "env": {"BASH_DEFAULT_TIMEOUT_MS": "600000", "BASH_MAX_TIMEOUT_MS": "900000"}}'
           prompt: |
@@ -281,6 +282,7 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
+          allowed_bots: ${{ github.actor == 'github-actions[bot]' && 'github-actions' || '' }}
           settings: '{"permissions": {"deny": ["Edit(scripts/**)", "Edit(api/**)", "Edit(supabase/**)", "Edit(deploy/**)", "Edit(.github/**)", "Edit(styles/**)", "Edit(docs/SEO_*.md)", "Edit(*.toml)", "Edit(vercel.json)", "Edit(CLAUDE.md)"]}, "env": {"BASH_DEFAULT_TIMEOUT_MS": "600000", "BASH_MAX_TIMEOUT_MS": "900000"}}'
           prompt: |
             You are the independent reviewer of this week's SEO change for www.millionmindstechcity.in.
@@ -543,6 +545,7 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
+          allowed_bots: ${{ github.actor == 'github-actions[bot]' && 'github-actions' || '' }}
           prompt: |
             You inspect the live website www.millionmindstechcity.in after this week's SEO run.
             Read docs/SEO_SITE_CHECK.md and follow it exactly.
