@@ -10,7 +10,8 @@ case "${SITE:-}" in
   broken)  site="the live website has a fault that stops visitors" ;;
   *)       site="the live website was not inspected" ;;
 esac
-if   [ "$UNDO" = success ];  then result="UNDONE: a check of the live website failed, so the change was taken back; the old pages are live and work"
+if   [ "${DUE:-success}" = failure ]; then result="FAILED: the check that decides whether a run is due did not work, so nothing was started; the next start time tries again by itself"
+elif [ "$UNDO" = success ];  then result="UNDONE: a check of the live website failed, so the change was taken back; the old pages are live and work"
 elif [ "$UNDO" = failure ];  then result="URGENT: a check of the live website failed, and taking the change back failed or did not cure it; a person must look now"
 elif [ "${SITE:-}" = broken ]; then result="URGENT: nothing new went live, but $site; a person must look now"
 elif [ "$LIVE" = success ];  then result="LIVE: the changes were checked by a second Claude and published; $site"

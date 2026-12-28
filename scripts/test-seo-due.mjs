@@ -74,6 +74,28 @@ cases.push(
   ['published, a person should look at something', result({ SITE: 'problem' }), 'LIVE'],
   ['the agent failed', result({ ...none, AGENT: 'failure', PROPOSED: '', REVIEW: skip, REVIEWED: '' }), 'FAILED'],
   ['the checks failed', result({ ...none, VERIFY: 'failure' }), 'FAILED'],
+  ['the start check itself failed', result({ ...none, DUE: 'failure', AGENT: skip, PROPOSED: '', REVIEW: skip, REVIEWED: '', SITE: '' }), 'FAILED'],
+);
+
+// deploy/seo-tell.sh: what GitHub is asked to do, and that the right person is named.
+const calls = join(folder, 'calls');
+writeFileSync(join(folder, 'gh'), `#!/bin/bash
+echo "$3 \${4#repos/a/b/}" >> "$CALLS"
+printf '%s\\n' "$@" | grep -E '^(title|assignees..|state)=|@' | cut -c1-60 >> "$CALLS"
+case "$4" in */issues) echo 12 ;; */assignees) exit "\${ASSIGN:-0}" ;; esac
+`);
+function tell(text, env = {}) {
+  writeFileSync(calls, '');
+  writeFileSync(join(folder, 'result.txt'), text);
+  const { status } = spawnSync('bash', ['deploy/seo-tell.sh', join(folder, 'result.txt')], { env: { PATH: `${folder}:${process.env.PATH}`, CALLS: calls, GH_REPO: 'a/b', NOTIFY: 'owner', ...env } });
+  return `${status} ${readFileSync(calls, 'utf8').trim().split('\n').join(' | ')}`;
+}
+const onPr = 'POST issues/9/comments | body=@owner LIVE: published | POST issues/9/assignees | assignees[]=owner';
+cases.push(
+  ['live: a comment on the pull request', tell('LIVE: published\n\nmore: text', { PR: '9' }), `0 ${onPr}`],
+  ['a failed assignment does not fail the run', tell('LIVE: published', { PR: '9', ASSIGN: '1' }), `0 ${onPr}`],
+  ['failed: an open issue', tell('FAILED: stopped', { PR: '' }), '0 POST issues | title=Weekly SEO run: FAILED | body=@owner FAILED: stopped | POST issues/12/assignees | assignees[]=owner'],
+  ['no change: an issue that is closed', tell('NO CHANGE: fine'), '0 POST issues | title=Weekly SEO run: NO CHANGE | body=@owner NO CHANGE: fine | POST issues/12/assignees | assignees[]=owner | PATCH issues/12 | state=closed'],
 );
 const failed = cases.filter(([, got, wanted]) => got !== wanted);
 for (const [label, got, wanted] of failed) console.error(`FAIL ${label}: got "${got}", wanted "${wanted}"`);

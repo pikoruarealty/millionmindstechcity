@@ -28,7 +28,8 @@ run-name: ${{ inputs.data_only && 'SEO agent (data test only)' || 'SEO agent (we
 #            pictures and writes the owner's report (docs/SEO_SITE_CHECK.md). Read-only.
 #   undo     runs only when `live` fails or `inspect` finds the website broken: takes
 #            the change back.
-#   tell     leaves the result and the report where the owner's message can read them.
+#   tell     leaves the result and the report where the owner's message can read them, and
+#            sends them through GitHub (deploy/seo-tell.sh).
 # None of them receives a Vercel, Supabase, Brevo or 2Factor secret.
 #
 # Repository secrets (Settings > Secrets and variables > Actions):
@@ -77,6 +78,9 @@ on:
 
 permissions:
   contents: read
+
+env:
+  NOTIFY: omwasneverhere-coder # GitHub emails this person how each run ended
 
 concurrency:
   group: seo-agent
@@ -638,11 +642,13 @@ jobs:
   tell:
     name: Leave the result
     needs: [due, agent, review, verify, propose, publish, live, inspect, undo]
-    if: always() && needs.due.outputs.run == 'true' && !inputs.data_only
+    if: always() && !inputs.data_only && (needs.due.outputs.run == 'true' || needs.due.result == 'failure')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: write
+      issues: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@v5
       - name: Get the report
@@ -654,6 +660,7 @@ jobs:
           path: ${{ runner.temp }}/report
       - name: Write the result
         env:
+          DUE: ${{ needs.due.result }}
           AGENT: ${{ needs.agent.result }}
           PROPOSED: ${{ needs.agent.outputs.propose }}
           REVIEW: ${{ needs.review.result }}
@@ -681,3 +688,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git tag -f -a seo-agent-result --cleanup=whitespace -F "$RUNNER_TEMP/result.txt"
           git push -f origin refs/tags/seo-agent-result
+      # Also when the step above could not leave its tag.
+      - name: Tell the owner through GitHub
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ needs.propose.outputs.number }}
+        run: bash deploy/seo-tell.sh "$RUNNER_TEMP/result.txt"
