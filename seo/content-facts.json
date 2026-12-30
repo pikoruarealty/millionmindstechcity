@@ -1,5 +1,5 @@
 {
-  "last_reviewed": "2026-12-25",
+  "last_reviewed": "2026-12-30",
   "facts": [
     {
       "claim": "project_developer",
@@ -143,6 +143,24 @@
       "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/759633c5-fae7-4c64-85df-1a7130d7ce4e.pdf",
       "source_date": "2026-11-02",
       "last_verified": "2026-12-25",
+      "status": "developer_expectation_can_change"
+    },
+    {
+      "claim": "m_one_lease_length",
+      "value": "Asked about its newest tenants, which had signed letters of intent, the developer said the leases are for almost 9 to 10 years and most have a lock-in of five years or more. It said signed leases have built-in escalation",
+      "source_name": "Ganesh Housing Limited, Q2 FY27 investor call of 2 November 2026, transcript filed with BSE and NSE on 4 November 2026",
+      "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/759633c5-fae7-4c64-85df-1a7130d7ce4e.pdf",
+      "source_date": "2026-11-02",
+      "last_verified": "2026-12-30",
+      "status": "developer_statement_to_stock_exchange"
+    },
+    {
+      "claim": "planned_mall_and_hotel",
+      "value": "One connected commercial development: a mall of about 4.5 lakh sq. ft., a hotel and convention centre of about 5 lakh sq. ft. and serviced apartments, with a members' clubhouse later. No opening date given. To be held as rental assets",
+      "source_name": "Ganesh Housing Limited, Q2 FY27 investor call of 2 November 2026, transcript filed with BSE and NSE on 4 November 2026",
+      "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/759633c5-fae7-4c64-85df-1a7130d7ce4e.pdf",
+      "source_date": "2026-11-02",
+      "last_verified": "2026-12-30",
       "status": "developer_expectation_can_change"
     }
   ]

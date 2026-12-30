@@ -194,50 +194,82 @@
   {
     "route": "/showroom-space-sg-highway-ahmedabad",
     "title": "Showroom Space on SG Highway Ahmedabad | Selection Guide",
-    "desc": "Find the right showroom space on SG Highway Ahmedabad using visibility, access, frontage, parking, catchment, approvals and commercial due diligence.",
+    "desc": "Looking for a showroom on SG Highway or near Vaishnodevi Circle, Ahmedabad? See what to check in each unit, what is planned nearby and how to enquire.",
     "eyebrow": "Customer-facing real estate",
     "h1": "Showroom Space on SG Highway Ahmedabad",
     "intro": "Showroom property has a different success model from office space. Visibility, access, frontage, parking, customer catchment, loading and permitted use can be decisive. This guide explains how brands should evaluate showroom opportunities on SG Highway and how any future retail component at a mixed-use project must be verified before it is marketed as available.",
-    "facts": [["Core demand drivers", "Visibility, access, frontage and customer catchment"], ["Operational checks", "Parking, loading, signage, utilities and permitted use"], ["Availability rule", "Use a current written inventory and approved-use confirmation"]],
+    "facts": [["Check first", "Visibility, access, frontage and parking"], ["At Million Minds Tech City", "Shops and a mall are planned; no public list of units yet"], ["Price", "On request"]],
     "sections": [
+      ["Where can I rent a showroom near Vaishnodevi Circle?", ["Showrooms on SG Highway and around Vaishnodevi Circle are let unit by unit, so compare exact premises, not road names. At Million Minds Tech City, near the circle, shops and a mall are planned. We found no public list of units to rent there when we checked on 30 December 2026.", "If you want to be on that campus later, send your brief now. If you need to open sooner, use the table above to compare units that are ready in other buildings."]],
       ["Start with the brand and customer journey", ["Define the target customer, visit purpose, average dwell time, peak pattern and required brand experience. A destination furniture showroom, daily convenience format and appointment-led experience centre need different sites.", "Walk and drive the complete customer journey in both directions. Note turn restrictions, entry visibility, service access, drop-off and how easily a first-time visitor can find the premises."]],
       ["Frontage and visibility", ["Measure actual usable frontage and sightlines rather than accepting a road-name premium. Trees, structures, level differences, service roads and neighbouring signage can affect visibility.", "Confirm signage dimensions, illumination, façade-control rules and approvals in writing. Renderings should not be treated as permission."]],
       ["Parking, loading and utilities", ["Model customer and staff parking at peak demand, including accessible spaces and pickup or valet operations. Confirm whether the allocation is dedicated, shared or first-come.", "Review loading hours, vehicle size, storage, floor loading, electrical supply, HVAC, fire safety, exhaust or water needs and waste handling for the proposed use."]],
       ["Catchment and commercial model", ["Use primary research, customer data and competitive mapping to estimate realistic reach. Passing traffic alone does not prove conversion, and broad population counts do not show whether the target customer will stop.", "Compare rent, common charges, fit-out, frontage value, signage, parking, taxes and store-operating costs against a conservative sales case."]],
-      ["Million Minds Tech City context", ["The broader public master-plan narrative includes mixed-use and retail components, but a master-plan reference is not current showroom inventory. Confirm the exact retail or commercial unit, phase, delivery, access, use and proposal with the authorised project team.", "This independent website should not publish a showroom rate or possession promise without current primary evidence."]]
+      ["Million Minds Tech City context", ["The broader public master-plan narrative includes mixed-use and retail components, but a master-plan reference is not current showroom inventory. Confirm the exact retail or commercial unit, phase, delivery, access, use and proposal with the authorised project team.", "This independent website should not publish a showroom rate or possession promise without current primary evidence."]],
+      ["What to send in a showroom enquiry", ["Open the enquiry form from our [contact page](/contact) and choose Showroom Space as your area of interest. In the message box, give your brand and product, the carpet area, whether you need the ground floor, the frontage and parking you want, and your target opening date. Price is on request.", "For shops, food and daily-needs formats, and for what the developer has said about the planned mall, see [retail space on SG Highway](/retail-space-sg-highway-ahmedabad)."]]
     ],
-    "faqs": [["What makes a good SG Highway showroom location?", "A fit between customer catchment, safe access, visibility, usable frontage, parking, loading, permitted use and total occupancy cost."], ["Is road frontage enough?", "No. Direction of travel, entry, sightline, service road, signage and parking can materially affect performance."], ["Does Million Minds Tech City currently have showroom space?", "Request a current written inventory from the authorised leasing team; a master-plan retail reference is not proof of live availability."], ["Which approvals should a brand verify?", "Permitted use, signage, fire and life safety, occupancy, fit-out, utility and any use-specific statutory approvals."], ["How should rent be compared?", "Normalise area and include common charges, taxes, parking, fit-out, operations and expected sales productivity."]],
-    "related": ["/retail-space-sg-highway-ahmedabad", "/million-minds-tech-city-amenities", "/blog/showroom-location-selection-ahmedabad", "/localities/gota-ahmedabad"],
-    "sources": [["Official Million Minds Tech City project information"]],
+    "faqs": [
+      ["What makes a good SG Highway showroom location?", "A fit between customer catchment, safe access, visibility, usable frontage, parking, loading, permitted use and total occupancy cost."],
+      ["Is road frontage enough?", "No. Direction of travel, entry, sightline, service road, signage and parking can materially affect performance."],
+      ["Does Million Minds Tech City currently have showroom space?", "We found no public list of showroom units there when we checked on 30 December 2026. In November 2026 the developer described a planned mall, without an opening date. Request a current written inventory from the authorised leasing team; a master-plan retail reference is not proof of live availability."],
+      ["Which approvals should a brand verify?", "Permitted use, signage, fire and life safety, occupancy, fit-out, utility and any use-specific statutory approvals."],
+      ["How should rent be compared?", "Normalise area and include common charges, taxes, parking, fit-out, operations and expected sales productivity."]
+    ],
+    "related": ["/retail-space-sg-highway-ahmedabad", "/million-minds-tech-city-amenities", "/blog/showroom-location-selection-ahmedabad", "/localities/gota-ahmedabad", "/contact"],
+    "sources": [["Official Million Minds Tech City project information"], ["Ganesh Housing Limited, transcript of the 2 November 2026 investor call (BSE filing)", "https://www.bseindia.com/xml-data/corpfiling/AttachHis/759633c5-fae7-4c64-85df-1a7130d7ce4e.pdf"]],
     "primary_keyword": "showroom space SG Highway Ahmedabad",
     "secondary_keywords": ["showroom for rent SG Highway Ahmedabad", "luxury showroom Ahmedabad", "commercial showroom near Vaishnodevi Circle", "retail showroom space Ahmedabad"],
     "search_intent": "transactional/commercial",
     "priority": "P1",
-    "updated": "2026-09-12"
+    "updated": "2026-12-30",
+    "table": { "headers": ["What to check", "Why it matters for a showroom", "What to ask for"], "rows": [
+      ["Usable frontage", "Trees, level changes and service roads can hide a wide front", "Measured frontage and photos from both directions"],
+      ["Approach", "A missed turn is a lost customer", "Entry and exit points, and turn restrictions"],
+      ["Customer parking", "Shared parking can be full at your busiest hour", "Number of bays, and whether they are dedicated"],
+      ["Signage", "Rules differ from building to building", "Permitted size, lighting and position, in writing"],
+      ["Floor and power", "Vehicles, stone or machines need more than an office floor", "Floor loading, electrical load and loading access"],
+      ["Permitted use", "Not every ground floor may be used as a showroom", "Approved use and fire approval for the exact unit"]
+    ] }
   },
   {
     "route": "/retail-space-sg-highway-ahmedabad",
     "title": "Retail Space on SG Highway Ahmedabad | Leasing Guide",
-    "desc": "Evaluate retail space on SG Highway Ahmedabad by customer catchment, access, tenant mix, parking, services, permitted use and total occupancy cost.",
+    "desc": "Retail space on SG Highway Ahmedabad: what the developer plans at Million Minds Tech City, how to judge a shop location and what to ask before you lease.",
     "eyebrow": "Retail property strategy",
     "h1": "Retail Space on SG Highway Ahmedabad",
     "intro": "Retail-space selection should connect the target customer and operating model to a specific unit. SG Highway offers varied commercial contexts, so brands need evidence about access, catchment, co-tenancy, visibility, services and use approvals rather than a generic corridor claim.",
-    "facts": [["Primary test", "Customer-purpose and catchment fit"], ["Premises test", "Access, frontage, services and permitted use"], ["Financial test", "Conservative sales case and full occupancy cost"]],
+    "facts": [["Planned mall (developer, Nov 2026)", "About 4.5 lakh sq. ft."], ["Premises test", "Access, frontage, services and permitted use"], ["Price", "On request"]],
     "sections": [
+      ["What retail space is planned at Million Minds Tech City?", ["On 2 November 2026 the developer told investors that it plans a mall of about 4.5 lakh sq. ft. on the campus. It is planned with a hotel and convention centre of about 5 lakh sq. ft. and serviced apartments, as one connected development. The developer gave no opening date, so treat it as a future option.", "The developer also said that it means to hold the offices and this commercial area as rental assets. The first office tower comes before the mall, and its amenities include a food court, coffee shops and a pharmacy. The [amenities page](/million-minds-tech-city-amenities) lists them, and the [master plan](/million-minds-tech-city-master-plan) shows the later phases."]],
       ["Match the space to the retail format", ["Define whether the concept is convenience, food and beverage, service, experience, destination retail or employee-serving amenity. The right floor, frontage, opening hours and parking pattern depend on that role.", "A retail unit within an office-led development may draw weekday employees differently from a street-facing destination store. Build demand assumptions from the actual mix and phasing."]],
       ["Study access and footfall quality", ["Count relevant customers rather than total movement. Observe pedestrian paths, vehicle entry, drop-off, visibility from both directions, barriers, weather exposure and accessibility.", "If the development is phased, separate current occupied catchment from future master-plan capacity. Forecasts should show the dates and dependencies behind each demand scenario."]],
       ["Technical and statutory suitability", ["Confirm permitted use, fire and life safety, occupancy permissions, signage, electrical load, water, drainage, exhaust, gas, waste handling, loading and operating-hour restrictions.", "Use-specific requirements should be reviewed by qualified designers and advisors before a commercial commitment."]],
       ["Lease and operating economics", ["Compare carpet and chargeable area, base rent, revenue share if any, maintenance, marketing levies, utilities, parking, taxes, deposits, escalation and fit-out period.", "Model store construction, staffing, logistics, wastage and realistic ramp-up. A location should work under conservative assumptions, not only an optimistic footfall case."]],
-      ["Retail at Million Minds Tech City", ["Public project material refers to retail within the wider mixed-use plan. Prospective retailers should confirm exact units, phase, handover, frontage, current occupier catchment and permitted uses with the authorised team.", "This page does not represent planned retail as delivered inventory and does not publish unsupported rates."]]
+      ["Retail at Million Minds Tech City", ["Public project material refers to retail within the wider mixed-use plan. Prospective retailers should confirm exact units, phase, handover, frontage, current occupier catchment and permitted uses with the authorised team.", "This page does not represent planned retail as delivered inventory and does not publish unsupported rates."]],
+      ["How to register interest in a shop or food unit", ["Open the enquiry form from our [contact page](/contact) and choose Retail / F&B as your area of interest. In the message box, give your format, the carpet area, any need for water, gas or exhaust, and your target opening date. Say whether you want a unit in Phase 1 or in the planned mall. Price is on request.", "If you need a large display space with street frontage, start with [showroom space on SG Highway](/showroom-space-sg-highway-ahmedabad)."]]
     ],
-    "faqs": [["Is retail space the same as showroom space?", "Not always. Retail formats can include convenience, food, services and daily-needs uses, while showrooms often prioritise display, destination visits and larger frontage."], ["Is retail available at Million Minds Tech City now?", "Confirm current unit-level availability and delivery in writing; public master-plan references alone are insufficient."], ["What should a food operator check?", "Permitted use, exhaust, gas, water, drainage, waste, loading, fire safety, hours and customer access."], ["How should footfall be measured?", "Observe relevant customer movement by time and day, then distinguish current demand from forecast future occupancy."], ["What costs should the model include?", "Rent, common charges, taxes, utilities, parking, fit-out, marketing levies, staffing, logistics and working capital."]],
-    "related": ["/showroom-space-sg-highway-ahmedabad", "/million-minds-tech-city-amenities", "/office-space-sg-highway-ahmedabad", "/blog/showroom-location-selection-ahmedabad"],
-    "sources": [["Official Million Minds Tech City project information"]],
+    "faqs": [
+      ["Is retail space the same as showroom space?", "Not always. Retail formats can include convenience, food, services and daily-needs uses, while showrooms often prioritise display, destination visits and larger frontage."],
+      ["Is retail available at Million Minds Tech City now?", "We found no public list of retail units there when we checked on 30 December 2026. Confirm current unit-level availability and delivery in writing; public master-plan references alone are insufficient."],
+      ["When will the mall at Million Minds Tech City open?", "No date has been published that we could find. On 2 November 2026 the developer described a planned mall of about 4.5 lakh sq. ft. to investors without giving an opening date."],
+      ["What should a food operator check?", "Permitted use, exhaust, gas, water, drainage, waste, loading, fire safety, hours and customer access."],
+      ["How should footfall be measured?", "Observe relevant customer movement by time and day, then distinguish current demand from forecast future occupancy."],
+      ["What costs should the model include?", "Rent, common charges, taxes, utilities, parking, fit-out, marketing levies, staffing, logistics and working capital."]
+    ],
+    "related": ["/showroom-space-sg-highway-ahmedabad", "/million-minds-tech-city-amenities", "/office-space-sg-highway-ahmedabad", "/blog/showroom-location-selection-ahmedabad", "/million-minds-tech-city-master-plan", "/contact"],
+    "sources": [["Official Million Minds Tech City project information"], ["Ganesh Housing Limited, transcript of the 2 November 2026 investor call (BSE filing)", "https://www.bseindia.com/xml-data/corpfiling/AttachHis/759633c5-fae7-4c64-85df-1a7130d7ce4e.pdf"]],
     "primary_keyword": "retail space SG Highway Ahmedabad",
     "secondary_keywords": ["retail space for rent SG Highway", "commercial retail Ahmedabad", "shop space near Vaishnodevi Circle", "retail in office park Ahmedabad"],
     "search_intent": "transactional/commercial",
     "priority": "P1",
-    "updated": "2026-09-12"
+    "updated": "2026-12-30",
+    "table": { "headers": ["Part of Million Minds Tech City", "What the developer has said", "What a retailer should ask"], "rows": [
+      ["Mall", "Planned, about 4.5 lakh sq. ft. (2 November 2026)", "When will leasing open, and which formats are wanted?"],
+      ["Hotel and convention centre", "Planned, about 5 lakh sq. ft., connected to the mall (2 November 2026)", "Will it open together with the mall?"],
+      ["Serviced apartments", "Planned as part of the same connected development", "How many apartments are planned, and from when?"],
+      ["Members’ clubhouse", "Planned to follow later", "Will it have its own food and shops?"],
+      ["Phase 1, around the first office tower", "Restaurant, food court, cafeteria, coffee shops and pharmacy listed as amenities", "Does any unit still need an operator?"]
+    ] }
   },
   {
     "route": "/corporate-office-space-ahmedabad",
