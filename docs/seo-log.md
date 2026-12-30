@@ -6,6 +6,51 @@ This file can be public. Describe results in words, never with figures from Sear
 
 ## Changes
 
+### 2026-12-30: Rent page answers price, lease length and what is left
+- **Pages:** /million-minds-tech-city-rent
+- **Change:** New title and description, a direct answer on cost, a table of each part of a lease with what is on record and what to ask, sections on lease length and availability, a clearer enquiry step, and four sources. The green-rating claim was taken out.
+- **Reason:** Aimed directly at enquiries. People search for the office price of this project, but this page is seldom shown and did not say how long leases run, what is left, or what to do if a long lease does not suit. A web search for the rent found no page about this project.
+- **Metric to watch:** enquiries that start on /million-minds-tech-city-rent, and whether the page starts to appear for "million minds tech city office price"
+- **Baseline:** indexed, shown now and then, well below page one, not clicked. Other pages of this site appear for the price search.
+- **Check on:** 2027-02-03
+- **Result:**
+
+### 2026-12-30: Showroom and retail pages say what is planned and how to enquire
+- **Pages:** /showroom-space-sg-highway-ahmedabad, /retail-space-sg-highway-ahmedabad (now also linked from /million-minds-tech-city-amenities and /million-minds-tech-city-master-plan)
+- **Change:** Each page now opens with a direct answer and a table. The showroom page has a unit checklist. The retail page sets out the mall, hotel and serviced apartments the developer described to investors. Both explain how to send a brief. New facts are in seo/content-facts.json.
+- **Reason:** Web-search answers to our showroom question name only property portals. Those pages list area and furnishing, but say little about frontage, approach or permitted use. Our pages did not say what is planned or give a next step.
+- **Metric to watch:** impressions for showroom and retail searches on the two pages, and enquiries that start there
+- **Baseline:** both indexed, hardly shown, not clicked.
+- **Check on:** 2027-02-03
+- **Result:**
+
+### 2026-12-30: SG Highway or GIFT City, compared in a table
+- **Pages:** /blog/million-minds-tech-city-vs-gift-city
+- **Change:** Added a direct answer by type of business, a comparison table, a section on global capability centres in GIFT City with the December 2025 rules, an enquiry step, two FAQs and official sources. The page had none.
+- **Reason:** One of our weekly AI questions. The web-search answer said it found no neutral comparison and relied on developer and promotional pages. The pages that come up cover one side only or compare GIFT City with other cities.
+- **Metric to watch:** whether web-search answers to "SG Highway or GIFT City for an office in Ahmedabad?" name this site, and impressions of the page
+- **Baseline:** indexed, not shown in this period, not named in the answer.
+- **Check on:** 2027-02-03
+- **Result:**
+
+### 2026-12-30: SG Highway office page rebuilt around what a team needs
+- **Pages:** /office-space-sg-highway-ahmedabad
+- **Change:** Replaced a thin page with a direct answer, a table that matches five needs with where to look and what to ask, a guide to the stretches of the highway, the road works opened in November 2026, three FAQs, an enquiry step and sources.
+- **Reason:** It is the main page for a high-value search but was very short, with one FAQ and no sources. The pages that rank list offices and formats, but do not help a reader choose a stretch or mention the new elevated corridor.
+- **Metric to watch:** impressions and average position of /office-space-sg-highway-ahmedabad
+- **Baseline:** shown now and then, well below page one, not clicked.
+- **Check on:** 2027-02-03
+- **Result:**
+
+### 2026-12-30: Brochure page says how to get the PDF
+- **Pages:** /million-minds-tech-city-brochure
+- **Change:** New opening answer that there is no download here and how to ask for the brochure, a table that matches six questions with the document to ask for, links to the figures already on the site, and a new description.
+- **Reason:** People who want the brochure are close to enquiring. The page did not say plainly that the PDF is sent on request, which can disappoint a visitor who expects a download.
+- **Metric to watch:** enquiries that start on /million-minds-tech-city-brochure, and its click rate
+- **Baseline:** close to the bottom of page one, clicked now and then.
+- **Check on:** 2027-02-03
+- **Result:**
+
 ### 2026-12-25: SEZ page answers which M One floors are non-SEZ
 - **Pages:** /million-minds-tech-city-sez, /m-one-million-minds-tech-city, /blog/is-million-minds-tech-city-an-sez (also two lines in llms.txt)
 - **Change:** Rewrote the SEZ page around a direct, floor-by-floor answer, with a table comparing SEZ and non-SEZ floors, new FAQs, a new title and three government sources. Corrected one passage on each of the other two pages to match.

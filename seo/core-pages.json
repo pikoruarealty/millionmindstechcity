@@ -839,7 +839,8 @@
       "/m-one-million-minds-tech-city",
       "/million-minds-tech-city-specifications",
       "/million-minds-tech-city-master-plan",
-      "/million-minds-tech-city-office-space"
+      "/million-minds-tech-city-office-space",
+      "/retail-space-sg-highway-ahmedabad"
     ],
     "sources": [],
     "updated": "2026-11-06"
@@ -1478,29 +1479,44 @@
   {
     "route": "/office-space-sg-highway-ahmedabad",
     "title": "SG Highway Ahmedabad Office Space | Leasing Guide",
-    "desc": "Explore office space on SG Highway Ahmedabad, with Grade-A workplace considerations, corridor advantages and Million Minds Tech City leasing information.",
+    "desc": "Office space on SG Highway Ahmedabad: which stretch suits your team, what the 2026 road works changed, where to look for each need and how to get a shortlist.",
     "eyebrow": "SG Highway commercial offices",
     "h1": "Office Space on S.G. Highway, Ahmedabad",
     "intro": "SG Highway is one of Ahmedabad’s best-known commercial corridors, linking established western business districts with northern growth areas and Gandhinagar. Million Minds Tech City adds a large technology-focused office proposition off this corridor.",
     "facts": [
       [
-        "Decision lens",
-        "Talent access, resilience and floor efficiency"
-      ],
-      [
         "Project location",
         "Off SG Highway behind Nirma University"
       ],
       [
-        "Commercial rule",
-        "Compare written, like-for-like proposals"
+        "Large-floor option",
+        "M One, about 42,000 sq. ft. carpet"
+      ],
+      [
+        "Price",
+        "On request, in a written proposal"
       ]
     ],
     "sections": [
       [
-        "What makes the corridor relevant",
+        "Where can I find office space on SG Highway?",
         [
+          "SG Highway links Sarkhej, in the south, with Gandhinagar, in the north, and has offices of very different kinds along the way. Decide first how many people you need to seat and where they live. Then pick the stretch, and only then the building. The table above matches common needs with places to look.",
+          "For large teams, M One at Million Minds Tech City stands off the highway, behind Nirma University and near Vaishnodevi Circle. See [what is available there](/million-minds-tech-city-office-space) and [large offices in Ahmedabad](/large-office-space-ahmedabad)."
+        ]
+      ],
+      [
+        "Which part of SG Highway suits your team?",
+        [
+          "A northern address, near Gota, Nirma University or Vaishnodevi Circle, is closer to Gandhinagar and GIFT City. A southern address, near ISKCON or Prahladnagar, is closer to Sarkhej. Neither is better for everyone. Map where your staff and clients are, and time each journey at your real shift hours.",
           "The corridor connects corporate, residential, education, healthcare and hospitality catchments. Relevance depends on the workforce and client map of each organisation, so employee commute analysis should precede a final shortlist."
+        ]
+      ],
+      [
+        "What changed on SG Highway in 2026?",
+        [
+          "On 9 November 2026 a six-lane elevated corridor, 4.03 km long, opened between ISKCON Junction and the Sanand flyover. It passes over the Karnavati Club, Prahladnagar and YMCA junctions. Further north, a flyover at Vaishnodevi Circle opened in June 2021, and an elevated corridor between Gota and Science City in November 2021.",
+          "A flyover helps through traffic, but you may still reach an office by the service road below it. On your site visit, drive the last kilometre in both directions and check the turns, the entrance and the parking."
         ]
       ],
       [
@@ -1514,22 +1530,103 @@
         [
           "Model at least two headcount scenarios and ask whether expansion can occur contiguously or in later phases. A lower initial cost can become expensive if future teams are fragmented."
         ]
+      ],
+      [
+        "How to get a shortlist",
+        [
+          "For Million Minds Tech City, send your headcount, the carpet area you need, your move-in date and whether you need SEZ or non-SEZ space. Use the enquiry form, which opens from our [contact page](/contact). The leasing team shortlists floors, arranges a site visit and sends a written proposal. Price is on request: see [what drives the rent](/million-minds-tech-city-rent).",
+          "To compare the highway with the finance district, read [SG Highway or GIFT City](/blog/million-minds-tech-city-vs-gift-city)."
+        ]
       ]
     ],
     "faqs": [
       [
         "How should office rents be compared?",
         "Normalise carpet, chargeable and usable area, then include maintenance, parking, taxes, escalation, fit-out and occupancy costs."
+      ],
+      [
+        "Is Million Minds Tech City on SG Highway?",
+        "It is just off SG Highway, behind Nirma University and near Vaishnodevi Circle, in Ahmedabad 382470."
+      ],
+      [
+        "Which building off SG Highway has very large office floors?",
+        "M One at Million Minds Tech City has typical floors of about 42,000 sq. ft. of carpet area. Ask which floors are free, because availability changes with every deal."
+      ],
+      [
+        "Can any business take an office at Million Minds Tech City?",
+        "No. The campus is an IT/ITeS SEZ, and the non-SEZ floors in its first tower are for IT and ITeS businesses. A company in another field should ask first or look at other buildings on the highway."
       ]
     ],
     "related": [
       "/million-minds-tech-city-office-space",
       "/million-minds-tech-city-address-location",
       "/localities/s-g-highway-ahmedabad",
-      "/office-space-ahmedabad"
+      "/office-space-ahmedabad",
+      "/large-office-space-ahmedabad",
+      "/blog/million-minds-tech-city-vs-gift-city",
+      "/contact"
     ],
-    "sources": [],
-    "updated": "2026-09-12"
+    "sources": [
+      [
+        "DeshGujarat, ISKCON–Sanand elevated corridor opens, 9 November 2026",
+        "https://deshgujarat.com/2026/11/09/ahmedabad-6-lane-iskcon-sanand-elevated-corridor-on-sg-highway-opens-to-public/"
+      ],
+      [
+        "The Free Press Journal, Gota–Science City elevated corridor, 1 November 2021",
+        "https://www.freepressjournal.in/india/gujarat-amit-shah-throws-open-key-elevated-corridor-on-sarkhejgandhinagar-highway-in-his-constituency"
+      ],
+      [
+        "DeshGujarat, flyover at Vaishnodevi Circle, 21 June 2021",
+        "https://deshgujarat.com/2021/06/21/shah-inaugurates-two-flyovers-on-sg-highway-one-railway-over-bridge/"
+      ],
+      [
+        "Board of Approval for SEZs, minutes of the 143rd meeting, 25 September 2026, item 143.11(ii) (Department of Commerce)",
+        "https://sezindia.gov.in/sites/default/files/board_of_approval/files/Image_3083.pdf"
+      ],
+      [
+        "DevX corporate newsletter filed with NSE, 30 March 2026",
+        "https://nsearchives.nseindia.com/corporate/DEVACCE_30032026192944_SE_Newsletter.pdf"
+      ],
+      [
+        "Incuspaze company announcement, 19 May 2026",
+        "https://www.incuspaze.com/resource/blog/incuspaze-leases-60000-sq-ft-office-space-in-milli"
+      ]
+    ],
+    "updated": "2026-12-30",
+    "table": {
+      "headers": [
+        "What you need",
+        "Where to look",
+        "What to ask"
+      ],
+      "rows": [
+        [
+          "Ready seats for a small team",
+          "Serviced and managed offices. DevX and Incuspaze have each announced a managed workspace at Million Minds Tech City",
+          "How many seats are free, for how long, and what is included?"
+        ],
+        [
+          "A fitted private office",
+          "Office buildings along the highway with fitted units",
+          "Who owns the fit-out, and what must we remove when we leave?"
+        ],
+        [
+          "One very large floor",
+          "M One at Million Minds Tech City, about 42,000 sq. ft. of carpet area on a typical floor",
+          "Which full floors are free today?"
+        ],
+        [
+          "An SEZ office for IT exports",
+          "The IT/ITeS SEZ floors at Million Minds Tech City",
+          "Is this floor in the SEZ, and which approval does my unit need?"
+        ],
+        [
+          "An office for a business outside IT",
+          "Other buildings on the highway. The non-SEZ floors in M One are for IT and ITeS businesses only",
+          "Is my use allowed in this building?"
+        ]
+      ]
+    }
   },
   {
     "route": "/office-space-near-gift-city",
@@ -2243,7 +2340,7 @@
   {
     "route": "/blog/million-minds-tech-city-vs-gift-city",
     "title": "Million Minds Tech City vs GIFT City: Office Comparison",
-    "desc": "Compare Million Minds Tech City and GIFT City by location, regulatory context, talent, ecosystem and office decision criteria.",
+    "desc": "SG Highway or GIFT City for your Ahmedabad office? Compare Million Minds Tech City and GIFT City by business type, rules, zones, location and office space.",
     "eyebrow": "Research guide",
     "h1": "Million Minds Tech City vs GIFT City: Office Ecosystem Comparison",
     "intro": "Compare Million Minds Tech City and GIFT City by location, regulatory context, talent, ecosystem and office decision criteria. Million Minds Tech City is off SG Highway in Ahmedabad. GIFT City is a separate business district with its own ecosystem and, for eligible entities, a distinct regulatory context. “Near GIFT City” should never be read as “inside GIFT City.”",
@@ -2262,6 +2359,20 @@
       ]
     ],
     "sections": [
+      [
+        "SG Highway or GIFT City: which suits your office?",
+        [
+          "Choose by what your team does. A bank, fund, insurer or other financial business that needs the IFSC must look at GIFT City. An IT or ITeS team that does not need the IFSC can also compare SG Highway, where Million Minds Tech City offers SEZ and non-SEZ floors for IT and ITeS work.",
+          "After that, compare the daily journey. Map where your staff live, then time the trip to both places at your real shift hours. Our [address and location page](/million-minds-tech-city-address-location) lists approximate drive times from the campus."
+        ]
+      ],
+      [
+        "Can a global capability centre go to GIFT City?",
+        [
+          "Yes, but check which part. In the IFSC, a Global In-House Centre unit serves the companies of a financial institution group. The current rules for these units were notified on 24 December 2025. They allow a unit to earn up to 10% of its yearly revenue from group companies in India. A GCC in another field should ask GIFT City which of its options apply.",
+          "Rules and tax treatment change, so check your case with a professional adviser. For the Ahmedabad side, read [GCC office space in Ahmedabad](/gcc-office-space-ahmedabad)."
+        ]
+      ],
       [
         "The essential distinction",
         "Million Minds Tech City is off SG Highway in Ahmedabad. GIFT City is a separate business district with its own ecosystem and, for eligible entities, a distinct regulatory context. “Near GIFT City” should never be read as “inside GIFT City.”"
@@ -2292,6 +2403,12 @@
         [
           "Some organisations separate regulated or client-facing functions from larger technology or operations teams. A split model can improve fit but adds management, security, travel and culture complexity. Test those costs before assuming two sites are automatically more resilient."
         ]
+      ],
+      [
+        "How to compare Million Minds Tech City with a GIFT City offer",
+        [
+          "Ask both sides for a written proposal on the same terms: carpet area, lease length, lock-in, maintenance, parking and handover date. For Million Minds Tech City, use the enquiry form, which opens from our [contact page](/contact), and give your headcount, move-in date and whether you need SEZ space. Price is on request. The leasing team shortlists floors and arranges a site visit."
+        ]
       ]
     ],
     "faqs": [
@@ -2306,16 +2423,83 @@
       [
         "Can a company use both locations?",
         "Yes. Some groups place regulated finance functions in GIFT City and technology or operations teams in Ahmedabad."
+      ],
+      [
+        "Does a financial services company have to be in GIFT City?",
+        "Only if it needs to work from the International Financial Services Centre, which is in GIFT City. Ask IFSCA or a professional adviser whether your activity needs an IFSC registration."
+      ],
+      [
+        "Can a non-financial GCC set up a Global In-House Centre unit in the IFSC?",
+        "IFSCA describes these units as centres that serve a financial institution group. A company in another field should check with GIFT City or an adviser before it plans around the IFSC."
       ]
     ],
-    "updated": "2026-11-06",
+    "updated": "2026-12-30",
     "related": [
+      "/gcc-office-space-ahmedabad",
+      "/office-space-sg-highway-ahmedabad",
       "/million-minds-tech-city-office-space",
       "/million-minds-tech-city-address-location",
       "/million-minds-tech-city-companies"
     ],
-    "sources": [],
-    "article": true
+    "sources": [
+      [
+        "IFSCA (Global In-House Centres) Regulations, 2025, notified 24 December 2025",
+        "https://ifsca.gov.in/Common/PreviewPdf?id=38fea9cc5969551d78bf00e670e2eeee&fileName=268967_20260101_0255.pdf"
+      ],
+      [
+        "IFSCA fund management brochure, December 2025 (GIFT City location, land and zones)",
+        "https://ifsca.gov.in/CommonDirect/PreviewPdf?id=38fea9cc5969551d78bf00e670b6d4dd&fileName=Brochure_for_Fund_Management_Activities_20251223_0542.pdf"
+      ],
+      [
+        "Board of Approval for SEZs, minutes of the 143rd meeting, 25 September 2026, item 143.11(ii) (Department of Commerce)",
+        "https://sezindia.gov.in/sites/default/files/board_of_approval/files/Image_3083.pdf"
+      ]
+    ],
+    "article": true,
+    "table": {
+      "headers": [
+        "Compare",
+        "Million Minds Tech City",
+        "GIFT City"
+      ],
+      "rows": [
+        [
+          "Location",
+          "Behind Nirma University, off SG Highway, Ahmedabad",
+          "On the Sabarmati river, between Ahmedabad and Gandhinagar"
+        ],
+        [
+          "Land",
+          "65 acres",
+          "886 acres"
+        ],
+        [
+          "Zones",
+          "IT/ITeS SEZ, with non-SEZ floors in the first tower",
+          "261 acres of SEZ, notified as India’s first International Financial Services Centre (IFSC), and 625 acres outside the SEZ"
+        ],
+        [
+          "Best known for",
+          "Offices for IT, ITeS and GCC teams",
+          "Banking, funds, insurance, fintech and other financial services"
+        ],
+        [
+          "Special regulator",
+          "None of its own; SEZ units need SEZ approval",
+          "The International Financial Services Centres Authority (IFSCA) regulates financial services in the IFSC"
+        ],
+        [
+          "In-house centre of a global group",
+          "Open to IT and ITeS work, subject to approval for each unit",
+          "In the IFSC, a Global In-House Centre unit is for financial institution groups"
+        ],
+        [
+          "Large floor",
+          "About 42,000 sq. ft. of carpet area on a typical floor of M One",
+          "Differs from tower to tower; ask each developer"
+        ]
+      ]
+    }
   },
   {
     "route": "/blog/office-space-sg-highway-ahmedabad-guide",

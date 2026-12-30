@@ -50,7 +50,7 @@ Each primary keyword has one owning URL. Secondary phrases are semantic variatio
 | P1 | `/million-minds-tech-city-brochure` | million minds tech city brochure | million minds tech city brochure PDF · M One brochure Ahmedabad · million minds tech city PDF | document/navigation |
 | P1 | `/million-minds-tech-city-master-plan` | million minds tech city master plan | million minds tech city phases · M One phase 1 Ahmedabad · million minds tech city development plan | project research |
 | P1 | `/million-minds-tech-city-news` | million minds tech city latest news | million minds tech city updates · M One Ahmedabad news | freshness/informational |
-| P1 | `/million-minds-tech-city-rent` | million minds tech city rent | million minds tech city office rent · M One Ahmedabad rent · million minds tech city availability | commercial pricing research |
+| P1 | `/million-minds-tech-city-rent` | million minds tech city rent | million minds tech city office rent · M One Ahmedabad rent · million minds tech city availability · million minds tech city office price | commercial pricing research |
 | P1 | `/office-space-near-gift-city` | office space near GIFT City | office space Ahmedabad GIFT City corridor · commercial office near GIFT City Ahmedabad | commercial/research |
 | P1 | `/office-space-sg-highway-ahmedabad` | office space SG Highway Ahmedabad | Grade A office space SG Highway Ahmedabad · office leasing SG Highway Ahmedabad | commercial |
 | P1 | `/office-space-vaishnodevi-circle-ahmedabad` | office space Vaishnodevi Circle Ahmedabad | commercial office near Vaishnodevi Circle · office space north SG Highway Ahmedabad | commercial/research |
